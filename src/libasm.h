@@ -53,6 +53,7 @@
 #include "asm_tms370.h"
 #include "asm_tms7000.h"
 #include "asm_tms9900.h"
+#include "asm_v850.h"
 #include "asm_z280.h"
 #include "asm_z380.h"
 #include "asm_z8.h"

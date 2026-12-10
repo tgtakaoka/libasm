@@ -187,6 +187,7 @@ build test_dis_tms9900.o: cxx ${root}/test/test_dis_tms9900.cpp
 build gen_tms9900.o:      cxx ${root}/test/gen_tms9900.cpp
 
 # v850
+build test_asm_v850.o: cxx ${root}/test/test_asm_v850.cpp
 build test_dis_v850.o: cxx ${root}/test/test_dis_v850.cpp
 build gen_v850.o:      cxx ${root}/test/gen_v850.cpp
 

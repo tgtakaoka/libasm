@@ -21,6 +21,7 @@
 #include "entry_v850.h"
 #include "insn_base.h"
 #include "reg_v850.h"
+#include "value.h"
 
 namespace libasm {
 namespace v850 {
@@ -33,6 +34,28 @@ struct CodeConfig {
 
 struct EntryInsn : EntryInsnBase<CodeConfig, Entry> {
     AddrMode mode(uint_fast8_t pos) const { return flags().mode(pos); }
+};
+
+struct Operand final : ErrorAt {
+    AddrMode mode;
+    // The register of M_GREG, M_IREG and M_DISP, the system register of M_SREG
+    // and the condition code of M_CC.
+    uint8_t regno;
+    Value val;
+    Operand() : mode(M_NONE), regno(0), val() {}
+};
+
+struct AsmInsn final : AsmInsnImpl<Config>, EntryInsn {
+    AsmInsn(Insn &insn) : AsmInsnImpl(insn) {}
+
+    Operand operands[MAX_OPERANDS];
+
+    void emitInsn() {
+        const auto code = opCode();
+        emitUint16(static_cast<uint16_t>(code), 0);
+        if (isLongCode(static_cast<uint16_t>(code)))
+            emitUint16(static_cast<uint16_t>(code >> 16), 2);
+    }
 };
 
 struct DisInsn final : DisInsnImpl<Config>, EntryInsn {

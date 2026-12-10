@@ -864,6 +864,13 @@ build gen_tms9900: link gen_tms9900.o $
   gen_driver.o tokenized_text.o tokenizer.o
 
 # v850
+build test_asm_v850: run test_asm_v850.o $
+  asm_v850.o reg_v850.o table_v850.o text_v850.o $
+  asm_base.o config_base.o error_reporter.o insn_base.o operators.o $
+  option_base.o parsers.o reg_base.o str_buffer.o str_scanner.o $
+  text_common.o value.o value_parser.o $
+  fixed64.o ieee_float.o float80_base.o float80_hard.o float80_soft.o $
+  dec_float.o ibm_float.o ti_float.o test_asm_helper.o test_asserter.o
 build test_dis_v850: run test_dis_v850.o $
   dis_v850.o reg_v850.o table_v850.o text_v850.o $
   dis_base.o config_base.o error_reporter.o formatters.o insn_base.o $
@@ -1073,7 +1080,7 @@ build test_tms320f:  phony test_asm_tms320f  test_dis_tms320f
 build test_tms370:   phony test_asm_tms370   test_dis_tms370
 build test_tms7000:  phony test_asm_tms7000  test_dis_tms7000
 build test_tms9900:  phony test_asm_tms9900  test_dis_tms9900
-build test_v850:     phony test_dis_v850
+build test_v850:     phony test_asm_v850     test_dis_v850
 build test_z380:     phony test_asm_z380     test_dis_z380
 build test_z280:     phony test_asm_z280     test_dis_z280
 build test_z8000:    phony test_asm_z8000    test_dis_z8000

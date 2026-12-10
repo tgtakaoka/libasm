@@ -18,9 +18,11 @@
 
 #include "entry_table.h"
 #include "entry_v850.h"
+#include "reg_v850.h"
 #include "text_v850.h"
 
 using namespace libasm::text::v850;
+using namespace libasm::v850::reg;
 
 namespace libasm {
 namespace v850 {
@@ -31,7 +33,8 @@ namespace v850 {
 #define E3(_code, _name, _o1, _o2, _o3) {_code, Entry::Flags::create(_o1, _o2, _o3), _name}
 
 // clang-format off
-// Operands are listed in the order the manual writes them.  Where Appendix C
+// Operands are listed in the order the manual writes them, and the
+// disassembler takes the first entry which matches.  Where Appendix C
 // gives an encoding to another instruction, or leaves it undefined, when a
 // register field holds r0, the operand takes a nonzero mode; the manual also
 // tells not to specify r0 as the destination of those instructions.
@@ -88,6 +91,11 @@ constexpr Entry TABLE_V850[] = {
     E1(0x058D, TEXT_BSA,     M_REL9),
     E1(0x058E, TEXT_BGE,     M_REL9),
     E1(0x058F, TEXT_BGT,     M_REL9),
+    // The other names Table 5-8 gives a condition code, for the assembler.
+    E1(0x0581, TEXT_BC,      M_REL9),
+    E1(0x0582, TEXT_BZ,      M_REL9),
+    E1(0x0589, TEXT_BNC,     M_REL9),
+    E1(0x058A, TEXT_BNZ,     M_REL9),
     // Format VI
     E3(0x0600, TEXT_ADDI,    M_IMM16,  M_R1, M_R2),
     E3(0x0620, TEXT_MOVEA,   M_IMM16,  M_R1, M_R2NZ),
@@ -127,7 +135,90 @@ constexpr Entry TABLE_V850[] = {
     E0(0x016087E0, TEXT_EI),
 };
 
-constexpr uint8_t INDEX_V850[] = {0};
+constexpr uint8_t INDEX_V850[] = {
+     15,  // TEXT_ADD
+     19,  // TEXT_ADD
+     51,  // TEXT_ADDI
+     11,  // TEXT_AND
+     57,  // TEXT_ANDI
+     47,  // TEXT_BC
+     33,  // TEXT_BE
+     45,  // TEXT_BGE
+     46,  // TEXT_BGT
+     42,  // TEXT_BH
+     32,  // TEXT_BL
+     38,  // TEXT_BLE
+     37,  // TEXT_BLT
+     35,  // TEXT_BN
+     49,  // TEXT_BNC
+     41,  // TEXT_BNE
+     34,  // TEXT_BNH
+     40,  // TEXT_BNL
+     39,  // TEXT_BNV
+     50,  // TEXT_BNZ
+     43,  // TEXT_BP
+     36,  // TEXT_BR
+     44,  // TEXT_BSA
+     31,  // TEXT_BV
+     48,  // TEXT_BZ
+     69,  // TEXT_CLR1
+     16,  // TEXT_CMP
+     20,  // TEXT_CMP
+     80,  // TEXT_DI
+      3,  // TEXT_DIVH
+     81,  // TEXT_EI
+     78,  // TEXT_HALT
+     66,  // TEXT_JARL
+      4,  // TEXT_JMP
+     65,  // TEXT_JR
+     59,  // TEXT_LD
+     60,  // TEXT_LD
+     61,  // TEXT_LD
+     72,  // TEXT_LDSR
+      1,  // TEXT_MOV
+     17,  // TEXT_MOV
+     52,  // TEXT_MOVEA
+     53,  // TEXT_MOVHI
+      8,  // TEXT_MULH
+     24,  // TEXT_MULH
+     58,  // TEXT_MULHI
+      0,  // TEXT_NOP
+      2,  // TEXT_NOT
+     68,  // TEXT_NOT1
+      9,  // TEXT_OR
+     55,  // TEXT_ORI
+     79,  // TEXT_RETI
+     22,  // TEXT_SAR
+     75,  // TEXT_SAR
+      7,  // TEXT_SATADD
+     18,  // TEXT_SATADD
+      6,  // TEXT_SATSUB
+     54,  // TEXT_SATSUBI
+      5,  // TEXT_SATSUBR
+     67,  // TEXT_SET1
+     71,  // TEXT_SETF
+     23,  // TEXT_SHL
+     76,  // TEXT_SHL
+     21,  // TEXT_SHR
+     74,  // TEXT_SHR
+     25,  // TEXT_SLD
+     27,  // TEXT_SLD
+     29,  // TEXT_SLD
+     26,  // TEXT_SST
+     28,  // TEXT_SST
+     30,  // TEXT_SST
+     62,  // TEXT_ST
+     63,  // TEXT_ST
+     64,  // TEXT_ST
+     73,  // TEXT_STSR
+     14,  // TEXT_SUB
+     13,  // TEXT_SUBR
+     77,  // TEXT_TRAP
+     12,  // TEXT_TST
+     70,  // TEXT_TST1
+     10,  // TEXT_XOR
+     56,  // TEXT_XORI
+};
 
 // clang-format on
 
@@ -162,6 +253,54 @@ bool registersAllowed(Code code, const Entry::Flags &flags) {
     return true;
 }
 
+// The parser reports a register, a system register, a condition, an indirect
+// register, a displacement with its base register, or a bare expression; which
+// field it occupies follows from the entry.
+bool acceptMode(const Operand &op, AddrMode table) {
+    if (op.mode == table)
+        return true;
+    switch (table) {
+    case M_R1:
+    case M_R2:
+    case M_R1NZ:
+    case M_R2NZ:
+        return op.mode == M_GREG;
+    case M_IR1:
+        return op.mode == M_IREG;
+    case M_SR1:
+    case M_SR2:
+        return op.mode == M_SREG || op.mode == M_VALUE;
+    case M_IMM5:
+    case M_UIMM5:
+    case M_IMM16:
+    case M_UIMM16:
+    case M_BIT3:
+    case M_REL9:
+    case M_REL22:
+        return op.mode == M_VALUE;
+    case M_CC4:
+        return op.mode == M_CC;
+    case M_D16:
+    case M_D16H:
+        return op.mode == M_DISP;
+    case M_EP7:
+    case M_EP8H:
+    case M_EP8W:
+        return op.mode == M_DISP && op.regno == REG_EP;
+    default:
+        return false;
+    }
+}
+
+bool acceptOperands(AsmInsn &insn, const Entry *entry) {
+    const auto flags = entry->readFlags();
+    for (uint_fast8_t pos = 0; pos < MAX_OPERANDS; pos++) {
+        if (!acceptMode(insn.operands[pos], flags.mode(pos)))
+            return false;
+    }
+    return true;
+}
+
 bool matchOpCode(DisInsn &insn, const Entry *entry, const EntryPage *) {
     const auto flags = entry->readFlags();
     const auto code = insn.opCode();
@@ -171,6 +310,11 @@ bool matchOpCode(DisInsn &insn, const Entry *entry, const EntryPage *) {
 }
 
 }  // namespace
+
+Error searchName(CpuType cpuType, AsmInsn &insn) {
+    cpu(cpuType)->searchName(insn, acceptOperands);
+    return insn.getError();
+}
 
 Error searchOpCode(CpuType cpuType, DisInsn &insn, StrBuffer &out) {
     cpu(cpuType)->searchOpCode(insn, out, matchOpCode);
