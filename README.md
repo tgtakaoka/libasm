@@ -143,8 +143,8 @@ It can read Intel HEX or Motorola S-Record input.
          i80486 V30 V33 V35 i8096 i80196KB i80196 i80196N i80296 MC68000
          MC68010 MC68020 MC68030 MC68040 H16 H8/300 H8/300H H8S/2000 H8S/2600
          H8/510 H8/520 H8/530 80C166 80C167 XC16X SH-1 SH-2 SH-DSP SH-2E SH-2A
-         TMS9900 TMS9980 TMS9995 TMS99105 TMS99110 Z8001 Z8002 NS32032 MN1610
-         MN1613 MN1613A J11 T11
+         V850 TMS9900 TMS9980 TMS9995 TMS99105 TMS99110 Z8001 Z8002 NS32032
+         MN1610 MN1613 MN1613A J11 T11
       -o <output>      : output file
       -l <list>        : list file
       <input>          : file can be Motorola S-Record or Intel HEX format
@@ -196,7 +196,7 @@ It can read Intel HEX or Motorola S-Record input.
       --sfr-name       : use name for core SFR (bool: 80C166)
       --short-direct   : use |addr| for short direct notation (bool: Z8001)
       --silicon        : silicon revision (default C30 1, C31 5, C32 2) (int: 320C30)
-      --sp-alias       : use SP for the stack pointer (bool: CP1600, 68000, H16, H8/300, H8/510, Z8001)
+      --sp-alias       : use SP for the stack pointer (bool: CP1600, 68000, H16, H8/300, H8/510, V850, Z8001)
       --use-absolute   : zero register indexing as absolute addressing (bool: 8096)
       --use-aux-name   : use aux register name ARn (bool: 32010)
       --use-port-name  : use port name PAn (bool: 32010)

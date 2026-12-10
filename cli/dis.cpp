@@ -50,6 +50,7 @@
 #include "dis_tms370.h"
 #include "dis_tms7000.h"
 #include "dis_tms9900.h"
+#include "dis_v850.h"
 #include "dis_z280.h"
 #include "dis_h16.h"
 #include "dis_z380.h"
@@ -97,6 +98,7 @@ c166::DisC166 dis166;
 tms370::DisTms370 dis370;
 tms7000::DisTms7000 dis7000;
 tms9900::DisTms9900 dis9900;
+v850::DisV850 disv850;
 z280::DisZ280 disz280;
 z380::DisZ380 disz380;
 z8000::DisZ8000 disz8000;
@@ -140,6 +142,7 @@ DisCommander commander{
         &dish8500,
         &dis166,
         &dissuperh,
+        &disv850,
         &dis9900,
         &disz8000,
         &dis32000,

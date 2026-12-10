@@ -94,6 +94,7 @@
 #include "dis_tms370.h"
 #include "dis_tms7000.h"
 #include "dis_tms9900.h"
+#include "dis_v850.h"
 #include "dis_z280.h"
 #include "dis_z380.h"
 #include "dis_z8.h"

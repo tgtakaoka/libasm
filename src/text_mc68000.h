@@ -119,7 +119,7 @@ using common::TEXT_LINK;
 using common::TEXT_LSL;
 using common::TEXT_LSR;
 extern const char TEXT_MOVE[];
-extern const char TEXT_MOVEA[];
+using common::TEXT_MOVEA;
 extern const char TEXT_MOVEM[];
 extern const char TEXT_MOVEP[];
 extern const char TEXT_MOVEQ[];

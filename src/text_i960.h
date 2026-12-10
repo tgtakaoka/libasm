@@ -51,7 +51,7 @@ extern const char TEXT_BAL[];
 extern const char TEXT_BALX[];
 extern const char TEXT_BBC[];
 extern const char TEXT_BBS[];
-extern const char TEXT_BE[];
+using common::TEXT_BE;
 extern const char TEXT_BG[];
 using common::TEXT_BGE;
 using common::TEXT_BL;

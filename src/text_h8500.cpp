@@ -71,7 +71,7 @@ constexpr char TEXT_TRAP_VS[] = "TRAP/VS";
 // H8/500-specific register names
 constexpr char TEXT_REG_BR[] = "BR";
 constexpr char TEXT_REG_CP[] = "CP";
-constexpr char TEXT_REG_EP[] = "EP";
+// constexpr char TEXT_REG_EP[] = "EP";
 // constexpr char TEXT_REG_FP[] = "FP";
 constexpr char TEXT_REG_TP[] = "TP";
 

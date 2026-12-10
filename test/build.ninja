@@ -863,6 +863,23 @@ build gen_tms9900: link gen_tms9900.o $
   dec_float.o value_parser.o parsers.o operators.o $
   gen_driver.o tokenized_text.o tokenizer.o
 
+# v850
+build test_dis_v850: run test_dis_v850.o $
+  dis_v850.o reg_v850.o table_v850.o text_v850.o $
+  dis_base.o config_base.o error_reporter.o formatters.o insn_base.o $
+  option_base.o reg_base.o str_buffer.o str_scanner.o text_common.o value.o $
+  value_formatter.o value_parser.o parsers.o operators.o dec_float.o $
+  fixed64.o ieee_float.o float80_base.o float80_hard.o float80_soft.o $
+  test_dis_helper.o test_asserter.o
+build gen_v850: link gen_v850.o $
+  dis_v850.o reg_v850.o table_v850.o text_v850.o $
+  config_base.o dis_base.o dis_formatter.o error_reporter.o formatters.o $
+  insn_base.o list_formatter.o option_base.o reg_base.o str_buffer.o $
+  str_scanner.o test_generator.o text_common.o value.o value_formatter.o $
+  fixed64.o ieee_float.o float80_base.o float80_hard.o float80_soft.o $
+  dec_float.o value_parser.o parsers.o operators.o $
+  gen_driver.o tokenized_text.o tokenizer.o
+
 # z8
 build test_asm_z8: run test_asm_z8.o $
   asm_z8.o reg_z8.o table_z8.o text_z8.o $
@@ -1056,6 +1073,7 @@ build test_tms320f:  phony test_asm_tms320f  test_dis_tms320f
 build test_tms370:   phony test_asm_tms370   test_dis_tms370
 build test_tms7000:  phony test_asm_tms7000  test_dis_tms7000
 build test_tms9900:  phony test_asm_tms9900  test_dis_tms9900
+build test_v850:     phony test_dis_v850
 build test_z380:     phony test_asm_z380     test_dis_z380
 build test_z280:     phony test_asm_z280     test_dis_z280
 build test_z8000:    phony test_asm_z8000    test_dis_z8000
@@ -1106,6 +1124,7 @@ build test: phony $
   test_tms370   $
   test_tms7000  $
   test_tms9900  $
+  test_v850     $
   test_z280     $
   test_z380     $
   test_z8       $
@@ -1147,6 +1166,7 @@ build gen: phony $
   gen_tms370   $
   gen_tms7000  $
   gen_tms9900  $
+  gen_v850     $
   gen_z280     $
   gen_z380     $
   gen_z8       $

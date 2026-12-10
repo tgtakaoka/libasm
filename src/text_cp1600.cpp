@@ -106,7 +106,7 @@ constexpr char TEXT_TCI[]   = "TCI";
 constexpr char TEXT_TSTR[]  = "TSTR";
 constexpr char TEXT_XORAT[] = "XOR@";
 // constexpr char TEXT_XOR[]  = "XOR";
-constexpr char TEXT_XORI[]  = "XORI";
+// constexpr char TEXT_XORI[]  = "XORI";
 constexpr char TEXT_XORR[]  = "XORR";
 
 // constexpr char TEXT_REG_PC[]  = "PC";

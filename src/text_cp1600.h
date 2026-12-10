@@ -108,7 +108,7 @@ using common::TEXT_SWAP;
 extern const char TEXT_TCI[];
 extern const char TEXT_TSTR[];
 extern const char TEXT_XORAT[];
-extern const char TEXT_XORI[];
+using common::TEXT_XORI;
 extern const char TEXT_XORR[];
 using common::TEXT_XOR;
 
