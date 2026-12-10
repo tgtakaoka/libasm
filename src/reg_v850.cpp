@@ -18,6 +18,7 @@
 
 #include "reg_base.h"
 #include "text_v850.h"
+#include "value_parser.h"
 
 namespace libasm {
 namespace v850 {
@@ -27,6 +28,17 @@ using namespace libasm::reg;
 using namespace text::v850;
 
 namespace {
+
+constexpr NameEntry REG_NAMES[] = {
+        {TEXT_REG_EP, REG_EP},
+        {TEXT_REG_GP, 4},
+        {TEXT_REG_LP, 31},
+        {TEXT_REG_SP, REG_SP},
+        {TEXT_REG_TP, 5},
+        {TEXT_REG_ZERO, 0},
+};
+
+constexpr NameTable REG_TABLE{ARRAY_RANGE(REG_NAMES)};
 
 // Indexed by system register number.
 constexpr const char *const SYS_REGS[] = {
@@ -59,7 +71,65 @@ constexpr const char *const CC_NAMES[] = {
         TEXT_CC_GT,
 };
 
+constexpr NameEntry CC_ALIASES[] = {
+        {TEXT_CC_L, 1},
+        {TEXT_CC_N, 4},
+        {TEXT_CC_NL, 9},
+        {TEXT_CC_P, 12},
+};
+
+constexpr NameTable CC_ALIAS_TABLE{ARRAY_RANGE(CC_ALIASES)};
+
 }  // namespace
+
+uint8_t parseRegName(StrScanner &scan, const ValueParser &parser) {
+    auto p = scan;
+    const auto symbol = parser.readRegName(p);
+    const auto *entry = REG_TABLE.searchText(symbol);
+    if (entry) {
+        scan = p;
+        return entry->name();
+    }
+    auto s = symbol;
+    if (!s.iexpect('R'))
+        return NO_REG;
+    // The whole symbol has to be the register name; r32 and r1x are symbols
+    // which merely start like one.
+    const auto num = parseRegNumber(s);
+    if (num < 0 || num >= NO_REG || s.size())
+        return NO_REG;
+    scan = p;
+    return static_cast<uint8_t>(num);
+}
+
+uint8_t parseSysRegName(StrScanner &scan, const ValueParser &parser) {
+    auto p = scan;
+    const auto symbol = parser.readRegName(p);
+    for (uint8_t regid = 0; regid < sizeof(SYS_REGS) / sizeof(SYS_REGS[0]); regid++) {
+        if (symbol.iequals_P(SYS_REGS[regid])) {
+            scan = p;
+            return regid;
+        }
+    }
+    return NO_REG;
+}
+
+uint8_t parseCcName(StrScanner &scan, const ValueParser &parser) {
+    auto p = scan;
+    const auto symbol = parser.readRegName(p);
+    for (uint8_t cc = 0; cc < NO_CC; cc++) {
+        if (symbol.iequals_P(CC_NAMES[cc])) {
+            scan = p;
+            return cc;
+        }
+    }
+    const auto *entry = CC_ALIAS_TABLE.searchText(symbol);
+    if (entry) {
+        scan = p;
+        return entry->name();
+    }
+    return NO_CC;
+}
 
 StrBuffer &outRegName(StrBuffer &out, uint8_t regno) {
     return out.letter('R').int16(regno);

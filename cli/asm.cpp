@@ -52,6 +52,7 @@
 #include "asm_tms370.h"
 #include "asm_tms7000.h"
 #include "asm_tms9900.h"
+#include "asm_v850.h"
 #include "asm_z280.h"
 #include "asm_z380.h"
 #include "asm_z8.h"
@@ -98,6 +99,7 @@ c166::AsmC166 asm166;
 tms370::AsmTms370 asm370;
 tms7000::AsmTms7000 asm7000;
 tms9900::AsmTms9900 asm9900;
+v850::AsmV850 asmv850;
 z280::AsmZ280 asmz280;
 z380::AsmZ380 asmz380;
 z8000::AsmZ8000 asmz8000;
@@ -122,6 +124,7 @@ IntelDirective dir8080(asm8080);
 IntelDirective dir8086(asm8086);
 IntelDirective dir8096(asm8096);
 IntelDirective dir9900(asm9900);
+V850Directive dirv850(asmv850);
 MostekDirective dir6502(asm6502);
 MotorolaDirective dir68000(asm68000);
 HitachiDirective dir8300(asm8300);
@@ -183,6 +186,7 @@ AsmCommander commander{
         &dirh8500,
         &dir166,
         &dirsuperh,
+        &dirv850,
         &dir9900,
         &dirz8000,
         &dir32000,

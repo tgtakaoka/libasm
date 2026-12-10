@@ -469,6 +469,14 @@ bool I960SymbolParser::instructionLetter(char c) const {
     return SimpleSymbolParser::instructionLetter(c) || c == '.';
 }
 
+bool V850SymbolParser::locationSymbol(StrScanner &scan) const {
+    return SymbolParser::locationSymbol(scan, '.');
+}
+
+bool V850SymbolParser::instructionLetter(char c) const {
+    return SimpleSymbolParser::instructionLetter(c) || c == '.';
+}
+
 bool Ns32000SymbolParser::instructionLetter(char c) const {
     return SimpleSymbolParser::instructionLetter(c) || c == '.';
 }

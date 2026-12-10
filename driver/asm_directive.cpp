@@ -310,6 +310,13 @@ I960Directive::I960Directive(Assembler &assembler) : IntelDirective(assembler) {
     registerPseudo(".set", &I960Directive::setVariable);
 }
 
+V850Directive::V850Directive(Assembler &assembler) : IntelDirective(assembler) {
+    disablePseudo(".equ");
+    disablePseudo(".set");
+    registerPseudo(".equ", &V850Directive::setVariable);
+    registerPseudo(".set", &V850Directive::setVariable);
+}
+
 NationalDirective::NationalDirective(Assembler &assembler) : IntelDirective(assembler) {
     disablePseudo(".set");
     registerPseudo("=", &NationalDirective::defineConstant);

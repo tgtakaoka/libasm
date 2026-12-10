@@ -142,6 +142,11 @@ struct I960Directive : IntelDirective {
     I960Directive(Assembler &assembler);
 };
 
+// GNU as gives .equ and .set the symbol name as their first operand.
+struct V850Directive : IntelDirective {
+    V850Directive(Assembler &assembler);
+};
+
 struct NationalDirective : IntelDirective {
     NationalDirective(Assembler &assembler);
 };

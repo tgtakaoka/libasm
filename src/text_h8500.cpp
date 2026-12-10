@@ -73,7 +73,7 @@ constexpr char TEXT_REG_BR[] = "BR";
 constexpr char TEXT_REG_CP[] = "CP";
 // constexpr char TEXT_REG_EP[] = "EP";
 // constexpr char TEXT_REG_FP[] = "FP";
-constexpr char TEXT_REG_TP[] = "TP";
+// constexpr char TEXT_REG_TP[] = "TP";
 
 // clang-format on
 }  // namespace h8500

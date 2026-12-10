@@ -183,7 +183,7 @@ extern const char TEXT_CC_[];
 using common::TEXT_CC_NC;
 extern const char TEXT_CC_NET[];
 using common::TEXT_CC_NE;
-extern const char TEXT_CC_N[];
+using common::TEXT_CC_N;
 extern const char TEXT_CC_NN[];
 extern const char TEXT_CC_NUSR0[];
 extern const char TEXT_CC_NUSR1[];

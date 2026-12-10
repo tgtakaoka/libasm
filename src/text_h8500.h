@@ -147,7 +147,7 @@ extern const char TEXT_REG_BR[];
 extern const char TEXT_REG_CP[];
 using common::TEXT_REG_EP;
 using common::TEXT_REG_FP;
-extern const char TEXT_REG_TP[];
+using common::TEXT_REG_TP;
 
 // clang-format on
 }  // namespace h8500

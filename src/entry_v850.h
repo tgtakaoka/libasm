@@ -58,6 +58,15 @@ enum AddrMode : uint8_t {
     M_EP8W = 18,    // disp8[ep] with disp8 a multiple of 4, bits 6-1 hold disp8/4
     M_REL9 = 19,    // disp9, bits 15-11 and 6-4 hold disp9 bits 8-4 and 3-1
     M_REL22 = 20,   // disp22, bits 5-0 and 31-17 hold disp22 bits 21-16 and 15-1
+    // What the assembler's parser reports; which field an operand occupies, and
+    // what a bare expression means, follows from the entry it matches.  These
+    // never appear in a table entry.
+    M_GREG = 21,   // a general-purpose register
+    M_SREG = 22,   // a system register name
+    M_CC = 23,     // a condition name
+    M_IREG = 24,   // [reg]
+    M_DISP = 25,   // expression[reg]
+    M_VALUE = 26,  // a bare expression
 };
 
 // The bits an operand of |mode| occupies.

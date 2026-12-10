@@ -162,6 +162,14 @@ Error DisV850::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) const
         const auto disp = ((code & 0x3F) << 16) | (upperOf(code) & ~1);
         return decodeRelative(insn, out, signExtend(disp, 22), 22);
     }
+    case M_GREG:
+    case M_SREG:
+    case M_CC:
+    case M_IREG:
+    case M_DISP:
+    case M_VALUE:
+        // Reported by the assembler's parser only; no table entry names them.
+        break;
     }
     return OK;
 }

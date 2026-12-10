@@ -278,6 +278,7 @@ build table_tms9900.o: cxx ${root}/src/table_tms9900.cpp
 build text_tms9900.o:  cxx ${root}/src/text_tms9900.cpp
 
 # v850
+build asm_v850.o:   cxx ${root}/src/asm_v850.cpp
 build dis_v850.o:   cxx ${root}/src/dis_v850.cpp
 build reg_v850.o:   cxx ${root}/src/reg_v850.cpp
 build table_v850.o: cxx ${root}/src/table_v850.cpp

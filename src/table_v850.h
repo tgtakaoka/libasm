@@ -32,6 +32,7 @@ struct TableV850 final : InsnTable<CpuType> {
 extern const TableV850 TABLE;
 
 Error searchOpCode(CpuType, DisInsn &insn, StrBuffer &out);
+Error searchName(CpuType, AsmInsn &insn);
 
 }  // namespace v850
 }  // namespace libasm

@@ -2221,6 +2221,39 @@ and `sh2a` an external adjudicator for the first time.
   banked mode numbers pages from $10000 and botches page<->fixed PC-relative
   branches. Nothing m68hc1x-relevant changed in binutils 2.44 -> 2.47.
 
+### V850
+
+- Source of truth is the **V850E/MS1, V850E/MS2 Architecture User's Manual**
+  (U12197EJ6V0UM), which also covers the V850: Table 1-1 and Appendix D list
+  what the V850 lacks.  Table B-2 has typos (DIHV, SATSUBR 000101, SXH 001100,
+  LD.W 111010) -- transcribe from the section 5.3 pages and Appendix C.
+  `v850-elf-as -mv850` is the cross-check; ASL has no V850.
+- **The r0-destination encodings Appendix C gives to another instruction or
+  leaves RFU are rejected** (user decision, 2026-12-10): the manual says "Do
+  not specify r0" for them, and Appendix D calls them meaningless.  Model it
+  with nonzero AddrModes (`M_R1NZ`, `M_R2NZ`), which the dis matcher turns down
+  and the asm reports as REGISTER_NOT_ALLOWED.  `MOV reg1, r0` is NOT in that
+  set: the manual allows it, GNU as rejects it, so the autogen gas-test stops
+  at that line.
+- Register names follow the cross-arch sp-alias convention: the assembler
+  always accepts `zero`, `sp`, `gp`, `tp`, `ep` and `lp` (Figure 2-1; GNU as
+  also takes `hp` for r2, which the manual does not name), and the
+  disassembler writes `rN` unless `sp-alias` (default off) asks for `SP`.
+- **GNU as reads a numeric branch operand as the DISPLACEMENT** (`jr 0x100`
+  jumps 0x100 bytes ahead), not the target.  Sources for gas name a label or
+  `.+N`; `gen_v850` sets `relative` + `origin-char=.` for the gas output, and
+  no link step is needed.
+- `gen_v850` keeps `r0` apart from the other registers, which the number
+  tokenizer would collapse into one, so that each register field is also
+  generated holding a nonzero number; with r0 collapsed, most forms only ever
+  encoded their register fields as zero.
+- The table matches the whole 32-bit code (first halfword in bits 15-0, second
+  in 31-16, read when bits 10-9 of the first are both set) while Config stays
+  OPCODE_16BIT for the listing; `EntryInsnBase<CodeConfig, Entry>` carries the
+  wider opcode.
+- The program counter is 24 bits, and a carry out of the top is dropped:
+  branch targets wrap in both asm and dis.
+
 ---
 
 ## Helper scripts (`scripts/`)
