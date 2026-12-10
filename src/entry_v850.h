@@ -73,21 +73,22 @@ enum AddrMode : uint8_t {
     M_PIMM5 = 32,   // imm5 zero-extended, bits 5-1
     M_SP = 33,      // sp
     M_PIMM = 34,    // imm16 or imm32 loaded into ep, ff in bits 20-19
+    M_IMM5F = 35,   // imm5 sign-extended, bits 4-0, when the value fits
     // What the assembler's parser reports; which field an operand occupies, and
     // what a bare expression means, follows from the entry it matches.  These
     // never appear in a table entry.
-    M_GREG = 35,   // a general-purpose register
-    M_SREG = 36,   // a system register name
-    M_CC = 37,     // a condition name
-    M_IREG = 38,   // [reg]
-    M_DISP = 39,   // expression[reg]
-    M_VALUE = 40,  // a bare expression
+    M_GREG = 36,   // a general-purpose register
+    M_SREG = 37,   // a system register name
+    M_CC = 38,     // a condition name
+    M_IREG = 39,   // [reg]
+    M_DISP = 40,   // expression[reg]
+    M_VALUE = 41,  // a bare expression
 };
 
 // The bits an operand of |mode| occupies.
 static inline constexpr Code operandMask(AddrMode mode) {
     return mode == M_R1 || mode == M_R1NZ || mode == M_IR1 || mode == M_SR1 || mode == M_IMM5 ||
-                           mode == M_UIMM5
+                           mode == M_UIMM5 || mode == M_IMM5F
                    ? UINT32_C(0x0000001F)
            : mode == M_R2 || mode == M_R2NZ || mode == M_SR2 ? UINT32_C(0x0000F800)
            : mode == M_IMM16 || mode == M_UIMM16             ? UINT32_C(0xFFFF0000)

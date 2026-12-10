@@ -41,21 +41,38 @@ struct Operand final : ErrorAt {
     // The register of M_GREG, M_IREG and M_DISP, the system register of M_SREG
     // and the condition code of M_CC.
     uint8_t regno;
+    // The registers of M_LIST, bit n standing for rn.
+    uint32_t regs;
     Value val;
-    Operand() : mode(M_NONE), regno(0), val() {}
+    Operand() : mode(M_NONE), regno(0), regs(0), val() {}
 };
 
 struct AsmInsn final : AsmInsnImpl<Config>, EntryInsn {
-    AsmInsn(Insn &insn) : AsmInsnImpl(insn) {}
+    AsmInsn(Insn &insn) : AsmInsnImpl(insn), _extra(0), _extraHalfwords(0) {}
 
     Operand operands[MAX_OPERANDS];
+
+    // The immediate MOV imm32 and PREPARE carry after the instruction code.
+    void setExtra(uint32_t extra, uint8_t halfwords) {
+        _extra = extra;
+        _extraHalfwords = halfwords;
+    }
 
     void emitInsn() {
         const auto code = opCode();
         emitUint16(static_cast<uint16_t>(code), 0);
-        if (isLongCode(static_cast<uint16_t>(code)))
-            emitUint16(static_cast<uint16_t>(code >> 16), 2);
+        uint8_t pos = 2;
+        if (isLongCode(static_cast<uint16_t>(code))) {
+            emitUint16(static_cast<uint16_t>(code >> 16), pos);
+            pos += 2;
+        }
+        for (uint8_t i = 0; i < _extraHalfwords; i++, pos += 2)
+            emitUint16(static_cast<uint16_t>(_extra >> (i * 16)), pos);
     }
+
+private:
+    uint32_t _extra;
+    uint8_t _extraHalfwords;
 };
 
 struct DisInsn final : DisInsnImpl<Config>, EntryInsn {

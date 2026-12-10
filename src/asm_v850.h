@@ -27,6 +27,7 @@ struct AsmV850 final : Assembler, Config {
     AsmV850(const ValueParser::Plugins &plugins = defaultPlugins());
 
 private:
+    Error parseRegList(StrScanner &scan, Operand &op) const;
     Error parseOperand(StrScanner &scan, Operand &op) const;
 
     void encodeRegister(AsmInsn &insn, const Operand &op, AddrMode mode) const;
@@ -34,6 +35,7 @@ private:
     void encodeImmediate(AsmInsn &insn, const Operand &op, AddrMode mode) const;
     void encodeDisplacement(AsmInsn &insn, const Operand &op, AddrMode mode) const;
     void encodeRelative(AsmInsn &insn, const Operand &op, AddrMode mode) const;
+    void encodePrepareImm(AsmInsn &insn, const Operand &op) const;
     void encodeOperand(AsmInsn &insn, const Operand &op, AddrMode mode) const;
 
     Error encodeImpl(StrScanner &scan, Insn &insn) const override;

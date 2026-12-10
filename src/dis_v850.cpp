@@ -170,6 +170,7 @@ Error DisV850::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) const
         break;
     }
     case M_IMM5:
+    case M_IMM5F:
         outDec(out, code & 0x1F, -5);
         break;
     case M_UIMM5:

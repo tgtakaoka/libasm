@@ -123,6 +123,15 @@ uint32_t decodeRegList(uint32_t code) {
     return regs;
 }
 
+uint32_t encodeRegList(uint32_t regs) {
+    uint32_t code = 0;
+    for (uint8_t i = 0; i < sizeof(LIST_BITS); i++) {
+        if (regs & (UINT32_C(1) << (20 + i)))
+            code |= UINT32_C(1) << LIST_BITS[i];
+    }
+    return code;
+}
+
 uint8_t parseRegName(StrScanner &scan, const ValueParser &parser) {
     auto p = scan;
     const auto symbol = parser.readRegName(p);

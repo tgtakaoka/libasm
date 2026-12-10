@@ -64,11 +64,55 @@ AsmV850::AsmV850(const ValueParser::Plugins &plugins)
     reset();
 }
 
+// A list12 operand names registers of r20 to r31, singly or as a range.
+Error AsmV850::parseRegList(StrScanner &scan, Operand &op) const {
+    auto p = scan;
+    if (p.skipSpaces().expect('}')) {
+        scan = p;
+        return OK;
+    }
+    while (true) {
+        const auto at = p.skipSpaces();
+        const auto first = parseRegName(p, parser());
+        if (first == NO_REG)
+            return op.setError(at, UNKNOWN_OPERAND);
+        auto last = first;
+        if (p.skipSpaces().expect('-')) {
+            const auto lastAt = p.skipSpaces();
+            last = parseRegName(p, parser());
+            if (last == NO_REG)
+                return op.setError(lastAt, UNKNOWN_OPERAND);
+            if (last < first)
+                return op.setError(at, ILLEGAL_REGISTER);
+        }
+        const auto regs = ((UINT32_C(2) << last) - 1) & ~((UINT32_C(1) << first) - 1);
+        if (regs & ~REG_LIST_MASK)
+            return op.setError(at, REGISTER_NOT_ALLOWED);
+        if (op.regs & regs)
+            return op.setError(at, DUPLICATE_REGISTER);
+        op.regs |= regs;
+        if (p.skipSpaces().expect('}'))
+            break;
+        if (!p.expect(','))
+            return op.setError(p, MISSING_CLOSING_DELIMITER);
+    }
+    scan = p;
+    return OK;
+}
+
 Error AsmV850::parseOperand(StrScanner &scan, Operand &op) const {
     auto p = scan.skipSpaces();
     op.setAt(p);
     if (endOfLine(p))
         return OK;
+
+    if (p.expect('{')) {
+        if (parseRegList(p, op))
+            return op.getError();
+        op.mode = M_LIST;
+        scan = p;
+        return OK;
+    }
 
     if (p.expect('[')) {
         const auto at = p.skipSpaces();
@@ -129,9 +173,12 @@ Error AsmV850::parseOperand(StrScanner &scan, Operand &op) const {
 
 void AsmV850::encodeRegister(AsmInsn &insn, const Operand &op, AddrMode mode) const {
     // Appendix C gives a field holding r0 to another instruction, or to none.
-    if ((mode == M_R1NZ || mode == M_R2NZ) && op.regno == 0)
+    if ((mode == M_R1NZ || mode == M_R2NZ || mode == M_IR1X) && op.regno == 0)
         insn.setErrorIf(op, REGISTER_NOT_ALLOWED);
-    const auto pos = (mode == M_R2 || mode == M_R2NZ) ? 11 : 0;
+    const auto pos = (mode == M_R2 || mode == M_R2NZ) ? 11
+                     : mode == M_R3                   ? 27
+                     : mode == M_IR1X                 ? 16
+                                                      : 0;
     insn.embed(static_cast<Code>(op.regno) << pos);
 }
 
@@ -159,9 +206,33 @@ void AsmV850::encodeImmediate(AsmInsn &insn, const Operand &op, AddrMode mode) c
     const auto u = val.getUnsigned();
     switch (mode) {
     case M_IMM5:
+    case M_IMM5F:
         if (val.overflow(15, -16))
             insn.setErrorIf(op, OVERFLOW_RANGE);
         insn.embed(u & 0x1F);
+        break;
+    case M_IMM6:
+        if (val.overflow(63))
+            insn.setErrorIf(op, OVERFLOW_RANGE);
+        insn.embed(u & 0x3F);
+        break;
+    case M_IMM9:
+    case M_UIMM9:
+        if (mode == M_IMM9 ? val.overflow(255, -256) : val.overflow(511))
+            insn.setErrorIf(op, OVERFLOW_RANGE);
+        insn.embed(u & 0x1F);
+        insn.embed(static_cast<Code>((u >> 5) & 0xF) << 18);
+        break;
+    case M_PIMM5:
+        if (val.overflow(31))
+            insn.setErrorIf(op, OVERFLOW_RANGE);
+        insn.embed((u & 0x1F) << 1);
+        break;
+    case M_IMM32:
+        if (val.overflowUint32())
+            insn.setErrorIf(op, OVERFLOW_RANGE);
+        insn.embed(static_cast<Code>(u & 0xFFFF) << 16);
+        insn.setExtra(u >> 16, 1);
         break;
     case M_UIMM5:
         if (val.overflow(31))
@@ -222,6 +293,25 @@ void AsmV850::encodeDisplacement(AsmInsn &insn, const Operand &op, AddrMode mode
             insn.setErrorIf(op, OPERAND_NOT_ALIGNED);
         insn.embed((disp >> 1) & 0x7E);
         break;
+    case M_D16BU:
+        if (val.overflowInt16())
+            insn.setErrorIf(op, OVERFLOW_RANGE);
+        insn.embed(op.regno);
+        insn.embed((disp & 1) << 5);
+        insn.embed(static_cast<Code>(disp & 0xFFFE) << 16);
+        break;
+    case M_EP4:
+        if (val.overflow(0xF))
+            insn.setErrorIf(op, OVERFLOW_RANGE);
+        insn.embed(disp & 0xF);
+        break;
+    case M_EP5H:
+        if (val.overflow(0x1F))
+            insn.setErrorIf(op, OVERFLOW_RANGE);
+        if (disp & 1)
+            insn.setErrorIf(op, OPERAND_NOT_ALIGNED);
+        insn.embed((disp >> 1) & 0xF);
+        break;
     default:
         break;
     }
@@ -253,6 +343,27 @@ void AsmV850::encodeRelative(AsmInsn &insn, const Operand &op, AddrMode mode) co
     }
 }
 
+// Bits 20 and 19 select what follows the instruction: a 16-bit immediate
+// sign-extended, one shifted left by 16, or a 32-bit one.  The shortest which
+// holds the value is taken, and an undefined symbol takes the shortest; a later
+// pass settles it.
+void AsmV850::encodePrepareImm(AsmInsn &insn, const Operand &op) const {
+    const auto &val = op.val;
+    if (val.overflowUint32())
+        insn.setErrorIf(op, OVERFLOW_RANGE);
+    const auto u = val.getUnsigned();
+    if (val.isUndefined() || !overflowDelta(signExtend(u, 32), 16)) {
+        insn.embed(UINT32_C(1) << 19);
+        insn.setExtra(u & 0xFFFF, 1);
+    } else if ((u & 0xFFFF) == 0) {
+        insn.embed(UINT32_C(2) << 19);
+        insn.setExtra(u >> 16, 1);
+    } else {
+        insn.embed(UINT32_C(3) << 19);
+        insn.setExtra(u, 2);
+    }
+}
+
 void AsmV850::encodeOperand(AsmInsn &insn, const Operand &op, AddrMode mode) const {
     switch (mode) {
     case M_R1:
@@ -260,6 +371,8 @@ void AsmV850::encodeOperand(AsmInsn &insn, const Operand &op, AddrMode mode) con
     case M_R1NZ:
     case M_R2NZ:
     case M_IR1:
+    case M_R3:
+    case M_IR1X:
         encodeRegister(insn, op, mode);
         break;
     case M_SR1:
@@ -271,16 +384,34 @@ void AsmV850::encodeOperand(AsmInsn &insn, const Operand &op, AddrMode mode) con
     case M_IMM16:
     case M_UIMM16:
     case M_BIT3:
+    case M_IMM5F:
+    case M_IMM6:
+    case M_IMM9:
+    case M_UIMM9:
+    case M_PIMM5:
+    case M_IMM32:
         encodeImmediate(insn, op, mode);
         break;
     case M_CC4:
         insn.embed(op.regno);
+        break;
+    case M_CCX:
+        insn.embed(static_cast<Code>(op.regno) << 17);
+        break;
+    case M_LIST:
+        insn.embed(encodeRegList(op.regs));
+        break;
+    case M_PIMM:
+        encodePrepareImm(insn, op);
         break;
     case M_D16:
     case M_D16H:
     case M_EP7:
     case M_EP8H:
     case M_EP8W:
+    case M_D16BU:
+    case M_EP4:
+    case M_EP5H:
         encodeDisplacement(insn, op, mode);
         break;
     case M_REL9:
