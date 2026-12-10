@@ -50,6 +50,7 @@ ARCHS = \
 	tms370   \
 	tms7000  \
 	tms9900  \
+	v850     \
 	z280     \
 	z380     \
 	z8       \
@@ -114,6 +115,7 @@ TGT_tms320f  = tms320c30 tms320c31 tms320c32
 TGT_tms370   = tms370
 TGT_tms7000  = tms7000
 TGT_tms9900  = tms9900 tms9980 tms9995 tms99105 tms99110
+TGT_v850     = v850
 TGT_z280     = z280
 TGT_z380     = z380
 TGT_z8000    = z8001 z8002 z8070
@@ -232,6 +234,7 @@ CPU_v30emu   = V30EMU
 CPU_v30      = V30
 CPU_v33      = V33
 CPU_v35      = V35
+CPU_v850     = V850
 CPU_w65c02s  = W65C02S
 CPU_w65c816  = 65816
 CPU_z180     = Z180

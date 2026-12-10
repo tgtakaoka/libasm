@@ -1,0 +1,52 @@
+/*
+ * Copyright 2026 Tadashi G. Takaoka
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef __LIBASM_INSN_V850_H__
+#define __LIBASM_INSN_V850_H__
+
+#include "config_v850.h"
+#include "entry_v850.h"
+#include "insn_base.h"
+#include "reg_v850.h"
+
+namespace libasm {
+namespace v850 {
+
+// The table matches the whole instruction code, which is wider than the
+// halfword Config lists by.
+struct CodeConfig {
+    using opcode_t = Code;
+};
+
+struct EntryInsn : EntryInsnBase<CodeConfig, Entry> {
+    AddrMode mode(uint_fast8_t pos) const { return flags().mode(pos); }
+};
+
+struct DisInsn final : DisInsnImpl<Config>, EntryInsn {
+    DisInsn(Insn &insn, DisMemory &memory, const StrBuffer &out) : DisInsnImpl(insn, memory, out) {}
+};
+
+}  // namespace v850
+}  // namespace libasm
+
+#endif  // __LIBASM_INSN_V850_H__
+
+// Local Variables:
+// mode: c++
+// c-basic-offset: 4
+// tab-width: 4
+// End:
+// vim: set ft=cpp et ts=4 sw=4:

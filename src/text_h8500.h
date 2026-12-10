@@ -145,7 +145,7 @@ using common::TEXT_REG_SR;
 // H8/500-specific register names
 extern const char TEXT_REG_BR[];
 extern const char TEXT_REG_CP[];
-extern const char TEXT_REG_EP[];
+using common::TEXT_REG_EP;
 using common::TEXT_REG_FP;
 extern const char TEXT_REG_TP[];
 

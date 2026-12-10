@@ -280,15 +280,15 @@ constexpr char TEXT_XADD[]     = "XADD";
 
 // V series
 constexpr char TEXT_ADD4S[] = "ADD4S";
-constexpr char TEXT_CLR1[]  = "CLR1";
+// constexpr char TEXT_CLR1[]  = "CLR1";
 constexpr char TEXT_CMP4S[] = "CMP4S";
 // constexpr char TEXT_EXT[] = "EXT";
-constexpr char TEXT_NOT1[]  = "NOT1";
+// constexpr char TEXT_NOT1[]  = "NOT1";
 constexpr char TEXT_REPC[]  = "REPC";
 constexpr char TEXT_REPNC[] = "REPNC";
 constexpr char TEXT_ROL4[]  = "ROL4";
 constexpr char TEXT_ROR4[]  = "ROR4";
-constexpr char TEXT_SET1[]  = "SET1";
+// constexpr char TEXT_SET1[]  = "SET1";
 constexpr char TEXT_SUB4S[] = "SUB4S";
 constexpr char TEXT_TEST1[] = "TEST1";
 

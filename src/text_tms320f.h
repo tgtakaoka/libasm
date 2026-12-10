@@ -92,7 +92,7 @@ extern const char TEXT_BNVD[];
 using common::TEXT_BNV;
 extern const char TEXT_BNZD[];
 using common::TEXT_BNZ;
-extern const char TEXT_BN[];
+using common::TEXT_BN;
 extern const char TEXT_BPD[];
 using common::TEXT_BP;
 extern const char TEXT_BRD[];

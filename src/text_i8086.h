@@ -285,15 +285,15 @@ extern const char TEXT_XADD[];
 
 // V series
 extern const char TEXT_ADD4S[];
-extern const char TEXT_CLR1[];
+using common::TEXT_CLR1;
 extern const char TEXT_CMP4S[];
 using common::TEXT_EXT;
-extern const char TEXT_NOT1[];
+using common::TEXT_NOT1;
 extern const char TEXT_REPC[];
 extern const char TEXT_REPNC[];
 extern const char TEXT_ROL4[];
 extern const char TEXT_ROR4[];
-extern const char TEXT_SET1[];
+using common::TEXT_SET1;
 extern const char TEXT_SUB4S[];
 extern const char TEXT_TEST1[];
 
