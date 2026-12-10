@@ -513,12 +513,17 @@ $(eval $(call gas-c166-rule,xc16x))
 # step is needed, so objcopy moves the section to its final address directly.
 # The origin must match the org of the source.
 V850_TEXT_ORG = 0x00200000
-gas-%_v850.hex: %_v850.gas
-	v850-elf-as -mv850 --warn -o $*_v850.p -al=$*_v850.lst $*_v850.gas
+# $(1) target suffix, which is also the -m option naming the CPU.
+define gas-v850-rule
+gas-%_$(1).hex: %_$(1).gas
+	v850-elf-as -m$(1) --warn -o $$*_$(1).p -al=$$*_$(1).lst $$*_$(1).gas
 	v850-elf-objcopy -O ihex -j .text \
-		--adjust-section-vma .text=$(V850_TEXT_ORG) $*_v850.p /dev/stdout \
-	| tr -d '\015' > $*_v850.hex
-	v850-elf-objdump -d -m v850 $*_v850.p > $*_v850.dis
+		--adjust-section-vma .text=$(V850_TEXT_ORG) $$*_$(1).p /dev/stdout \
+	| tr -d '\015' > $$*_$(1).hex
+	v850-elf-objdump -d -m $(1) $$*_$(1).p > $$*_$(1).dis
+endef
+$(eval $(call gas-v850-rule,v850))
+$(eval $(call gas-v850-rule,v850e))
 
 # Local Variables:
 # mode: makefile-gmake
