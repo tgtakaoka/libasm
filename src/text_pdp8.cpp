@@ -30,7 +30,7 @@ constexpr char TEXT_CPU_IM6100[] = "IM6100";
 // IM6100
 constexpr char TEXT_ACL[]  = "ACL";
 // constexpr char TEXT_AND[] = "AND";
-constexpr char TEXT_BSW[]  = "BSW";
+// constexpr char TEXT_BSW[]  = "BSW";
 constexpr char TEXT_CAF[]  = "CAF";
 constexpr char TEXT_CAM[]  = "CAM";
 constexpr char TEXT_CIA[]  = "CIA";

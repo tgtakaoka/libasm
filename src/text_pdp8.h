@@ -33,7 +33,7 @@ extern const char TEXT_CPU_IM6100[];
 // IM6100
 extern const char TEXT_ACL[];
 using common::TEXT_AND;
-extern const char TEXT_BSW[];
+using common::TEXT_BSW;
 extern const char TEXT_CAF[];
 extern const char TEXT_CAM[];
 extern const char TEXT_CIA[];

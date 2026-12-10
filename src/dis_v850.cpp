@@ -37,13 +37,16 @@ constexpr char OPT_DESC_SP_ALIAS[] = "use SP for the stack pointer";
 DisV850::DisV850(const ValueFormatter::Plugins &plugins)
     : Disassembler(plugins, &_opt_spAlias),
       Config(TABLE),
-      _opt_spAlias(this, &DisV850::setSpAlias, OPT_BOOL_SP_ALIAS, OPT_DESC_SP_ALIAS) {
+      _opt_spAlias(this, &DisV850::setSpAlias, OPT_BOOL_SP_ALIAS, OPT_DESC_SP_ALIAS,
+              &_opt_canonicalImm),
+      _opt_canonicalImm(this, &DisV850::setCanonicalImm, OPT_BOOL_CANONICAL_IMM, nullptr) {
     reset();
 }
 
 void DisV850::reset() {
     Disassembler::reset();
     setSpAlias(false);
+    setCanonicalImm(false);
 }
 
 Error DisV850::setSpAlias(bool enable) {
@@ -51,11 +54,16 @@ Error DisV850::setSpAlias(bool enable) {
     return OK;
 }
 
-// r3 is the stack pointer (Figure 2-1).
+// r3 is the stack pointer (Figure 2-1), which PREPARE and DISPOSE use.
 StrBuffer &DisV850::outReg(StrBuffer &out, uint8_t regno) const {
     if (_spAlias && regno == REG_SP)
         return out.text_P(TEXT_REG_SP);
     return outRegName(out, regno);
+}
+
+Error DisV850::setCanonicalImm(bool enable) {
+    _canonicalImm = enable;
+    return OK;
 }
 
 namespace {
@@ -85,6 +93,52 @@ Error DisV850::decodeRelative(DisInsn &insn, StrBuffer &out, int32_t delta, uint
     return OK;
 }
 
+// Each run of consecutive registers is written as a range.
+StrBuffer &DisV850::outRegList(StrBuffer &out, uint32_t regs) const {
+    out.letter('{');
+    auto first = true;
+    for (uint8_t regno = 20; regno < 32; regno++) {
+        if ((regs & (UINT32_C(1) << regno)) == 0)
+            continue;
+        auto last = regno;
+        while (last < 31 && (regs & (UINT32_C(1) << (last + 1))))
+            last++;
+        if (!first)
+            out.comma();
+        outRegName(out, regno);
+        if (last != regno)
+            outRegName(out.letter('-'), last);
+        first = false;
+        regno = last;
+    }
+    return out.letter('}');
+}
+
+// Bits 20 and 19 say what follows in the halfwords after the instruction: a
+// 16-bit immediate sign-extended, one shifted left by 16, or a 32-bit one.
+Error DisV850::decodePrepareImm(DisInsn &insn, StrBuffer &out) const {
+    const auto ff = (insn.opCode() >> 19) & 3;
+    const auto low = insn.readUint16();
+    uint32_t value = low;
+    if (ff == 3)
+        value |= static_cast<uint32_t>(insn.readUint16()) << 16;
+    if (insn.getError())
+        return insn.setError(out, insn);
+    if (ff == 1) {
+        outHex(out, low, -16);
+        return OK;
+    }
+    if (ff == 2)
+        value <<= 16;
+    // An immediate which a shorter form holds assembles back to that form.
+    if (_canonicalImm && (!ConfigBase::overflowDelta(signExtend(value, 32), 16) ||
+                                 (ff == 3 && (value & 0xFFFF) == 0))) {
+        return insn.setError(out, ILLEGAL_OPERAND_MODE);
+    }
+    outHex(out, value, 32);
+    return OK;
+}
+
 Error DisV850::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) const {
     const auto code = insn.opCode();
     switch (mode) {
@@ -106,7 +160,7 @@ Error DisV850::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) const
         // A reserved number leaves the result undefined, and LDSR may not
         // write the read-only ECR (Table 2-1).
         const auto regid = mode == M_SR1 ? reg1Of(code) : reg2Of(code);
-        const auto name_P = sysRegName_P(regid);
+        const auto name_P = sysRegName_P(cpuType(), regid);
         if (name_P == nullptr || (mode == M_SR2 && regid == SREG_ECR)) {
             insn.setError(out, ILLEGAL_REGISTER);
             outDec(out, regid, 5);
@@ -162,6 +216,60 @@ Error DisV850::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) const
         const auto disp = ((code & 0x3F) << 16) | (upperOf(code) & ~1);
         return decodeRelative(insn, out, signExtend(disp, 22), 22);
     }
+    case M_R3:
+        outReg(out, (code >> 27) & 0x1F);
+        break;
+    case M_IR1X:
+        outReg(out.letter('['), (code >> 16) & 0x1F).letter(']');
+        break;
+    case M_IMM32: {
+        const auto value = upperOf(code) | (static_cast<uint32_t>(insn.readUint16()) << 16);
+        if (insn.getError())
+            return insn.setError(out, insn);
+        // An immediate which fits imm5 assembles back to MOV imm5, reg2.
+        if (_canonicalImm && !ConfigBase::overflowDelta(signExtend(value, 32), 5))
+            return insn.setError(out, ILLEGAL_OPERAND_MODE);
+        outHex(out, value, 32);
+        break;
+    }
+    case M_IMM6:
+        outDec(out, code & 0x3F, 6);
+        break;
+    case M_IMM9:
+    case M_UIMM9: {
+        const auto value = (code & 0x1F) | (((code >> 18) & 0xF) << 5);
+        outDec(out, value, mode == M_IMM9 ? -9 : 9);
+        break;
+    }
+    case M_CCX:
+        outCcName(out, (code >> 17) & 0xF);
+        break;
+    case M_D16BU: {
+        const auto disp = (upperOf(code) & ~1) | ((code >> 5) & 1);
+        outHex(out, disp, -16);
+        outReg(out.letter('['), reg1Of(code)).letter(']');
+        break;
+    }
+    case M_EP4:
+    case M_EP5H: {
+        auto disp = code & 0xF;
+        if (mode == M_EP5H)
+            disp <<= 1;
+        outHex(out, disp, 5);
+        out.letter('[').text_P(TEXT_REG_EP).letter(']');
+        break;
+    }
+    case M_LIST:
+        outRegList(out, decodeRegList(code));
+        break;
+    case M_PIMM5:
+        outDec(out, (code >> 1) & 0x1F, 5);
+        break;
+    case M_SP:
+        out.text_P(TEXT_REG_SP);
+        break;
+    case M_PIMM:
+        return decodePrepareImm(insn, out);
     case M_GREG:
     case M_SREG:
     case M_CC:

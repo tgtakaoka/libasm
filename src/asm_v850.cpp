@@ -93,7 +93,7 @@ Error AsmV850::parseOperand(StrScanner &scan, Operand &op) const {
         return OK;
     }
     r = p;
-    const auto regid = parseSysRegName(r, parser());
+    const auto regid = parseSysRegName(r, parser(), cpuType());
     if (regid != NO_REG && (endOfLine(r.skipSpaces()) || *r == ',')) {
         op.mode = M_SREG;
         op.regno = regid;
@@ -144,7 +144,7 @@ void AsmV850::encodeSysReg(AsmInsn &insn, const Operand &op, AddrMode mode) cons
         if (op.val.overflow(31))
             insn.setErrorIf(op, OVERFLOW_RANGE);
         regid = op.val.getUnsigned() & 0x1F;
-        if (sysRegName_P(regid) == nullptr)
+        if (sysRegName_P(cpuType(), regid) == nullptr)
             insn.setErrorIf(op, ILLEGAL_REGISTER);
     }
     // LDSR may not write the read-only ECR.

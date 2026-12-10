@@ -18,12 +18,40 @@
 #include "tokenizer.h"
 
 #include <cctype>
+#include <cstring>
 #include <string>
 
 using namespace libasm::v850;
 using namespace libasm::gen;
 
 namespace {
+
+// A list12 operand names any of 4096 register sets, each a distinct text.  A
+// single register is kept as it is, so that every bit of the field is
+// exercised, and any longer list collapses to one token, so that PREPARE and
+// DISPOSE do not crowd out the rest of the instruction set.
+struct RegListTokenizer : Tokenizer {
+    const char *tokenize(const char *p, std::string &out) const override {
+        if (*p != '{')
+            return nullptr;
+        const char *r = p + 1;
+        auto multiple = false;
+        for (; *r && *r != '}'; r++) {
+            if (*r == ',' || *r == '-')
+                multiple = true;
+        }
+        if (*r != '}')
+            return nullptr;
+        if (multiple) {
+            // r30 is the one register held in the first halfword.
+            const std::string list(p, r + 1);
+            out += list.find("r30") != std::string::npos ? "{list,r30}" : "{list}";
+        } else {
+            out.append(p, r + 1);
+        }
+        return r + 1;
+    }
+};
 
 // r0 always reads zero, and a register field holding it encodes another
 // instruction or none where Appendix C says so; keep it apart from the other
@@ -39,6 +67,25 @@ struct R0Tokenizer : Tokenizer {
     }
 };
 
+// MOV imm32 and the 32-bit immediates of PREPARE are written as eight hex
+// digits, and only their width tells them from the shorter forms; one whose low
+// half is zero is PREPARE's immediate shifted left by 16.
+struct Imm32Tokenizer : Tokenizer {
+    const char *tokenize(const char *p, std::string &out) const override {
+        if (p[0] != '0' || (p[1] != 'x' && p[1] != 'X'))
+            return nullptr;
+        const char *r = p + 2;
+        while (isxdigit(static_cast<unsigned char>(*r)))
+            r++;
+        if (r - p != 10 || isalnum(static_cast<unsigned char>(*r)))
+            return nullptr;
+        out += strncmp(r - 4, "0000", 4) == 0 ? "imm16<<16" : "imm32";
+        return r;
+    }
+};
+
+const RegListTokenizer REG_LIST;
+const Imm32Tokenizer IMM32;
 const R0Tokenizer R0;
 
 }  // namespace
@@ -49,6 +96,10 @@ int main(int argc, const char **argv) {
     if (driver.main(argc, argv))
         return 1;
 
+    // An immediate held in a longer form than it needs assembles back to the
+    // shorter one, so the generated source could not reproduce it; leave those
+    // out.
+    disv850.setOption("canonical-imm", "enable");
     // The SP alias spells r3, which the register tokenizer already covers.
     disv850.setOption("sp-alias", "disable");
 
@@ -63,8 +114,8 @@ int main(int argc, const char **argv) {
 
     // JR and JARL reach 0x200000 bytes back, so generate from there: from a
     // lower origin the most negative displacements would wrap past zero.
-    TestGenerator generator(
-            driver, disv850, 0x00200000, standardTokenizers<CstyleNumber>(disv850.curSym(), {&R0}));
+    TestGenerator generator(driver, disv850, 0x00200000,
+            standardTokenizers<CstyleNumber>(disv850.curSym(), {&REG_LIST, &IMM32, &R0}));
     generator.generate();
 
     return driver.close();

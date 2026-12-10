@@ -19,6 +19,7 @@
 
 #include <stdint.h>
 
+#include "config_v850.h"
 #include "str_buffer.h"
 #include "str_scanner.h"
 
@@ -44,15 +45,20 @@ uint8_t parseRegName(StrScanner &scan, const ValueParser &parser);
 
 StrBuffer &outRegName(StrBuffer &out, uint8_t regno);
 
-// The name of system register |regid|, or nullptr when the number is reserved
-// (Table 2-1).
-const char *sysRegName_P(uint8_t regid);
+// The name of system register |regid| on |cpuType|, or nullptr when the
+// number is reserved there (Table 1-1 and Table 2-1).
+const char *sysRegName_P(CpuType cpuType, uint8_t regid);
 
-// Reads a system register name, returning NO_REG when |scan| names none.
-uint8_t parseSysRegName(StrScanner &scan, const ValueParser &parser);
+// Reads a system register name of |cpuType|, returning NO_REG when |scan|
+// names none.
+uint8_t parseSysRegName(StrScanner &scan, const ValueParser &parser, CpuType cpuType);
 
 // ECR can be read with STSR but not written with LDSR (Table 2-1).
 static constexpr uint8_t SREG_ECR = 4;
+
+// The registers a list12 field names, as a mask with bit n standing for rn.
+// |code| holds the field in bit 0 and bits 31-21.
+uint32_t decodeRegList(uint32_t code);
 
 // The condition code |cc| (Table 5-9).
 StrBuffer &outCcName(StrBuffer &out, uint8_t cc);

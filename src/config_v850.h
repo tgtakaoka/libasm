@@ -24,17 +24,19 @@ namespace v850 {
 
 enum CpuType : uint8_t {
     V850,
+    V850E,
 };
 
-// An instruction is one or two 16-bit halfwords stored little endian, so the
-// listing shows halfwords.
+// An instruction is a sequence of 16-bit halfwords stored little endian, so
+// the listing shows halfwords.  The longest instruction is four halfwords.
 struct Config
-    : ConfigImpl<CpuType, ADDRESS_32BIT, ADDRESS_BYTE, OPCODE_16BIT, ENDIAN_LITTLE, 4, 7> {
+    : ConfigImpl<CpuType, ADDRESS_32BIT, ADDRESS_BYTE, OPCODE_16BIT, ENDIAN_LITTLE, 8, 7> {
     Config(const InsnTable<CpuType> &table) : ConfigImpl(table, V850) {}
 
-    // The program counter holds the lower 24 bits of an instruction address,
-    // and a carry out of the top bit is ignored.
-    uint8_t pcWidth() const { return 24; }
+    // The program counter holds the lower 24 bits of an instruction address on
+    // the V850 and 26 on the V850E (Table 1-1), and a carry out of the top bit
+    // is ignored.
+    uint8_t pcWidth() const { return cpuType() == V850 ? 24 : 26; }
 };
 
 }  // namespace v850
