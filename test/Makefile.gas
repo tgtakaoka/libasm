@@ -506,6 +506,20 @@ $(eval $(call gas-c166-rule,c166))
 $(eval $(call gas-c166-rule,c167))
 $(eval $(call gas-c166-rule,xc16x))
 
+# V850 targets.
+# Every branch is PC-relative, and the sources name its target as a label or
+# against the location counter, which GNU as resolves at assembly time; a
+# numeric operand would instead be taken as the displacement itself.  No link
+# step is needed, so objcopy moves the section to its final address directly.
+# The origin must match the org of the source.
+V850_TEXT_ORG = 0x00200000
+gas-%_v850.hex: %_v850.gas
+	v850-elf-as -mv850 --warn -o $*_v850.p -al=$*_v850.lst $*_v850.gas
+	v850-elf-objcopy -O ihex -j .text \
+		--adjust-section-vma .text=$(V850_TEXT_ORG) $*_v850.p /dev/stdout \
+	| tr -d '\015' > $*_v850.hex
+	v850-elf-objdump -d -m v850 $*_v850.p > $*_v850.dis
+
 # Local Variables:
 # mode: makefile-gmake
 # End:
