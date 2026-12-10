@@ -139,6 +139,7 @@ constexpr char TEXT_BRSET[]   = "BRSET";
 constexpr char TEXT_BSET[]    = "BSET";
 constexpr char TEXT_BSR[]     = "BSR";
 constexpr char TEXT_BST[]     = "BST";
+constexpr char TEXT_BSW[]     = "BSW";
 constexpr char TEXT_BT[]      = "BT";
 constexpr char TEXT_BTJO[]    = "BTJO";
 constexpr char TEXT_BTJZ[]    = "BTJZ";

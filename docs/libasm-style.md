@@ -2221,20 +2221,24 @@ and `sh2a` an external adjudicator for the first time.
   banked mode numbers pages from $10000 and botches page<->fixed PC-relative
   branches. Nothing m68hc1x-relevant changed in binutils 2.44 -> 2.47.
 
-### V850
+### V850 / V850E
 
 - Source of truth is the **V850E/MS1, V850E/MS2 Architecture User's Manual**
-  (U12197EJ6V0UM), which also covers the V850: Table 1-1 and Appendix D list
-  what the V850 lacks.  Table B-2 has typos (DIHV, SATSUBR 000101, SXH 001100,
-  LD.W 111010) -- transcribe from the section 5.3 pages and Appendix C.
-  `v850-elf-as -mv850` is the cross-check; ASL has no V850.
-- **The r0-destination encodings Appendix C gives to another instruction or
-  leaves RFU are rejected** (user decision, 2026-12-10): the manual says "Do
-  not specify r0" for them, and Appendix D calls them meaningless.  Model it
-  with nonzero AddrModes (`M_R1NZ`, `M_R2NZ`), which the dis matcher turns down
-  and the asm reports as REGISTER_NOT_ALLOWED.  `MOV reg1, r0` is NOT in that
-  set: the manual allows it, GNU as rejects it, so the autogen gas-test stops
-  at that line.
+  (U12197EJ6V0UM).  There is no V850 manual; Table 1-1 and Appendix D list
+  what the V850E adds, and the V850 is that set minus the additions.  Table B-2
+  has typos (DIHV, SATSUBR 000101, SXH 001100, LD.W 111010) -- transcribe from
+  the section 5.3 pages and Appendix C.  `v850-elf-as` (`-mv850`/`-mv850e`) is
+  the cross-check; ASL has no V850.
+- **The r0-destination encodings are rejected on BOTH CPUs** (user decision,
+  2026-12-10).  The V850E reassigns them (MOV/SATADD imm5,r0 -> CALLT; MOVEA
+  r0 -> MOV imm32; MOVHI/SATSUBI r0 -> DISPOSE; DIVH r,r0 -> SWITCH;
+  SATSUB/SATSUBR/SATADD/MULH r,r0 -> SXB/ZXB/ZXH/SXH) or leaves them RFU, and
+  the manual says "Do not specify r0" for them; Appendix D calls them
+  meaningless V850 instructions.  Model it with nonzero AddrModes (`M_R1NZ`,
+  `M_R2NZ`), which the dis matcher turns down and the asm reports as
+  REGISTER_NOT_ALLOWED; the dis treats DISPOSE's `M_IR1X` the same way.
+  `MOV reg1, r0` is NOT in that set: the manual allows it, GNU as rejects it,
+  so the autogen gas-test stops at that line.
 - Register names follow the cross-arch sp-alias convention: the assembler
   always accepts `zero`, `sp`, `gp`, `tp`, `ep` and `lp` (Figure 2-1; GNU as
   also takes `hp` for r2, which the manual does not name), and the
@@ -2247,12 +2251,24 @@ and `sh2a` an external adjudicator for the first time.
   tokenizer would collapse into one, so that each register field is also
   generated holding a nonzero number; with r0 collapsed, most forms only ever
   encoded their register fields as zero.
+- `gen_v850` keeps a single-register list12 as it is and collapses a longer
+  one to a token which only says whether r30, the one register in the first
+  halfword, is in it; an eight-hex-digit immediate gets a token of its own.
+  PREPARE and DISPOSE then no longer crowd out the rest of the instruction set,
+  while between them they still exercise every list bit, and MOV imm32 and
+  PREPARE's three immediate forms stay distinct.
 - The table matches the whole 32-bit code (first halfword in bits 15-0, second
   in 31-16, read when bits 10-9 of the first are both set) while Config stays
   OPCODE_16BIT for the listing; `EntryInsnBase<CodeConfig, Entry>` carries the
-  wider opcode.
-- The program counter is 24 bits, and a carry out of the top is dropped:
-  branch targets wrap in both asm and dis.
+  wider opcode.  MOV imm32 and PREPARE's immediate read further halfwords in
+  their operand decoders.
+- The V850E page is searched FIRST; its encodings are the ones the V850
+  leaves undefined or gives to an r0 destination.
+- `canonical-imm` (private dis option, set by `gen_v850`) turns down MOV imm32
+  holding an imm5 value and PREPARE ff=10/11 holding a shorter form; those
+  assemble back to the shorter encoding.
+- The program counter is 24 bits on the V850 and 26 on the V850E, and a carry
+  out of the top is dropped: branch targets wrap in both asm and dis.
 
 ---
 

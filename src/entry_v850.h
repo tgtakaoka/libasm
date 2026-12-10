@@ -28,7 +28,8 @@ namespace v850 {
 // An entry holds the whole instruction code with its operand fields zeroed:
 // the first halfword in bits 15-0 and, for a 32-bit format, the second
 // halfword in bits 31-16.  A first halfword whose bits 10 and 9 are both set
-// starts a 32-bit format (Formats V through X).
+// starts a 32-bit format (Formats V through XIII), and MOV imm32 and PREPARE
+// carry their immediate in the halfwords which follow.
 using Code = uint32_t;
 
 static constexpr bool isLongCode(uint16_t first) {
@@ -58,15 +59,29 @@ enum AddrMode : uint8_t {
     M_EP8W = 18,    // disp8[ep] with disp8 a multiple of 4, bits 6-1 hold disp8/4
     M_REL9 = 19,    // disp9, bits 15-11 and 6-4 hold disp9 bits 8-4 and 3-1
     M_REL22 = 20,   // disp22, bits 5-0 and 31-17 hold disp22 bits 21-16 and 15-1
+    M_R3 = 21,      // reg3, bits 31-27
+    M_IR1X = 22,    // [reg1] other than r0, bits 20-16
+    M_IMM32 = 23,   // imm32, bits 31-16 and the halfword which follows
+    M_IMM6 = 24,    // imm6 zero-extended, bits 5-0
+    M_IMM9 = 25,    // imm9 sign-extended, bits 21-18 and 4-0
+    M_UIMM9 = 26,   // imm9 zero-extended, bits 21-18 and 4-0
+    M_CCX = 27,     // cccc, bits 20-17
+    M_D16BU = 28,   // disp16[reg1], bits 31-17 and 5 hold disp16, 4-0 reg1
+    M_EP4 = 29,     // disp4[ep], bits 3-0
+    M_EP5H = 30,    // disp5[ep] with disp5 even, bits 3-0 hold disp5/2
+    M_LIST = 31,    // list12, bits 31-21 and 0
+    M_PIMM5 = 32,   // imm5 zero-extended, bits 5-1
+    M_SP = 33,      // sp
+    M_PIMM = 34,    // imm16 or imm32 loaded into ep, ff in bits 20-19
     // What the assembler's parser reports; which field an operand occupies, and
     // what a bare expression means, follows from the entry it matches.  These
     // never appear in a table entry.
-    M_GREG = 21,   // a general-purpose register
-    M_SREG = 22,   // a system register name
-    M_CC = 23,     // a condition name
-    M_IREG = 24,   // [reg]
-    M_DISP = 25,   // expression[reg]
-    M_VALUE = 26,  // a bare expression
+    M_GREG = 35,   // a general-purpose register
+    M_SREG = 36,   // a system register name
+    M_CC = 37,     // a condition name
+    M_IREG = 38,   // [reg]
+    M_DISP = 39,   // expression[reg]
+    M_VALUE = 40,  // a bare expression
 };
 
 // The bits an operand of |mode| occupies.
@@ -84,21 +99,33 @@ static inline constexpr Code operandMask(AddrMode mode) {
            : mode == M_EP8W                                  ? UINT32_C(0x0000007E)
            : mode == M_REL9                                  ? UINT32_C(0x0000F870)
            : mode == M_REL22                                 ? UINT32_C(0xFFFE003F)
+           : mode == M_R3                                    ? UINT32_C(0xF8000000)
+           : mode == M_IR1X                                  ? UINT32_C(0x001F0000)
+           : mode == M_IMM32                                 ? UINT32_C(0xFFFF0000)
+           : mode == M_IMM6                                  ? UINT32_C(0x0000003F)
+           : mode == M_IMM9 || mode == M_UIMM9               ? UINT32_C(0x003C001F)
+           : mode == M_CCX                                   ? UINT32_C(0x001E0000)
+           : mode == M_D16BU                                 ? UINT32_C(0xFFFE003F)
+           : mode == M_EP4 || mode == M_EP5H                 ? UINT32_C(0x0000000F)
+           : mode == M_LIST                                  ? UINT32_C(0xFFE00001)
+           : mode == M_PIMM5                                 ? UINT32_C(0x0000003E)
+           : mode == M_PIMM                                  ? UINT32_C(0x00180000)
                                                              : UINT32_C(0);
 }
 
-// No instruction names more than three operands.
-static constexpr uint_fast8_t MAX_OPERANDS = 3;
+// No instruction names more than four operands.
+static constexpr uint_fast8_t MAX_OPERANDS = 4;
 
 struct Entry final : entry::Base<Code> {
     struct Flags final {
         uint32_t _attr;
 
-        static constexpr Flags create(
-                AddrMode opr1 = M_NONE, AddrMode opr2 = M_NONE, AddrMode opr3 = M_NONE) {
+        static constexpr Flags create(AddrMode opr1 = M_NONE, AddrMode opr2 = M_NONE,
+                AddrMode opr3 = M_NONE, AddrMode opr4 = M_NONE) {
             return Flags{(static_cast<uint32_t>(opr1) << mode1_gp) |
                          (static_cast<uint32_t>(opr2) << mode2_gp) |
-                         (static_cast<uint32_t>(opr3) << mode3_gp)};
+                         (static_cast<uint32_t>(opr3) << mode3_gp) |
+                         (static_cast<uint32_t>(opr4) << mode4_gp)};
         }
 
         AddrMode mode(uint_fast8_t pos) const {
@@ -119,6 +146,7 @@ struct Entry final : entry::Base<Code> {
         static constexpr int mode1_gp = 0;
         static constexpr int mode2_gp = mode1_gp + mode_bits;
         static constexpr int mode3_gp = mode2_gp + mode_bits;
+        static constexpr int mode4_gp = mode3_gp + mode_bits;
         static constexpr uint_fast8_t mode_gm = (1 << mode_bits) - 1;
     };
 

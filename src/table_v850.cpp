@@ -31,6 +31,8 @@ namespace v850 {
 #define E1(_code, _name, _o1) {_code, Entry::Flags::create(_o1), _name}
 #define E2(_code, _name, _o1, _o2) {_code, Entry::Flags::create(_o1, _o2), _name}
 #define E3(_code, _name, _o1, _o2, _o3) {_code, Entry::Flags::create(_o1, _o2, _o3), _name}
+#define E4(_code, _name, _o1, _o2, _o3, _o4) \
+    {_code, Entry::Flags::create(_o1, _o2, _o3, _o4), _name}
 
 // clang-format off
 // Operands are listed in the order the manual writes them, and the
@@ -220,6 +222,58 @@ constexpr uint8_t INDEX_V850[] = {
      56,  // TEXT_XORI
 };
 
+// The V850E takes most of the encodings the V850 leaves undefined or gives to
+// an instruction writing r0 (Appendix D), so its page is searched first.
+constexpr Entry TABLE_V850E[] = {
+    // Format I
+    E1(0x0040, TEXT_SWITCH,  M_R1NZ),
+    E1(0x0080, TEXT_ZXB,     M_R1),
+    E1(0x00A0, TEXT_SXB,     M_R1),
+    E1(0x00C0, TEXT_ZXH,     M_R1),
+    E1(0x00E0, TEXT_SXH,     M_R1),
+    // Format II
+    E1(0x0200, TEXT_CALLT,   M_IMM6),
+    // Format IV
+    E2(0x0060, TEXT_SLD_BU,  M_EP4,    M_R2NZ),
+    E2(0x0070, TEXT_SLD_HU,  M_EP5H,   M_R2NZ),
+    // Format VI
+    E2(0x00000620, TEXT_MOV,     M_IMM32,  M_R1),
+    // Format VII
+    E2(0x00010780, TEXT_LD_BU,   M_D16BU,  M_R2NZ),
+    E2(0x000107E0, TEXT_LD_HU,   M_D16H,   M_R2NZ),
+    // Format IX
+    E2(0x020007E0, TEXT_SASF,    M_CC4,    M_R2),
+    E2(0x00E007E0, TEXT_SET1,    M_R2,     M_IR1),
+    E2(0x00E207E0, TEXT_NOT1,    M_R2,     M_IR1),
+    E2(0x00E407E0, TEXT_CLR1,    M_R2,     M_IR1),
+    E2(0x00E607E0, TEXT_TST1,    M_R2,     M_IR1),
+    // Format X
+    E0(0x014407E0, TEXT_CTRET),
+    // Format XI
+    E3(0x022007E0, TEXT_MUL,     M_R1,     M_R2, M_R3),
+    E3(0x022207E0, TEXT_MULU,    M_R1,     M_R2, M_R3),
+    E3(0x028007E0, TEXT_DIVH,    M_R1,     M_R2, M_R3),
+    E3(0x028207E0, TEXT_DIVHU,   M_R1,     M_R2, M_R3),
+    E3(0x02C007E0, TEXT_DIV,     M_R1,     M_R2, M_R3),
+    E3(0x02C207E0, TEXT_DIVU,    M_R1,     M_R2, M_R3),
+    E4(0x032007E0, TEXT_CMOV,    M_CCX,    M_R1, M_R2, M_R3),
+    // Format XII
+    E3(0x024007E0, TEXT_MUL,     M_IMM9,   M_R2, M_R3),
+    E3(0x024207E0, TEXT_MULU,    M_UIMM9,  M_R2, M_R3),
+    E4(0x030007E0, TEXT_CMOV,    M_CCX,    M_IMM5, M_R2, M_R3),
+    E2(0x034007E0, TEXT_BSW,     M_R2,     M_R3),
+    E2(0x034207E0, TEXT_BSH,     M_R2,     M_R3),
+    E2(0x034407E0, TEXT_HSW,     M_R2,     M_R3),
+    // Format XIII; the third operand of PREPARE loads ep.
+    E2(0x00000640, TEXT_DISPOSE, M_PIMM5,  M_LIST),
+    E3(0x00000640, TEXT_DISPOSE, M_PIMM5,  M_LIST, M_IR1X),
+    E2(0x00010780, TEXT_PREPARE, M_LIST,   M_PIMM5),
+    E3(0x00030780, TEXT_PREPARE, M_LIST,   M_PIMM5, M_SP),
+    E3(0x00030780, TEXT_PREPARE, M_LIST,   M_PIMM5, M_PIMM),
+};
+
+constexpr uint8_t INDEX_V850E[] = {0};
+
 // clang-format on
 
 using EntryPage = entry::TableBase<Entry>;
@@ -228,10 +282,16 @@ constexpr EntryPage V850_PAGES[] = {
         {ARRAY_RANGE(TABLE_V850), ARRAY_RANGE(INDEX_V850)},
 };
 
+constexpr EntryPage V850E_PAGES[] = {
+        {ARRAY_RANGE(TABLE_V850E), ARRAY_RANGE(INDEX_V850E)},
+        {ARRAY_RANGE(TABLE_V850), ARRAY_RANGE(INDEX_V850)},
+};
+
 using Cpu = entry::CpuBase<CpuType, EntryPage>;
 
 constexpr Cpu CPU_TABLE[] = {
         {V850, TEXT_CPU_V850, ARRAY_RANGE(V850_PAGES)},
+        {V850E, TEXT_CPU_V850E, ARRAY_RANGE(V850E_PAGES)},
 };
 
 namespace {
@@ -248,6 +308,8 @@ bool registersAllowed(Code code, const Entry::Flags &flags) {
         if (mode == M_R1NZ && (code & operandMask(M_R1NZ)) == 0)
             return false;
         if (mode == M_R2NZ && (code & operandMask(M_R2NZ)) == 0)
+            return false;
+        if (mode == M_IR1X && (code & operandMask(M_IR1X)) == 0)
             return false;
     }
     return true;

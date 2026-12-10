@@ -40,7 +40,8 @@ constexpr NameEntry REG_NAMES[] = {
 
 constexpr NameTable REG_TABLE{ARRAY_RANGE(REG_NAMES)};
 
-// Indexed by system register number.
+// Indexed by system register number; 6 to 15 are reserved, and the V850 has
+// none of 16 to 20.
 constexpr const char *const SYS_REGS[] = {
         TEXT_REG_EIPC,
         TEXT_REG_EIPSW,
@@ -48,7 +49,25 @@ constexpr const char *const SYS_REGS[] = {
         TEXT_REG_FEPSW,
         TEXT_REG_ECR,
         TEXT_REG_PSW,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        TEXT_REG_CTPC,
+        TEXT_REG_CTPSW,
+        TEXT_REG_DBPC,
+        TEXT_REG_DBPSW,
+        TEXT_REG_CTBP,
 };
+
+constexpr uint8_t SYS_REGS_V850 = 6;
+constexpr uint8_t SYS_REG_MAX = sizeof(SYS_REGS) / sizeof(SYS_REGS[0]);
 
 // Indexed by condition code.  Where Table 5-9 gives two names for a code, the
 // first is written.
@@ -82,6 +101,28 @@ constexpr NameTable CC_ALIAS_TABLE{ARRAY_RANGE(CC_ALIASES)};
 
 }  // namespace
 
+namespace {
+
+// The bit of a list12 field which names each of r20 to r31.
+constexpr uint8_t LIST_BITS[] = {
+        27, 26, 25, 24,  // r20-r23
+        31, 30, 29, 28,  // r24-r27
+        23, 22,          // r28-r29
+        0,               // r30
+        21,              // r31
+};
+
+}  // namespace
+
+uint32_t decodeRegList(uint32_t code) {
+    uint32_t regs = 0;
+    for (uint8_t i = 0; i < sizeof(LIST_BITS); i++) {
+        if (code & (UINT32_C(1) << LIST_BITS[i]))
+            regs |= UINT32_C(1) << (20 + i);
+    }
+    return regs;
+}
+
 uint8_t parseRegName(StrScanner &scan, const ValueParser &parser) {
     auto p = scan;
     const auto symbol = parser.readRegName(p);
@@ -102,11 +143,12 @@ uint8_t parseRegName(StrScanner &scan, const ValueParser &parser) {
     return static_cast<uint8_t>(num);
 }
 
-uint8_t parseSysRegName(StrScanner &scan, const ValueParser &parser) {
+uint8_t parseSysRegName(StrScanner &scan, const ValueParser &parser, CpuType cpuType) {
     auto p = scan;
     const auto symbol = parser.readRegName(p);
-    for (uint8_t regid = 0; regid < sizeof(SYS_REGS) / sizeof(SYS_REGS[0]); regid++) {
-        if (symbol.iequals_P(SYS_REGS[regid])) {
+    for (uint8_t regid = 0; regid < SYS_REG_MAX; regid++) {
+        const auto *name_P = sysRegName_P(cpuType, regid);
+        if (name_P && symbol.iequals_P(name_P)) {
             scan = p;
             return regid;
         }
@@ -135,8 +177,9 @@ StrBuffer &outRegName(StrBuffer &out, uint8_t regno) {
     return out.letter('R').int16(regno);
 }
 
-const char *sysRegName_P(uint8_t regid) {
-    return regid < sizeof(SYS_REGS) / sizeof(SYS_REGS[0]) ? SYS_REGS[regid] : nullptr;
+const char *sysRegName_P(CpuType cpuType, uint8_t regid) {
+    const auto regs = cpuType == V850 ? SYS_REGS_V850 : SYS_REG_MAX;
+    return regid < regs ? SYS_REGS[regid] : nullptr;
 }
 
 StrBuffer &outCcName(StrBuffer &out, uint8_t cc) {

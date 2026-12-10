@@ -16,6 +16,8 @@
 #include "asm_v850.h"
 #include "test_asm_helper.h"
 
+#include <string>
+
 using namespace libasm;
 using namespace libasm::v850;
 using namespace libasm::test;
@@ -31,9 +33,20 @@ void tear_down() {
     symtab.reset();
 }
 
+static bool v850e() {
+    return strcmp("V850E", assembler.config().cpu_P()) == 0;
+}
+
 void test_cpu() {
+    const std::string cpu{assembler.config().cpu_P()};
+
     EQUALS("cpu v850", true, assembler.setCpu("v850"));
     EQUALS_P("cpu v850", "V850", assembler.config().cpu_P());
+
+    EQUALS("cpu v850e", true, assembler.setCpu("v850e"));
+    EQUALS_P("cpu v850e", "V850E", assembler.config().cpu_P());
+
+    assembler.setCpu(cpu.c_str());
 }
 
 void test_load_store() {
@@ -186,10 +199,17 @@ void test_branch() {
     ATEST(0x1000,   "BSA  0x00001004",      0x05AD);
     ATEST(0x1000,   "BGE  0x00001008",      0x05CE);
     ATEST(0x1000,   "BGT  0x0000100A",      0x05DF);
-    // The program counter drops a carry out of its 24 bits.
-    ATEST(0xFFFFF0, "BR 0x00000010", 0x1585);
-    ATEST(0x000000, "BR 0x00FFFFFE", 0xFDF5);
-    ATEST(0xFFFFFC, "JR 0x00000004", 0x0780, 0x0008);
+    // The program counter drops a carry out of its 24 bits, or 26 on the
+    // V850E.
+    if (v850e()) {
+        ATEST(0x3FFFFF0, "BR 0x00000010", 0x1585);
+        ATEST(0x0000000, "BR 0x03FFFFFE", 0xFDF5);
+        ATEST(0x3FFFFFC, "JR 0x00000004", 0x0780, 0x0008);
+    } else {
+        ATEST(0xFFFFF0, "BR 0x00000010", 0x1585);
+        ATEST(0x000000, "BR 0x00FFFFFE", 0xFDF5);
+        ATEST(0xFFFFFC, "JR 0x00000004", 0x0780, 0x0008);
+    }
 }
 
 void test_bit_manipulation() {
@@ -314,15 +334,16 @@ void test_errors() {
     ERRT("LD.B  0[R32], R2", UNKNOWN_OPERAND,         "R32], R2");
     ERRT("JMP   [R1",        MISSING_CLOSING_BRACKET, "");
     // A branch target sits on a halfword boundary and within reach.
-    AERRT(0x1000, "BR 0x1001",    OPERAND_NOT_ALIGNED, "0x1001",    0x0585);
-    AERRT(0x1000, "BR 0x1100",    OPERAND_TOO_FAR,     "0x1100",    0x8585);
-    AERRT(0x1000, "BR 0x0EFE",    OPERAND_TOO_FAR,     "0x0EFE",    0x7DF5);
-    AERRT(0x1000, "JR 0x201000",  OPERAND_TOO_FAR,     "0x201000",  0x07A0, 0x0000);
-    AERRT(0x1000, "JR 0x1000000", OVERFLOW_RANGE,      "0x1000000", 0x07BF, 0xF000);
-    // The program counter drops a carry out of its 24 bits.
-    ATEST(0xFFFFF0, "BR 0x000010", 0x1585);
-    ATEST(0x000000, "BR 0xFFFFFE", 0xFDF5);
-    ATEST(0xFFFFFC, "JR 0x000004", 0x0780, 0x0008);
+    AERRT(0x1000, "BR 0x1001",   OPERAND_NOT_ALIGNED, "0x1001",   0x0585);
+    AERRT(0x1000, "BR 0x1100",   OPERAND_TOO_FAR,     "0x1100",   0x8585);
+    AERRT(0x1000, "BR 0x0EFE",   OPERAND_TOO_FAR,     "0x0EFE",   0x7DF5);
+    AERRT(0x1000, "JR 0x201000", OPERAND_TOO_FAR,     "0x201000", 0x07A0, 0x0000);
+    // A target beyond the program counter is out of range.
+    if (v850e()) {
+        AERRT(0x1000, "JR 0x4000000", OVERFLOW_RANGE, "0x4000000", 0x07BF, 0xF000);
+    } else {
+        AERRT(0x1000, "JR 0x1000000", OVERFLOW_RANGE, "0x1000000", 0x07BF, 0xF000);
+    }
     // A reserved system register, and the read-only ECR.
     ERRT("LDSR R1, ECR", REGISTER_NOT_ALLOWED, "ECR",    0x27E1, 0x0020);
     ERRT("LDSR R1, 4",   REGISTER_NOT_ALLOWED, "4",      0x27E1, 0x0020);

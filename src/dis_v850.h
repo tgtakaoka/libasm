@@ -30,12 +30,21 @@ struct DisV850 final : Disassembler, Config {
 
     Error setSpAlias(bool enable);
 
+    // Turns down an immediate held in a longer form than it needs, which would
+    // not assemble back to the same bytes.
+    Error setCanonicalImm(bool enable);
+
 private:
     const BoolOption<DisV850> _opt_spAlias;
+    const BoolOption<DisV850> _opt_canonicalImm;
 
     bool _spAlias;
+    bool _canonicalImm;
 
     StrBuffer &outReg(StrBuffer &out, uint8_t regno) const;
+
+    StrBuffer &outRegList(StrBuffer &out, uint32_t regs) const;
+    Error decodePrepareImm(DisInsn &insn, StrBuffer &out) const;
     Error decodeRelative(DisInsn &insn, StrBuffer &out, int32_t delta, uint8_t bits) const;
     Error decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) const;
 

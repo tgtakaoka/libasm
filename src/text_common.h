@@ -142,6 +142,7 @@ extern const char TEXT_BRSET[];
 extern const char TEXT_BSET[];
 extern const char TEXT_BSR[];
 extern const char TEXT_BST[];
+extern const char TEXT_BSW[];
 extern const char TEXT_BT[];
 extern const char TEXT_BTJO[];
 extern const char TEXT_BTJZ[];
