@@ -263,6 +263,153 @@ void test_alias() {
     TEST("STSR  4, R1",      0x0FE4, 0x0040);
 }
 
+// The instructions the V850E adds (Table 1-1).  MOV takes imm32 where imm5
+// does not hold the immediate, and PREPARE the shortest immediate form.
+void test_v850e() {
+    if (v850e()) {
+        TEST("SLD.BU  0[EP], R1",                           0x0860);
+        TEST("SLD.BU  15[EP], R31",                         0xF86F);
+        TEST("SLD.HU  2[EP], R2",                           0x1071);
+        TEST("SLD.HU  30[EP], R30",                         0xF07F);
+        TEST("LD.BU   0[R3], R4",                           0x2783, 0x0001);
+        TEST("LD.BU   -1[R5], R6",                          0x37A5, 0xFFFF);
+        TEST("LD.BU   0x7FFF[R7], R8",                      0x47A7, 0x7FFF);
+        TEST("LD.BU   -0x8000[R9], R10",                    0x5789, 0x8001);
+        TEST("LD.HU   0x7FFE[R11], R12",                    0x67EB, 0x7FFF);
+        TEST("LD.HU   -2[R13], R14",                        0x77ED, 0xFFFF);
+        TEST("MOV     0x12345678, R15",                     0x062F, 0x5678, 0x1234);
+        TEST("MOV     0x80000000, R16",                     0x0630, 0x0000, 0x8000);
+        TEST("MOV     0x00000010, R0",                      0x0620, 0x0010, 0x0000);
+        TEST("MOV     0xFFFFFFEF, R1",                      0x0621, 0xFFEF, 0xFFFF);
+        TEST("MUL     R17, R18, R19",                       0x97F1, 0x9A20);
+        TEST("MUL     -256, R20, R21",                      0xA7E0, 0xAA60);
+        TEST("MUL     255, R22, R23",                       0xB7FF, 0xBA5C);
+        TEST("MULU    R24, R25, R26",                       0xCFF8, 0xD222);
+        TEST("MULU    511, R27, R28",                       0xDFFF, 0xE27E);
+        TEST("MULU    0, R29, R30",                         0xEFE0, 0xF242);
+        TEST("DIV     R31, R1, R2",                         0x0FFF, 0x12C0);
+        TEST("DIVH    R3, R4, R5",                          0x27E3, 0x2A80);
+        TEST("DIVH    R0, R0, R0",                          0x07E0, 0x0280);
+        TEST("DIVHU   R6, R7, R8",                          0x3FE6, 0x4282);
+        TEST("DIVU    R9, R10, R11",                        0x57E9, 0x5AC2);
+        TEST("CMOV    V, R12, R13, R14",                    0x6FEC, 0x7320);
+        TEST("CMOV    GT, R15, R16, R17",                   0x87EF, 0x8B3E);
+        TEST("CMOV    NZ, -16, R18, R19",                   0x97F0, 0x9B14);
+        TEST("CMOV    SA, 15, R20, R21",                    0xA7EF, 0xAB1A);
+        TEST("SASF    C, R22",                              0xB7E1, 0x0200);
+        TEST("SASF    GE, R0",                              0x07EE, 0x0200);
+        TEST("ZXB     R24",                                 0x0098);
+        TEST("ZXB     R0",                                  0x0080);
+        TEST("ZXH     R25",                                 0x00D9);
+        TEST("SXB     R26",                                 0x00BA);
+        TEST("SXH     R27",                                 0x00FB);
+        TEST("BSH     R28, R29",                            0xE7E0, 0xEB42);
+        TEST("BSW     R30, R31",                            0xF7E0, 0xFB40);
+        TEST("HSW     R1, R2",                              0x0FE0, 0x1344);
+        TEST("SET1    R3, [R4]",                            0x1FE4, 0x00E0);
+        TEST("NOT1    R5, [R6]",                            0x2FE6, 0x00E2);
+        TEST("CLR1    R7, [R8]",                            0x3FE8, 0x00E4);
+        TEST("TST1    R9, [R10]",                           0x4FEA, 0x00E6);
+        TEST("STSR    CTPC, R11",                           0x5FF0, 0x0040);
+        TEST("STSR    CTPSW, R12",                          0x67F1, 0x0040);
+        TEST("STSR    DBPC, R13",                           0x6FF2, 0x0040);
+        TEST("STSR    DBPSW, R14",                          0x77F3, 0x0040);
+        TEST("STSR    CTBP, R15",                           0x7FF4, 0x0040);
+        TEST("LDSR    R16, CTPC",                           0x87F0, 0x0020);
+        TEST("LDSR    R17, CTPSW",                          0x8FF1, 0x0020);
+        TEST("LDSR    R18, DBPC",                           0x97F2, 0x0020);
+        TEST("LDSR    R19, DBPSW",                          0x9FF3, 0x0020);
+        TEST("LDSR    R20, CTBP",                           0xA7F4, 0x0020);
+        TEST("SWITCH  R21",                                 0x0055);
+        TEST("SWITCH  R31",                                 0x005F);
+        TEST("CALLT   0",                                   0x0200);
+        TEST("CALLT   63",                                  0x023F);
+        TEST("CTRET",                                       0x07E0, 0x0144);
+        TEST("PREPARE {}, 0",                               0x0780, 0x0001);
+        TEST("PREPARE {R20}, 31",                           0x07BE, 0x0801);
+        TEST("PREPARE {R20-R31}, 1",                        0x0783, 0xFFE1);
+        TEST("PREPARE {R20-R22, R24, R26-R27, R29-R31}, 2", 0x0785, 0xBE61);
+        TEST("PREPARE {R21, R23, R25, R28, R30}, 3, SP",    0x0787, 0x4583);
+        TEST("PREPARE {R31}, 4, 0x1234",                    0x0788, 0x002B, 0x1234);
+        TEST("PREPARE {R31}, 5, -0x8000",                   0x078A, 0x002B, 0x8000);
+        TEST("PREPARE {R31}, 6, 0x12340000",                0x078C, 0x0033, 0x1234);
+        TEST("PREPARE {R31}, 7, 0x12345678",                0x078E, 0x003B, 0x5678, 0x1234);
+        TEST("PREPARE {R30}, 8, 0xFFFF0001",                0x0791, 0x001B, 0x0001, 0xFFFF);
+        TEST("DISPOSE 0, {}",                               0x0640, 0x0000);
+        TEST("DISPOSE 31, {R20-R31}",                       0x067F, 0xFFE0);
+        TEST("DISPOSE 8, {R20, R22-R23, R30}",              0x0651, 0x0B00);
+        TEST("DISPOSE 9, {R25, R31}, [R31]",                0x0652, 0x403F);
+        TEST("DISPOSE 10, {R29}, [R1]",                     0x0654, 0x0041);
+        TEST("MOV     -16, R1",                             0x0A10);
+        TEST("MOV     15, R1",                              0x0A0F);
+        TEST("MOV     -17, R1",                             0x0621, 0xFFEF, 0xFFFF);
+        TEST("MOV     0x10, R1",                            0x0621, 0x0010, 0x0000);
+        TEST("PREPARE {EP, LP}, 0, SP",                     0x0781, 0x0023);
+        TEST("PREPARE {}, 0, 0",                            0x0780, 0x000B, 0x0000);
+        TEST("PREPARE {}, 0, 0x7FFF",                       0x0780, 0x000B, 0x7FFF);
+        TEST("PREPARE {}, 0, 0x8000",                       0x0780, 0x001B, 0x8000, 0x0000);
+        TEST("PREPARE {}, 0, 0xFFFF8000",                   0x0780, 0x000B, 0x8000);
+        TEST("PREPARE {}, 0, 0x10000",                      0x0780, 0x0013, 0x0001);
+        TEST("PREPARE { R20 - R21 , R31 }, 0",              0x0780, 0x0C21);
+    } else {
+        ERUI("SLD.BU  0[EP], R1");
+        ERUI("LD.BU   0[R3], R4");
+        ERUI("MUL     R17, R18, R19");
+        ERUI("CMOV    V, R12, R13, R14");
+        ERUI("SASF    C, R22");
+        ERUI("ZXB     R24");
+        ERUI("BSH     R28, R29");
+        ERUI("SWITCH  R21");
+        ERUI("CALLT   63");
+        ERUI("CTRET");
+        ERUI("PREPARE {R20-R31}, 1");
+        ERUI("DISPOSE 31, {R20-R31}");
+        ERRT("DIVH R3, R4, R5",      OPERAND_NOT_ALLOWED, "R3, R4, R5");
+        ERRT("SET1 R3, [R4]",        OPERAND_NOT_ALLOWED, "R3, [R4]");
+        ERRT("MOV  0x12345678, R15", OVERFLOW_RANGE,      "0x12345678, R15", 0x7A18);
+        ERUS("STSR CTPC, R11", "CTPC, R11", 0x5FE0, 0x0040);
+        ERRT("STSR 16, R11", ILLEGAL_REGISTER, "16, R11", 0x5FF0, 0x0040);
+    }
+}
+
+void test_v850e_errors() {
+    if (!v850e())
+        return;
+    ERRT("SWITCH  R0",             REGISTER_NOT_ALLOWED, "R0",             0x0040);
+    ERRT("SLD.BU  0[EP], R0",      REGISTER_NOT_ALLOWED, "R0",             0x0060);
+    ERRT("SLD.HU  2[EP], R0",      REGISTER_NOT_ALLOWED, "R0",             0x0071);
+    ERRT("LD.BU   0[R1], R0",      REGISTER_NOT_ALLOWED, "R0",             0x0781, 0x0001);
+    ERRT("LD.HU   0[R1], R0",      REGISTER_NOT_ALLOWED, "R0",             0x07E1, 0x0001);
+    ERRT("MOV     1, R0",          REGISTER_NOT_ALLOWED, "R0",             0x0201);
+    ERRT("DISPOSE 0, {}, [R0]",    REGISTER_NOT_ALLOWED, "[R0]",           0x0640, 0x0000);
+    ERRT("CALLT   64",             OVERFLOW_RANGE,       "64",             0x0200);
+    ERRT("MUL     256, R1, R2",    OVERFLOW_RANGE,       "256, R1, R2",    0x0FE0, 0x1260);
+    ERRT("MUL     -257, R1, R2",   OVERFLOW_RANGE,       "-257, R1, R2",   0x0FFF, 0x125C);
+    ERRT("MULU    512, R1, R2",    OVERFLOW_RANGE,       "512, R1, R2",    0x0FE0, 0x1242);
+    ERRT("MULU    -1, R1, R2",     OVERFLOW_RANGE,       "-1, R1, R2",     0x0FFF, 0x127E);
+    ERRT("CMOV    Z, 16, R1, R2",  OVERFLOW_RANGE,       "16, R1, R2",     0x0FF0, 0x1304);
+    ERRT("SLD.BU  16[EP], R1",     OVERFLOW_RANGE,       "16[EP], R1",     0x0860);
+    ERRT("SLD.HU  32[EP], R1",     OVERFLOW_RANGE,       "32[EP], R1",     0x0870);
+    ERRT("SLD.HU  1[EP], R1",      OPERAND_NOT_ALIGNED,  "1[EP], R1",      0x0870);
+    ERRT("LD.HU   1[R1], R2",      OPERAND_NOT_ALIGNED,  "1[R1], R2",      0x17E1, 0x0001);
+    ERRT("LD.BU   0x8000[R1], R2", OVERFLOW_RANGE,       "0x8000[R1], R2", 0x1781, 0x8001);
+    ERRT("PREPARE {}, 32",         OVERFLOW_RANGE,       "32",             0x0780, 0x0001);
+    ERRT("DISPOSE 32, {}",         OVERFLOW_RANGE,       "32, {}",         0x0640, 0x0000);
+    ERRT("PREPARE {}, 0, R1",      OPERAND_NOT_ALLOWED,  "{}, 0, R1");
+    ERRT("DISPOSE 0, {}, R1",      OPERAND_NOT_ALLOWED,  "0, {}, R1");
+    // A list names registers of r20 to r31, once each.
+    ERRT("PREPARE {R19}, 0",          REGISTER_NOT_ALLOWED,      "R19}, 0");
+    ERRT("PREPARE {R20, R0}, 0",      REGISTER_NOT_ALLOWED,      "R0}, 0");
+    ERRT("PREPARE {R18-R21}, 0",      REGISTER_NOT_ALLOWED,      "R18-R21}, 0");
+    ERRT("PREPARE {R21-R20}, 0",      ILLEGAL_REGISTER,          "R21-R20}, 0");
+    ERRT("PREPARE {R20, R20}, 0",     DUPLICATE_REGISTER,        "R20}, 0");
+    ERRT("PREPARE {R20-R22, R21}, 0", DUPLICATE_REGISTER,        "R21}, 0");
+    ERRT("PREPARE {R20 R21}, 0",      MISSING_CLOSING_DELIMITER, "R21}, 0");
+    ERRT("PREPARE {R20, X}, 0",       UNKNOWN_OPERAND,           "X}, 0");
+    ERRT("PREPARE {R20-X}, 0",        UNKNOWN_OPERAND,           "X}, 0");
+    ERRT("LDSR    R1, 21",            ILLEGAL_REGISTER,          "21", 0xAFE1, 0x0020);
+}
+
 void test_spaces() {
     TEST("LD.W 4 [ R1 ] , R2", 0x1721, 0x0005);
     TEST("JMP  [ R1 ]",        0x0061);
@@ -310,7 +457,8 @@ void test_errors() {
     ERRT("MULHI   1, R1, R0", REGISTER_NOT_ALLOWED, "R0",     0x06E1, 0x0001);
     ERRT("JARL    0x10, R0",  REGISTER_NOT_ALLOWED, "R0",     0x0780, 0x0010);
     // Immediates and displacements have to fit their fields.
-    ERRT("MOV   16, R1",          OVERFLOW_RANGE, "16, R1",          0x0A10);
+    if (!v850e())
+        ERRT("MOV 16, R1", OVERFLOW_RANGE, "16, R1", 0x0A10);
     ERRT("ADD   -17, R1",         OVERFLOW_RANGE, "-17, R1",         0x0A4F);
     ERRT("SHL   32, R1",          OVERFLOW_RANGE, "32, R1",          0x0AC0);
     ERRT("SHR   -1, R1",          OVERFLOW_RANGE, "-1, R1",          0x0A9F);
@@ -363,6 +511,16 @@ void test_undefined_symbol() {
     AERUS(0x1000, "JARL undef, R31", "undef, R31", 0xFF80, 0x0000);
 }
 
+void test_v850e_undefined_symbol() {
+    if (!v850e())
+        return;
+    // An undefined symbol takes the shortest form; a later pass settles it.
+    ERUS("MOV     undef, R1",     "undef, R1",     0x0A00);
+    ERUS("PREPARE {}, 0, undef",  "undef",         0x0780, 0x000B, 0x0000);
+    ERUS("CALLT   undef",         "undef",         0x0200);
+    ERUS("LD.BU   undef[R1], R2", "undef[R1], R2", 0x1781, 0x0001);
+}
+
 void run_tests(const char *cpu) {
     assembler.setCpu(cpu);
     RUN_TEST(test_cpu);
@@ -373,12 +531,15 @@ void run_tests(const char *cpu) {
     RUN_TEST(test_branch);
     RUN_TEST(test_bit_manipulation);
     RUN_TEST(test_special);
+    RUN_TEST(test_v850e);
+    RUN_TEST(test_v850e_errors);
     RUN_TEST(test_alias);
     RUN_TEST(test_spaces);
     RUN_TEST(test_symbol);
     RUN_TEST(test_data_constant);
     RUN_TEST(test_errors);
     RUN_TEST(test_undefined_symbol);
+    RUN_TEST(test_v850e_undefined_symbol);
 }
 
 // Local Variables:

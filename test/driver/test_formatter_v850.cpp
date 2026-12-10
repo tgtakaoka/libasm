@@ -60,6 +60,39 @@ L_HERE:
 )");
 }
 
+void test_asm_v850e() {
+    PREP_ASM(v850::AsmV850, V850Directive);
+
+    ASM("v850e",
+            R"(        .cpu    v850e
+        .org    0x00200000
+# a forward reference settles in a later pass
+        mov     SMALL, r1
+        mov     LARGE, r2
+        prepare {r20-r21, lp}, 2, LARGE
+        prepare {}, 0, SMALL
+        dispose 2, {r20-r21, lp}, [lp]
+L_NEXT:
+        br      L_NEXT
+        .equ    SMALL, 5
+        .equ    LARGE, 0x12345678
+)",
+            R"(          0 :                            .cpu    v850e
+     200000 :                            .org    0x00200000
+     200000 :                    # a forward reference settles in a later pass
+     200000 : 0A05                       mov     SMALL, r1
+     200002 : 0622 5678 1234             mov     LARGE, r2
+     200008 : 0784 0C3B 5678             prepare {r20-r21, lp}, 2, LARGE
+     20000E : 1234
+     200010 : 0780 000B 0005             prepare {}, 0, SMALL
+     200016 : 0644 0C3F                  dispose 2, {r20-r21, lp}, [lp]
+     20001A :                    L_NEXT:
+     20001A : 0585                       br      L_NEXT
+     20001C : =5                         .equ    SMALL, 5
+     20001C : =12345678                  .equ    LARGE, 0x12345678
+)");
+}
+
 void test_dis_v850() {
     PREP_DIS(v850::DisV850);
 
@@ -83,9 +116,31 @@ void test_dis_v850() {
             0x1001, 0x0E20, 0x1234, 0x3723, 0xFFFD, 0x3D08, 0x05A5);
 }
 
+void test_dis_v850e() {
+    PREP_DIS(v850::DisV850);
+
+    DIS16("v850e", 0x00200000,
+            R"(      cpu     v850e
+      org     0x00200000
+      mov     0x12345678, r2
+      prepare {r20-r21, r31}, 2, 0x12345678
+      callt   5
+)",
+            R"(       0 :                            cpu     v850e
+  200000 :                            org     0x00200000
+  200000 : 0622 5678 1234             mov     0x12345678, r2
+  200006 : 0784 0C3B 5678             prepare {r20-r21, r31}, 2, 0x12345678
+  20000C : 1234
+  20000E : 0205                       callt   5
+)",
+            0x0622, 0x5678, 0x1234, 0x0784, 0x0C3B, 0x5678, 0x1234, 0x0205);
+}
+
 void run_tests() {
     RUN_TEST(test_asm_v850);
+    RUN_TEST(test_asm_v850e);
     RUN_TEST(test_dis_v850);
+    RUN_TEST(test_dis_v850e);
 }
 
 }  // namespace test

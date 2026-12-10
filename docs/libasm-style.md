@@ -2235,10 +2235,9 @@ and `sh2a` an external adjudicator for the first time.
   SATSUB/SATSUBR/SATADD/MULH r,r0 -> SXB/ZXB/ZXH/SXH) or leaves them RFU, and
   the manual says "Do not specify r0" for them; Appendix D calls them
   meaningless V850 instructions.  Model it with nonzero AddrModes (`M_R1NZ`,
-  `M_R2NZ`), which the dis matcher turns down and the asm reports as
-  REGISTER_NOT_ALLOWED; the dis treats DISPOSE's `M_IR1X` the same way.
-  `MOV reg1, r0` is NOT in that set: the manual allows it, GNU as rejects it,
-  so the autogen gas-test stops at that line.
+  `M_R2NZ`, `M_IR1X`), which the dis matcher turns down and the asm reports as
+  REGISTER_NOT_ALLOWED.  `MOV reg1, r0` is NOT in that set: the manual allows
+  it, GNU as rejects it, so the autogen gas-test stops at that line.
 - Register names follow the cross-arch sp-alias convention: the assembler
   always accepts `zero`, `sp`, `gp`, `tp`, `ep` and `lp` (Figure 2-1; GNU as
   also takes `hp` for r2, which the manual does not name), and the
@@ -2262,8 +2261,10 @@ and `sh2a` an external adjudicator for the first time.
   OPCODE_16BIT for the listing; `EntryInsnBase<CodeConfig, Entry>` carries the
   wider opcode.  MOV imm32 and PREPARE's immediate read further halfwords in
   their operand decoders.
-- The V850E page is searched FIRST; its encodings are the ones the V850
-  leaves undefined or gives to an r0 destination.
+- The V850E page is searched FIRST.  MOV imm5 is duplicated there as
+  `M_IMM5F` (accepts only a fitting or undefined value) ahead of MOV imm32, so
+  the V850 keeps OVERFLOW_RANGE for `mov 16, r1` while the V850E takes imm32.
+  An undefined symbol takes the short form; the CLI's passes settle it.
 - `canonical-imm` (private dis option, set by `gen_v850`) turns down MOV imm32
   holding an imm5 value and PREPARE ff=10/11 holding a shorter form; those
   assemble back to the shorter encoding.

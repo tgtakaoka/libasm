@@ -56,9 +56,13 @@ uint8_t parseSysRegName(StrScanner &scan, const ValueParser &parser, CpuType cpu
 // ECR can be read with STSR but not written with LDSR (Table 2-1).
 static constexpr uint8_t SREG_ECR = 4;
 
-// The registers a list12 field names, as a mask with bit n standing for rn.
-// |code| holds the field in bit 0 and bits 31-21.
+// The registers a list12 field names, as a mask with bit n standing for rn,
+// and back.  |code| holds the field in bit 0 and bits 31-21.
 uint32_t decodeRegList(uint32_t code);
+uint32_t encodeRegList(uint32_t regs);
+
+// The registers a list12 field can name, r20 to r31.
+static constexpr uint32_t REG_LIST_MASK = UINT32_C(0xFFF00000);
 
 // The condition code |cc| (Table 5-9).
 StrBuffer &outCcName(StrBuffer &out, uint8_t cc);

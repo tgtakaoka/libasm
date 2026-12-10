@@ -236,7 +236,9 @@ constexpr Entry TABLE_V850E[] = {
     // Format IV
     E2(0x0060, TEXT_SLD_BU,  M_EP4,    M_R2NZ),
     E2(0x0070, TEXT_SLD_HU,  M_EP5H,   M_R2NZ),
-    // Format VI
+    // Format II and VI; the assembler takes MOV imm32, reg1 for an immediate
+    // which does not fit imm5.
+    E2(0x0200, TEXT_MOV,         M_IMM5F,  M_R2NZ),
     E2(0x00000620, TEXT_MOV,     M_IMM32,  M_R1),
     // Format VII
     E2(0x00010780, TEXT_LD_BU,   M_D16BU,  M_R2NZ),
@@ -272,7 +274,44 @@ constexpr Entry TABLE_V850E[] = {
     E3(0x00030780, TEXT_PREPARE, M_LIST,   M_PIMM5, M_PIMM),
 };
 
-constexpr uint8_t INDEX_V850E[] = {0};
+constexpr uint8_t INDEX_V850E[] = {
+     29,  // TEXT_BSH
+     28,  // TEXT_BSW
+      5,  // TEXT_CALLT
+     15,  // TEXT_CLR1
+     24,  // TEXT_CMOV
+     27,  // TEXT_CMOV
+     17,  // TEXT_CTRET
+     31,  // TEXT_DISPOSE
+     32,  // TEXT_DISPOSE
+     22,  // TEXT_DIV
+     20,  // TEXT_DIVH
+     21,  // TEXT_DIVHU
+     23,  // TEXT_DIVU
+     30,  // TEXT_HSW
+     10,  // TEXT_LD
+     11,  // TEXT_LD
+      8,  // TEXT_MOV
+      9,  // TEXT_MOV
+     18,  // TEXT_MUL
+     25,  // TEXT_MUL
+     19,  // TEXT_MULU
+     26,  // TEXT_MULU
+     14,  // TEXT_NOT1
+     33,  // TEXT_PREPARE
+     34,  // TEXT_PREPARE
+     35,  // TEXT_PREPARE
+     12,  // TEXT_SASF
+     13,  // TEXT_SET1
+      6,  // TEXT_SLD
+      7,  // TEXT_SLD
+      0,  // TEXT_SWITCH
+      2,  // TEXT_SXB
+      4,  // TEXT_SXH
+     16,  // TEXT_TST1
+      1,  // TEXT_ZXB
+      3,  // TEXT_ZXH
+};
 
 // clang-format on
 
@@ -348,7 +387,29 @@ bool acceptMode(const Operand &op, AddrMode table) {
     case M_EP7:
     case M_EP8H:
     case M_EP8W:
+    case M_EP4:
+    case M_EP5H:
         return op.mode == M_DISP && op.regno == REG_EP;
+    case M_R3:
+        return op.mode == M_GREG;
+    case M_IR1X:
+        return op.mode == M_IREG;
+    case M_IMM5F:
+        // An undefined symbol takes the shorter form; a later pass settles it.
+        return op.mode == M_VALUE && (op.val.isUndefined() || !op.val.overflow(15, -16));
+    case M_IMM32:
+    case M_IMM6:
+    case M_IMM9:
+    case M_UIMM9:
+    case M_PIMM5:
+    case M_PIMM:
+        return op.mode == M_VALUE;
+    case M_CCX:
+        return op.mode == M_CC;
+    case M_D16BU:
+        return op.mode == M_DISP;
+    case M_SP:
+        return op.mode == M_GREG && op.regno == REG_SP;
     default:
         return false;
     }
