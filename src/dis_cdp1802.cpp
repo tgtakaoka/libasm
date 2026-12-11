@@ -94,9 +94,12 @@ void DisCdp1802::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) con
         outAbsAddr(out, insn.readUint16());
         break;
     case M_PAGE:
-    case M_SHRT:
-        outAbsAddr(out, inpage(insn.address() + 2, insn.readByte()));
+    case M_SHRT: {
+        // A short branch stays in the page of its operand byte.
+        const auto base = insn.address() + insn.length();
+        outAbsAddr(out, inpage(base, insn.readByte()));
         break;
+    }
     default:
         break;
     }

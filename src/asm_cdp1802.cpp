@@ -86,7 +86,8 @@ void interBranch(AsmInsn &insn) {
 }  // namespace
 
 void AsmCdp1802::encodePage(AsmInsn &insn, AddrMode mode, const Operand &op) const {
-    const auto base = insn.address() + 2;
+    // A short branch stays in the page of its operand byte.
+    const auto base = insn.address() + (insn.hasPrefix() ? 2 : 1);
     const auto target = op.getError() ? base : op.val.getUnsigned();
     if (mode == M_PAGE || (mode == M_SHRT && !_smartBranch)) {
         insn.setErrorIf(op, checkAddr(target, base, 8));
