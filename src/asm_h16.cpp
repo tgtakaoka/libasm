@@ -117,11 +117,17 @@ bool fitsSize(int32_t value, uint8_t bits) {
     }
 }
 
+// A forward reference's value is a placeholder until its symbol resolves.
+// With an offset (x+2) the placeholder is defined, so test the operand error.
+bool isForwardRef(const Operand &op) {
+    return op.getError() == UNDEFINED_SYMBOL;
+}
+
 // Emit a 1/2/4-byte (|bits| = 8/16/32) disp/imm/abs value, flagging
 // OVERFLOW_RANGE when too small.  An undefined forward ref is skipped: its
 // first-pass value is a placeholder, meaningful only once the label resolves.
 void emitValue(AsmInsn &insn, const Operand &op, uint8_t bits, int32_t value) {
-    if (!op.val.isUndefined() && !fitsSize(value, bits))
+    if (!isForwardRef(op) && !fitsSize(value, bits))
         insn.setErrorIf(op, OVERFLOW_RANGE);
     switch (bits) {
     case 8:  insn.emitOperand8(uint8_t(value));    break;
@@ -145,7 +151,7 @@ OprSize pickFrameSize(int32_t value) {
 // silent wrap.  Flags OVERFLOW_RANGE and returns |value| masked to |bits|.
 uint8_t fitQuickField(AsmInsn &insn, const Operand &op, uint8_t bits) {
     const auto mask = (1u << bits) - 1;
-    if (!op.val.isUndefined() && op.val.getUnsigned() > mask)
+    if (!isForwardRef(op) && op.val.getUnsigned() > mask)
         insn.setErrorIf(op, OVERFLOW_RANGE);
     return uint8_t(op.val.getUnsigned() & mask);
 }
@@ -191,7 +197,7 @@ uint8_t pickDispSize(int32_t val, uint8_t hint) {
 // the opcode length before the disp (1 plain branch, 2 for Bcc:G/SCB [Rn|cc]).
 // An undefined target falls back to .W.
 OprSize pickBranchSize(const AsmInsn &insn, const Operand &op, uint8_t opcodeBytes) {
-    if (op.val.isUndefined())
+    if (isForwardRef(op))
         return SZ_WORD;
     const Config::uintptr_t target = op.val.getUnsigned();
     const Config::uintptr_t base = insn.address() + opcodeBytes;
@@ -214,7 +220,7 @@ OprSize impliedSize(const AsmInsn &insn) {
 uint8_t dispSdFor(const Operand &op) {
     if (op.dispSize)
         return sdFromSize(op.dispSize);
-    if (op.val.isUndefined() || !op.val.getSigned())
+    if (isForwardRef(op) || !op.val.getSigned())
         return 0;
     return sdFromSize(pickDispSize(op.val.getSigned(), 0));
 }
@@ -226,7 +232,7 @@ uint8_t dispSdFor(const Operand &op) {
 uint8_t pcRelSdFor(const Operand &op, Config::uintptr_t base) {
     if (op.dispSize)
         return sdFromSize(op.dispSize);
-    if (op.val.isUndefined() || !op.val.getSigned())
+    if (isForwardRef(op) || !op.val.getSigned())
         return 0;
     const Config::uintptr_t target = op.val.getUnsigned();
     if (!Config::overflowDelta(Config::ptrdiff_t(target - (base + 1)), 8))
@@ -795,7 +801,7 @@ void AsmH16::emitEa(AsmInsn &insn, const Operand &op, uint8_t accBit) const {
         const auto bits = insn.immBits();
         auto value = op.val.getSigned();
         if (op.immSize <= bits) {
-            if (!op.val.isUndefined() && !isDatum(op.val, bits))
+            if (!isForwardRef(op) && !isDatum(op.val, bits))
                 insn.setErrorIf(op, OVERFLOW_RANGE);
             value = datum(op.val, bits);
         }
@@ -880,7 +886,7 @@ void AsmH16::emitPcRelDisp(AsmInsn &insn, const Operand &op, uint8_t sd) const {
         return;
     const auto dispBytes = (sd == 1) ? 1 : (sd == 2) ? 2 : 4;
     const Config::uintptr_t base = insn.address() + insn.length() + dispBytes;
-    const Config::uintptr_t target = op.val.isUndefined() ? base : op.val.getUnsigned();
+    const Config::uintptr_t target = isForwardRef(op) ? base : op.val.getUnsigned();
     const Config::ptrdiff_t delta = branchDelta(base, target, insn, op);
     if ((sd == 1 && overflowDelta(delta, 8)) || (sd == 2 && overflowDelta(delta, 16)))
         insn.setErrorIf(op, OVERFLOW_RANGE);
@@ -974,7 +980,7 @@ void AsmH16::encodeOperand(AsmInsn &insn, const Operand &op, AddrMode mode) cons
         // (e.g. SCB's [Rn|cc] byte) + the disp.  An undefined forward ref uses
         // base as the target so the field is zero until the label resolves.
         const Config::uintptr_t base = insn.address() + insn.operandPos() + dispBytes;
-        const Config::uintptr_t target = op.val.isUndefined() ? base : op.val.getUnsigned();
+        const Config::uintptr_t target = isForwardRef(op) ? base : op.val.getUnsigned();
         const Config::ptrdiff_t delta = branchDelta(base, target, insn, op);
         // An explicit .B/.W branch must reach the target, else the disp would
         // silently truncate (smart-branch picks a fitting size, so never trips).
@@ -1119,7 +1125,7 @@ Error AsmH16::encodeImpl(StrScanner &scan, Insn &_insn) const {
             // the smallest form that holds it (.W for an undefined forward ref).
             const auto &fop = insn.mode1() == M_FRMSZ ? insn.op1 : insn.op2;
             insn.sizeSuffix =
-                    fop.val.isUndefined() ? SZ_WORD : pickFrameSize(fop.val.getSigned());
+                    isForwardRef(fop) ? SZ_WORD : pickFrameSize(fop.val.getSigned());
         } else
             insn.sizeSuffix = SZ_WORD;
     }
