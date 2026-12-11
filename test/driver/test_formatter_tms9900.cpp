@@ -101,7 +101,9 @@ void test_label_align() {
 word:   data  word
         byte  2
 even:   even
-        data  word, even
+        byte  3
+empty:  data  ''
+        data  word, even, empty
 )",
             R"(          0 :                            cpu   tms9900
        1000 :                            aorg  >1000
@@ -109,7 +111,9 @@ even:   even
        1002 : 1002               word:   data  word
        1004 : 02                         byte  2
        1006 :                    even:   even
-       1006 : 1002 1005                  data  word, even
+       1006 : 03                         byte  3
+       1008 :                    empty:  data  ''
+       1008 : 1002 1005 1008             data  word, even, empty
 )");
 }
 

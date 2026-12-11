@@ -191,7 +191,9 @@ space:  .res.w   1
 lspace: .res.l   1
         .data.b  6
 bspace: .res.b   1
-        .data.l  word, long, data, space, lspace, bspace
+        .data.b  7
+none:   .res.w   0
+        .data.l  word, long, data, space, lspace, bspace, none
 )",
             R"(          0 :                            .cpu     H8/300H
        1000 :                            .org     H'1000
@@ -207,10 +209,13 @@ bspace: .res.b   1
        1014 :                    lspace: .res.l   1
        1018 : 06                         .data.b  6
        1019 :                    bspace: .res.b   1
-       101a : 0000 1002 0000             .data.l  word, long, data, space, lspace, bspace
-       1020 : 1006 0000 100c
-       1026 : 0000 1010 0000
-       102c : 1014 0000 1019
+       101a : 07                         .data.b  7
+       101c :                    none:   .res.w   0
+       101c : 0000 1002 0000             .data.l  word, long, data, space, lspace, bspace, none
+       1022 : 1006 0000 100c
+       1028 : 0000 1010 0000
+       102e : 1014 0000 1019
+       1034 : 0000 101c
 )");
 }
 
