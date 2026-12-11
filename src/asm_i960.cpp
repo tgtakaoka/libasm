@@ -48,20 +48,21 @@ constexpr char TEXT_dSHORT[]    = ".short";
 constexpr char TEXT_dSINGLE[]   = ".single";
 constexpr char TEXT_dSPACE[]    = ".space";
 
-// .short and .hword are half-word aligned, and .int, .long, .word, .float,
-// .single and .double word aligned; see the Guide, page 5-5.
+// .short and .hword are half-word aligned, and .int, .long and .word word
+// aligned; see the Guide, page 5-6.  .float, .single and .double are word
+// aligned as well.
 constexpr Pseudo PSEUDOS[] = {
-    { TEXT_dASCII,  &Assembler::defineDataConstant, Assembler::DATA_BYTE    },
-    { TEXT_dBYTE,   &Assembler::defineDataConstant, Assembler::DATA_BYTE    },
-    { TEXT_dDOUBLE, &Assembler::defineDataConstant, Assembler::DATA_FLOAT64|Assembler::DATA_ALIGN2 },
-    { TEXT_dFLOAT,  &Assembler::defineDataConstant, Assembler::DATA_FLOAT32|Assembler::DATA_ALIGN2 },
+    { TEXT_dASCII,  &Assembler::defineDataConstant, Assembler::DATA_BYTE                           },
+    { TEXT_dBYTE,   &Assembler::defineDataConstant, Assembler::DATA_BYTE                           },
+    { TEXT_dDOUBLE, &Assembler::defineDataConstant, Assembler::DATA_FLOAT64|Assembler::DATA_ALIGN4 },
+    { TEXT_dFLOAT,  &Assembler::defineDataConstant, Assembler::DATA_FLOAT32|Assembler::DATA_ALIGN4 },
     { TEXT_dHWORD,  &Assembler::defineDataConstant, Assembler::DATA_WORD|Assembler::DATA_ALIGN2    },
-    { TEXT_dINT,    &Assembler::defineDataConstant, Assembler::DATA_LONG|Assembler::DATA_ALIGN2    },
-    { TEXT_dLONG,   &Assembler::defineDataConstant, Assembler::DATA_LONG|Assembler::DATA_ALIGN2    },
+    { TEXT_dINT,    &Assembler::defineDataConstant, Assembler::DATA_LONG|Assembler::DATA_ALIGN4    },
+    { TEXT_dLONG,   &Assembler::defineDataConstant, Assembler::DATA_LONG|Assembler::DATA_ALIGN4    },
     { TEXT_dSHORT,  &Assembler::defineDataConstant, Assembler::DATA_WORD|Assembler::DATA_ALIGN2    },
-    { TEXT_dSINGLE, &Assembler::defineDataConstant, Assembler::DATA_FLOAT32|Assembler::DATA_ALIGN2 },
-    { TEXT_dSPACE,  &Assembler::allocateSpaces,     Assembler::DATA_BYTE    },
-    { TEXT_dWORD,   &Assembler::defineDataConstant, Assembler::DATA_LONG|Assembler::DATA_ALIGN2    },
+    { TEXT_dSINGLE, &Assembler::defineDataConstant, Assembler::DATA_FLOAT32|Assembler::DATA_ALIGN4 },
+    { TEXT_dSPACE,  &Assembler::allocateSpaces,     Assembler::DATA_BYTE                           },
+    { TEXT_dWORD,   &Assembler::defineDataConstant, Assembler::DATA_LONG|Assembler::DATA_ALIGN4    },
 };
 
 constexpr Pseudos PSEUDO_TABLE{ARRAY_RANGE(PSEUDOS)};
