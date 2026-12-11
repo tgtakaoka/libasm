@@ -83,15 +83,24 @@ void test_label_align() {
 short:  .short  short
         .byte   2
 int:    .int    int
-        .int    short, int
+        .byte   3
+float:  .float  1.5
+        .byte   4
+double: .double 2.5
+        .int    short, int, float, double
 )",
             R"(          0 :                            .cpu    80960
        1000 :                            .org    0x1000
        1000 : 00000001                   .byte   1
        1002 : 00001002           short:  .short  short
        1004 : 00000002                   .byte   2
-       1006 : 00001006           int:    .int    int
-       100A : 00001002 00001006          .int    short, int
+       1008 : 00001008           int:    .int    int
+       100C : 00000003                   .byte   3
+       1010 : 3FC00000           float:  .float  1.5
+       1014 : 00000004                   .byte   4
+       1018 : 00000000 40040000  double: .double 2.5
+       1020 : 00001002 00001008          .int    short, int, float, double
+       1028 : 00001010 00001018
 )");
 }
 
