@@ -97,13 +97,13 @@ Error AsmDirective::encode(StrScanner &scan, Insn &insn, Context &context) {
         if (error == OK && !parser.endOfLine(p))
             setError(p, GARBAGE_AT_END);
     }
+    auto interned = false;
     if (context.label.size()) {
         if (context.reportDuplicate && context.symbols.hasSymbol(context.label)) {
             setErrorIf(context.label, DUPLICATE_LABEL);
         } else {
-            Value addr;
-            addr.setUnsigned(insn.address());
-            context.symbols.internSymbol(addr, context.label);
+            internLabel(insn.address(), context);
+            interned = true;
         }
     }
     if (error != UNKNOWN_DIRECTIVE)
@@ -112,7 +112,18 @@ Error AsmDirective::encode(StrScanner &scan, Insn &insn, Context &context) {
     if (parser.endOfLine(scan))
         return setOK();  // skip comment
 
+    const auto origin = insn.address();
     _assembler.encode(scan.str(), insn, &context.symbols);
+    const auto aligned = insn.address();
+    const auto reserved = insn.length() || _assembler.currentLocation() != aligned;
+    if (interned && aligned > origin && reserved) {
+        // The label moves with the data or instruction aligned to a boundary;
+        // encode again so that the line sees the moved label.
+        internLabel(aligned, context);
+        insn.reset(aligned);
+        _assembler.setCurrentLocation(aligned);
+        _assembler.encode(scan.str(), insn, &context.symbols);
+    }
     setError(insn);
 
     error = getError();
@@ -120,6 +131,12 @@ Error AsmDirective::encode(StrScanner &scan, Insn &insn, Context &context) {
     if (error == OK || allowUndef)
         setOK();
     return getError();
+}
+
+void AsmDirective::internLabel(uint32_t address, Context &context) const {
+    Value addr;
+    addr.setUnsigned(address);
+    context.symbols.internSymbol(addr, context.label);
 }
 
 void AsmDirective::registerPseudo(const char *name, PseudoHandler handler) {

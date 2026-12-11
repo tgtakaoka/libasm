@@ -141,7 +141,32 @@ void test_dis_z8070() {
             0x8e40, 0xc010);
 }
 
+void test_label_align() {
+    PREP_ASM(z8000::AsmZ8000, ZilogDirective);
+
+    driver.setUpperHex(false);
+
+    ASM("z8002",
+            R"(        cpu    z8002
+        org    1000h
+        byte   1
+word:   word   word
+        byte   2
+long:   long   long
+        word   word, long
+)",
+            R"(          0 :                            cpu    z8002
+       1000 :                            org    1000h
+       1000 : 01                         byte   1
+       1002 : 1002               word:   word   word
+       1004 : 02                         byte   2
+       1006 : 0000 1006          long:   long   long
+       100a : 1002 1006                  word   word, long
+)");
+}
+
 void run_tests() {
+    RUN_TEST(test_label_align);
     RUN_TEST(test_asm_z8001);
     RUN_TEST(test_asm_z8002);
     RUN_TEST(test_dis_z8001);
