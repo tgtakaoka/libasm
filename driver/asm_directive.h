@@ -82,6 +82,7 @@ protected:
 
     AsmDirective(Assembler &assembler);
 
+    void internLabel(uint32_t address, Context &context) const;
     void registerPseudo(const char *name, PseudoHandler handler);
     void disablePseudo(const char *name);
     Error processPseudo(const StrScanner &name, StrScanner &scan, Context &context);
