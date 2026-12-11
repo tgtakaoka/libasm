@@ -842,8 +842,7 @@ Error DisI8086::decodeFollower(Insn &_insn, StrBuffer &out) const {
     Insn work(memory.origin());
     DisInsn follower(work, reader, out);
     decodeInsn(follower, work, out, _cpuSpec);
-    _insn.nameBuffer().reset().text(work.name());
-    return _insn.setError(work);
+    return _insn.adoptName(work, work);
 }
 
 // WAIT (or NOP) merges with a following 8087 instruction that has a form led
@@ -873,8 +872,7 @@ Error DisI8086::decodeWait(DisMemory &memory, Insn &_insn, StrBuffer &out) const
         Insn merged(waiting.origin());
         DisInsn insn(merged, reader, out);
         decodeInsn(insn, merged, out, _cpuSpec, true);
-        _insn.nameBuffer().reset().text(merged.name());
-        return _insn.setError(merged);
+        return _insn.adoptName(merged, merged);
     }
 
     _insn.setContinueOffset(1);

@@ -16,9 +16,20 @@
 
 #include "insn_base.h"
 #include <math.h>
+#include <string.h>
 #include "ieee_float.h"
 
 namespace libasm {
+
+Error Insn::adoptName(const Insn &work, const ErrorAt &error) {
+    nameBuffer().reset().text(work.name());
+    setError(error);
+    const auto *at = error.errorAt();
+    const auto *name = work.name();
+    if (at >= name && at <= name + strlen(name))
+        setAt(_name + (at - name));
+    return getError();
+}
 
 Insn::Insn(uint32_t addr)
     : ErrorAt(), _address(addr), _length(0), _continueOffset(0), _continueMark_P(nullptr) {

@@ -32,7 +32,8 @@ namespace {
 // Decode |codes| as a WAIT or NOP and the instruction it reads with it, which
 // comes as a continuation of the same Insn.
 void wait_assert(const char *file, int line, const Config::opcode_t *codes, size_t size,
-        const char *name1, const char *name2, const char *opr2) {
+        const char *name1, const char *name2, const char *opr2, Error err2 = OK,
+        const char *at2 = "") {
     const auto endian = disassembler.config().endian();
     const auto unit = disassembler.config().addressUnit();
     const ArrayMemory memory(0, codes, size, endian, unit);
@@ -46,7 +47,19 @@ void wait_assert(const char *file, int line, const Config::opcode_t *codes, size
     asserter.isTrue(file, line, name1, insn.hasContinue());
     asserter.equals(file, line, name1, size, insn.length());
     disassembler.decode(reader, insn, actual_opr, sizeof(actual_opr), &symtab);
-    asserter.equals(file, line, name2, "OK", insn.errorText_P());
+    ErrorAt expected;
+    expected.setError(err2);
+    asserter.equals(file, line, name2, expected.errorText_P(), insn.errorText_P());
+    if (err2) {
+        // The location must point into this insn's name or operands.
+        const auto *at = insn.errorAt();
+        const auto *name = insn.name();
+        const auto inName = at >= name && at <= name + strlen(name);
+        const auto inOpr = at >= actual_opr && at <= actual_opr + strlen(actual_opr);
+        asserter.isTrue(file, line, name2, inName || inOpr);
+        if (inName || inOpr)
+            asserter.equals(file, line, name2, at2, at);
+    }
     asserter.equals(file, line, name2, name2, insn);
     asserter.equals(file, line, name2, opr2, actual_opr);
     asserter.isFalse(file, line, name2, insn.hasContinue());
@@ -58,6 +71,13 @@ void wait_assert(const char *file, int line, const Config::opcode_t *codes, size
     do {                                                                           \
         const Config::opcode_t codes[] = {__VA_ARGS__};                            \
         wait_assert(__FILE__, __LINE__, codes, sizeof(codes), name1, name2, opr2); \
+    } while (0)
+
+#define PERRT(name1, name2, opr2, err2, at2, ...)                                  \
+    do {                                                                           \
+        const Config::opcode_t codes[] = {__VA_ARGS__};                            \
+        wait_assert(__FILE__, __LINE__, codes, sizeof(codes), name1, name2, opr2,  \
+                err2, at2);                                                        \
     } while (0)
 
 constexpr Config::opcode_t DATA32 = 0x66;
@@ -5080,6 +5100,12 @@ void test_float() {
     PTEST("WAIT", "MOV",   "AH, ES:[1234H]", FWAIT, 0x26, 0x8A, 0x26, 0x34, 0x12);
     PTEST("WAIT", "CLC",   "",               FWAIT, 0xF8);
     PTEST("WAIT", "WAIT",  "",               FWAIT, FWAIT);
+    lockInsn(false);
+    PERRT("WAIT", "LOCK NOP",  "",
+          ILLEGAL_COMBINATION, "NOP", FWAIT, 0xF0, 0x90);
+    lockInsn(true);
+    PERRT("WAIT", "REPNE NOP", "",
+          ILLEGAL_COMBINATION, "NOP", FWAIT, 0xF2, 0x90);
 
     TEST("FLDCW", "[SI]",          0xD9, 0054);
     TEST("FLDCW", "[1234H]",       0xD9, 0056, 0x34, 0x12);

@@ -50,6 +50,8 @@ struct Insn final : ErrorAt {
     // re-displays the same bytes/address (e.g. a TMS320 parallel pair).
     uint8_t continueOffset() const { return _continueOffset; }
     void setContinueOffset(uint8_t offset) { _continueOffset = offset; }
+    /** Copy |work|'s name and |error|; an error location in |work|'s name is moved into ours. */
+    Error adoptName(const Insn &work, const ErrorAt &error);
 
     /** No copy constructor. */
     Insn(Insn const &) = delete;
