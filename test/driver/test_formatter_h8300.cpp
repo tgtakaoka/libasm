@@ -171,6 +171,49 @@ void test_asm_h8300_assign() {
 )");
 }
 
+void test_label_align() {
+    PREP_ASM(h8300::AsmH8300, HitachiDirective);
+
+    driver.setUpperHex(false);
+
+    ASM("H8/300H",
+            R"(        .cpu     H8/300H
+        .org     H'1000
+        .data.b  1
+word:   .data.w  word
+        .data.b  2
+long:   .data.l  long
+        .data.b  3
+data:   .data    data
+        .data.b  4
+space:  .res.w   1
+        .data.b  5
+lspace: .res.l   1
+        .data.b  6
+bspace: .res.b   1
+        .data.l  word, long, data, space, lspace, bspace
+)",
+            R"(          0 :                            .cpu     H8/300H
+       1000 :                            .org     H'1000
+       1000 : 01                         .data.b  1
+       1002 : 1002               word:   .data.w  word
+       1004 : 02                         .data.b  2
+       1006 : 0000 1006          long:   .data.l  long
+       100a : 03                         .data.b  3
+       100c : 100c               data:   .data    data
+       100e : 04                         .data.b  4
+       1010 :                    space:  .res.w   1
+       1012 : 05                         .data.b  5
+       1014 :                    lspace: .res.l   1
+       1018 : 06                         .data.b  6
+       1019 :                    bspace: .res.b   1
+       101a : 0000 1002 0000             .data.l  word, long, data, space, lspace, bspace
+       1020 : 1006 0000 100c
+       1026 : 0000 1010 0000
+       102c : 1014 0000 1019
+)");
+}
+
 void run_tests() {
     RUN_TEST(test_asm_h8300);
     RUN_TEST(test_dis_h8300);
@@ -179,6 +222,7 @@ void run_tests() {
     RUN_TEST(test_asm_h8s2000);
     RUN_TEST(test_dis_h8s2000);
     RUN_TEST(test_asm_h8300_assign);
+    RUN_TEST(test_label_align);
 }
 
 }  // namespace test
