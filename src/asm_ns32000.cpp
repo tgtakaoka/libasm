@@ -341,6 +341,8 @@ Error AsmNs32000::parseOperand(StrScanner &scan, Operand &op) const {
         scan = p;
         op.index = index;
         op.size = indexSize;
+        if (op.mode == M_GREG)
+            op.mode = M_XREG;
     }
     return OK;
 }
@@ -501,6 +503,7 @@ uint8_t AsmNs32000::encodeGenericField(AddrMode mode, RegName reg) const {
     switch (mode) {
     case M_GREG:
     case M_FREG:
+    case M_XREG:
         return encodeRegName(reg);
     case M_RREL:
         return encodeRegName(reg) | 0x08;
