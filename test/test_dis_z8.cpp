@@ -623,22 +623,25 @@ void test_indexed() {
 void test_setrp() {
     if (z86()) {
         TEST("SRP", "#%30",                             0x31, 0x30);
-        ERRT("SRP", "#%31", OPERAND_NOT_ALLOWED, "%31", 0x31, 0x31);
-        ERRT("SRP", "#%32", OPERAND_NOT_ALLOWED, "%32", 0x31, 0x32);
-        ERRT("SRP", "#%33", OPERAND_NOT_ALLOWED, "%33", 0x31, 0x33);
-        ERRT("SRP", "#%34", OPERAND_NOT_ALLOWED, "%34", 0x31, 0x34);
-        ERRT("SRP", "#%35", OPERAND_NOT_ALLOWED, "%35", 0x31, 0x35);
-        ERRT("SRP", "#%36", OPERAND_NOT_ALLOWED, "%36", 0x31, 0x36);
-        ERRT("SRP", "#%37", OPERAND_NOT_ALLOWED, "%37", 0x31, 0x37);
-        ERRT("SRP", "#%38", OPERAND_NOT_ALLOWED, "%38", 0x31, 0x38);
-        ERRT("SRP", "#%39", OPERAND_NOT_ALLOWED, "%39", 0x31, 0x39);
-        ERRT("SRP", "#%3A", OPERAND_NOT_ALLOWED, "%3A", 0x31, 0x3A);
-        ERRT("SRP", "#%3B", OPERAND_NOT_ALLOWED, "%3B", 0x31, 0x3B);
-        ERRT("SRP", "#%3C", OPERAND_NOT_ALLOWED, "%3C", 0x31, 0x3C);
-        ERRT("SRP", "#%3D", OPERAND_NOT_ALLOWED, "%3D", 0x31, 0x3D);
-        ERRT("SRP", "#%3E", OPERAND_NOT_ALLOWED, "%3E", 0x31, 0x3E);
-        ERRT("SRP", "#%3F", OPERAND_NOT_ALLOWED, "%3F", 0x31, 0x3F);
+        TEST("SRP", "#%31",                             0x31, 0x31);
+        TEST("SRP", "#%32",                             0x31, 0x32);
+        TEST("SRP", "#%33",                             0x31, 0x33);
+        TEST("SRP", "#%34",                             0x31, 0x34);
+        TEST("SRP", "#%35",                             0x31, 0x35);
+        TEST("SRP", "#%36",                             0x31, 0x36);
+        TEST("SRP", "#%37",                             0x31, 0x37);
+        TEST("SRP", "#%38",                             0x31, 0x38);
+        TEST("SRP", "#%39",                             0x31, 0x39);
+        TEST("SRP", "#%3A",                             0x31, 0x3A);
+        TEST("SRP", "#%3B",                             0x31, 0x3B);
+        TEST("SRP", "#%3C",                             0x31, 0x3C);
+        TEST("SRP", "#%3D",                             0x31, 0x3D);
+        TEST("SRP", "#%3E",                             0x31, 0x3E);
+        TEST("SRP", "#%3F",                             0x31, 0x3F);
         TEST("SRP", "#%40",                             0x31, 0x40);
+        TEST("SRP", "#15",                              0x31, 0x0F);
+        TEST("SRP", "#8",                               0x31, 0x08);
+        TEST("SRP", "#19",                              0x31, 0x13);
     } else {
         TEST("SRP",  "#%30",                             0x31, 0x30);
         TEST("SRP1", "#%30",                             0x31, 0x31);

@@ -235,8 +235,6 @@ void DisZ8::decodeRegAddr(DisInsn &insn, StrBuffer &out, Operand &op) const {
 void DisZ8::decodeImmediate(DisInsn &insn, StrBuffer &out, Operand &op) const {
     if (insn.opCode() == TableZ8::SRP) {
         const auto postFormat = insn.postFormat();
-        if (postFormat == PF_NONE && (op.val16 & ~0xF0) != 0)  // Z8
-            op.setErrorIf(OPERAND_NOT_ALLOWED);
         if (postFormat == PF2_0 && (op.val16 & ~0xF0) != 0x00)  // Z88 SRP
             op.setErrorIf(OPERAND_NOT_ALLOWED);
         if (postFormat == PF2_1 && (op.val16 & ~0xF8) != 0x01)  // Z88 SRP1
