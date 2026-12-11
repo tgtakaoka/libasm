@@ -581,6 +581,15 @@ void test_data_directives() {
     TEST(".DATA.W $1234",     0x12, 0x34);
     TEST(".DATA   $1234",     0x12, 0x34);
     TEST(".DATA.L $12345678", 0x12, 0x34, 0x56, 0x78);
+    // Word and longword data and areas align to an even address.
+    ATEST(0x1001, ".DATA.B $12, $34",          0x12, 0x34);
+    CTEST(0x1001, 0x1002, ".DATA   $1234",     0x12, 0x34);
+    CTEST(0x1001, 0x1002, ".DATA.W $1234",     0x12, 0x34);
+    CTEST(0x1001, 0x1002, ".DATA.L $12345678", 0x12, 0x34, 0x56, 0x78);
+    ATEST(0x1001, ".RES.B 1");
+    CTEST(0x1001, 0x1002, ".RES   1");
+    CTEST(0x1001, 0x1002, ".RES.W 1");
+    CTEST(0x1001, 0x1002, ".RES.L 1");
 }
 
 // clang-format on
