@@ -3850,7 +3850,9 @@ void test_i80386_32bit_addressing() {
     TEST("ADDR32 LOCK ADD [EAX], EBX", ADDR32, DATA32, LOCK, 0x01, 0030);
     // Explicit DATA32 prefix keyword
     TEST("DATA32 ADD EAX, ECX", DATA32, 0x01, 0xC8);
-    TEST("DATA32 PUSH 0x1234",  DATA32, 0x68, 0x34, 0x12, 0x00, 0x00);
+    TEST("DATA32 PUSH 0x1234",    DATA32, 0x68, 0x34, 0x12, 0x00, 0x00);
+    TEST("DATA32 PUSH 12345678H", DATA32, 0x68, 0x78, 0x56, 0x34, 0x12);
+    TEST("DATA32 PUSH -1",        DATA32, 0x6A, 0xFF);
 
     // In 32-bit mode a signed displacement assembles to the minimal form:
     // a value that fits disp8 uses disp8 (matching GAS/nasm), otherwise the
@@ -3861,6 +3863,10 @@ void test_i80386_32bit_addressing() {
     TEST("XOR EAX, [EAX+12345678H]",  0x33, 0200, 0x78, 0x56, 0x34, 0x12);  // disp32
     TEST("XOR AX, [BX+SI-2]",         ADDR32, 0x66, 0x33, 0100, 0xFE);      // addr16 disp8
     TEST("XOR AX, [BX+SI-7655H]",     ADDR32, 0x66, 0x33, 0200, 0xAB, 0x89);  // addr16 disp16
+    TEST("PUSH 1234H",                0x68, 0x34, 0x12, 0x00, 0x00);
+    TEST("PUSH -1",                   0x6A, 0xFF);
+    TEST("DATA16 PUSH 1234H",         DATA32, 0x68, 0x34, 0x12);
+    TEST("DATA16 PUSH -1",            DATA32, 0x6A, 0xFF);
     assembler.setOption("use16", "enable");
 }
 
