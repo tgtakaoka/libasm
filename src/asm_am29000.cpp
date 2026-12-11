@@ -42,13 +42,14 @@ constexpr char TEXT_INTMULT[] PROGMEM = "intmult";
 
 // The GNU assembler for this target defines a word as 32 bits and a half-word
 // as 16, so the data directives follow that rather than the 16-bit "word" of
-// the older families.
+// the older families.  An unaligned access is truncated or traps, so half-word
+// and word data align to their size.
 constexpr Pseudo PSEUDOS[] PROGMEM = {
-    { TEXT_dASCII, &Assembler::defineDataConstant, Assembler::DATA_BYTE },
-    { TEXT_dBYTE,  &Assembler::defineDataConstant, Assembler::DATA_BYTE },
-    { TEXT_dHWORD, &Assembler::defineDataConstant, Assembler::DATA_WORD },
-    { TEXT_dSPACE, &Assembler::allocateSpaces,     Assembler::DATA_BYTE },
-    { TEXT_dWORD,  &Assembler::defineDataConstant, Assembler::DATA_LONG },
+    { TEXT_dASCII, &Assembler::defineDataConstant, Assembler::DATA_BYTE                        },
+    { TEXT_dBYTE,  &Assembler::defineDataConstant, Assembler::DATA_BYTE                        },
+    { TEXT_dHWORD, &Assembler::defineDataConstant, Assembler::DATA_WORD|Assembler::DATA_ALIGN2 },
+    { TEXT_dSPACE, &Assembler::allocateSpaces,     Assembler::DATA_BYTE                        },
+    { TEXT_dWORD,  &Assembler::defineDataConstant, Assembler::DATA_LONG|Assembler::DATA_ALIGN4 },
 };
 PROGMEM constexpr Pseudos PSEUDO_TABLE{ARRAY_RANGE(PSEUDOS)};
 // clang-format on

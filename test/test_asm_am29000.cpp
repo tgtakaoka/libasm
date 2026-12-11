@@ -409,6 +409,10 @@ void test_data_constant() {
     BTEST(".word  0x12345678",  0x12, 0x34, 0x56, 0x78);
     BTEST(".word  -1",          0xFF, 0xFF, 0xFF, 0xFF);
     BTEST(".space 4");
+    // Half-word data aligns to 2 and word data to 4.
+    CTEST(0x1001, 0x1002, ".hword 0x1234, 0x5678", 0x12345678);
+    CTEST(0x1001, 0x1004, ".word  0x12345678",     0x12345678);
+    CTEST(0x1002, 0x1004, ".word  0x12345678",     0x12345678);
 }
 
 void test_errors() {
