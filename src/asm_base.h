@@ -71,7 +71,11 @@ struct Assembler {
         ALIGN_EVEN = 2,
     };
     Error alignOrigin(StrScanner &scan, Insn &insn, uint16_t alignStep = ALIGN_VAR);
-    Error defineString(StrScanner &scan, Insn &insn, uint16_t extra = 0);
+    enum StringType : uint16_t {
+        STRING_PLAIN,
+        STRING_ZERO,  // each string is followed by a zero byte
+    };
+    Error defineString(StrScanner &scan, Insn &insn, uint16_t stringType = STRING_PLAIN);
     Error isString(StrScanner &scan, ErrorAt &error) const;
     enum DataType : uint16_t {
         DATA_BYTE,
@@ -83,7 +87,15 @@ struct Assembler {
         DATA_LONG,
         DATA_FLOAT32,
         DATA_FLOAT64,
-        DATA_ALIGN2 = 0x80,
+        // Integer data: no string, value must fit the size.
+        DATA_BYTE_INTEGER,
+        DATA_WORD_INTEGER,
+        DATA_LONG_INTEGER,
+        // Align data to a boundary.
+        DATA_ALIGN2 = 0x080,
+        DATA_ALIGN4 = 0x100,
+        DATA_ALIGN8 = 0x180,
+        DATA_ALIGN_MASK = 0x180,
     };
     Error defineDataConstant(StrScanner &scan, Insn &insn, uint16_t dataType);
     Error allocateSpaces(StrScanner &scan, Insn &insn, uint16_t dataType);
