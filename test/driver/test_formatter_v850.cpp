@@ -152,7 +152,8 @@ word:   .word   word
 long:   .long   long
         .byte   5
 space:  .space  2
-        .word   hword, short, word, long, space
+empty:  .hword  ""
+        .word   hword, short, word, long, space, empty
 )",
             R"(          0 :                            .cpu    v850
        1000 :                            .org    0x1000
@@ -166,10 +167,11 @@ space:  .space  2
        1014 : 1014 0000          long:   .long   long
        1018 :   05                       .byte   5
        1019 :                    space:  .space  2
-       101C : 1002 0000 1006             .word   hword, short, word, long, space
+       101C :                    empty:  .hword  ""
+       101C : 1002 0000 1006             .word   hword, short, word, long, space, empty
        1022 : 0000 100C 0000
        1028 : 1014 0000 1019
-       102E : 0000
+       102E : 0000 101C 0000
 )");
 }
 

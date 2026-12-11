@@ -153,7 +153,9 @@ void test_label_align() {
 word:   word   word
         byte   2
 long:   long   long
-        word   word, long
+        byte   3
+empty:  word   ''
+        word   word, long, empty
 )",
             R"(          0 :                            cpu    z8002
        1000 :                            org    1000h
@@ -161,7 +163,9 @@ long:   long   long
        1002 : 1002               word:   word   word
        1004 : 02                         byte   2
        1006 : 0000 1006          long:   long   long
-       100a : 1002 1006                  word   word, long
+       100a : 03                         byte   3
+       100c :                    empty:  word   ''
+       100c : 1002 1006 100c             word   word, long, empty
 )");
 }
 

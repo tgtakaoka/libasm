@@ -279,6 +279,7 @@ Error Assembler::allocateSpaces(StrScanner &scan, Insn &insn, uint16_t dataType)
         unit = sizeof(uint8_t);
     }
     const auto size = value.getUnsigned() * unit / config().addressUnit();
+    insn.setReserved();
     _currentLocation = insn.address() + size;
     // The space may end at the top of memory; check its last address.
     const auto last = size ? _currentLocation - 1 : _currentLocation;
@@ -392,6 +393,7 @@ Error Assembler::defineDataConstant(StrScanner &scan, Insn &insn, uint16_t dataT
     const auto step = alignStep(dataType);
     if (step > 1)
         setCurrentLocation(insn.align(step));
+    insn.setReserved();
     const auto type = static_cast<DataType>(dataType & ~DATA_ALIGN_MASK);
     const auto big = config().endian() == ENDIAN_BIG;
     const auto hasString = !(type == DATA_BYTE_NO_STRING || type == DATA_WORD_NO_STRING ||
