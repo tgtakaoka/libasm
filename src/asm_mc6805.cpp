@@ -30,7 +30,7 @@ namespace {
 
 // clang-format off
 constexpr char OPT_INT_PCBITS[]  PROGMEM = "pc-bits";
-constexpr char OPT_DESC_PCBITS[] PROGMEM = "program counter width in bit, default 13";
+constexpr char OPT_DESC_PCBITS[] PROGMEM = "program counter width in bit, default 13, fixed 16 on 68HC08/68HCS08";
 
 constexpr Pseudo PSEUDOS[] PROGMEM = {
     { TEXT_FCB, &Assembler::defineDataConstant, Assembler::DATA_BYTE_NO_STRING },

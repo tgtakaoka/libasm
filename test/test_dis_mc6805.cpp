@@ -278,22 +278,42 @@ void test_extended() {
     TEST("JSR", ">ext0090",  0xCD, 0x00, 0x90);
 
     disassembler.setOption("pc-bits", "11"); // MC68HC05J for instance
-    TEST(         "LDA",  "$7FF",                          0xC6, 0x07, 0xFF);
-    ERRT(         "LDA", "$0800", OVERFLOW_RANGE, "$0800", 0xC6, 0x08, 0x00);
-    ATEST(0x07F0, "BSR",  "$7FF",                          0xAD, 0x0D);
-    AERRT(0x07F0, "BSR",  "$000", OVERFLOW_RANGE, "$000", 0xAD, 0x0E);
+    if (m68hc08() || m68hcs08()) {
+        TEST(         "LDA", "$0800",                          0xC6, 0x08, 0x00);
+        ATEST(0x07F0, "BSR", "$0800",                          0xAD, 0x0E);
+    } else {
+        TEST(         "LDA",  "$7FF",                          0xC6, 0x07, 0xFF);
+        ERRT(         "LDA", "$0800", OVERFLOW_RANGE, "$0800", 0xC6, 0x08, 0x00);
+        ATEST(0x07F0, "BSR",  "$7FF",                          0xAD, 0x0D);
+        AERRT(0x07F0, "BSR",  "$000", OVERFLOW_RANGE, "$000", 0xAD, 0x0E);
+    }
 
     disassembler.setOption("pc-bits", "0");  // Most of MC68HC05 has 13bits PC.
-    TEST(         "LDA", "$1FFF",                          0xC6, 0x1F, 0xFF);
-    ERRT(         "LDA", "$2000", OVERFLOW_RANGE, "$2000", 0xC6, 0x20, 0x00);
-    ATEST(0x1FF0, "BSR", "$1FFF",                          0xAD, 0x0D);
-    AERRT(0x1FF0, "BSR", "$0000", OVERFLOW_RANGE, "$0000", 0xAD, 0x0E);
+    if (m68hc08() || m68hcs08()) {
+        TEST(         "LDA", "$2000",                          0xC6, 0x20, 0x00);
+        ATEST(0x1FF0, "BSR", "$2000",                          0xAD, 0x0E);
+    } else {
+        TEST(         "LDA", "$1FFF",                          0xC6, 0x1F, 0xFF);
+        ERRT(         "LDA", "$2000", OVERFLOW_RANGE, "$2000", 0xC6, 0x20, 0x00);
+        ATEST(0x1FF0, "BSR", "$1FFF",                          0xAD, 0x0D);
+        AERRT(0x1FF0, "BSR", "$0000", OVERFLOW_RANGE, "$0000", 0xAD, 0x0E);
+    }
 
     disassembler.setOption("pc-bits", "14"); // MC68HC05X for instance
-    TEST(         "LDA", "$3FFF",                          0xC6, 0x3F, 0xFF);
-    ERRT(         "LDA", "$4000", OVERFLOW_RANGE, "$4000", 0xC6, 0x40, 0x00);
-    ATEST(0x3FF0, "BSR", "$3FFF",                          0xAD, 0x0D);
-    AERRT(0x3FF0, "BSR", "$0000", OVERFLOW_RANGE, "$0000", 0xAD, 0x0E);
+    if (m68hc08() || m68hcs08()) {
+        TEST(         "LDA", "$4000",                          0xC6, 0x40, 0x00);
+        ATEST(0x3FF0, "BSR", "$4000",                          0xAD, 0x0E);
+    } else {
+        TEST(         "LDA", "$3FFF",                          0xC6, 0x3F, 0xFF);
+        ERRT(         "LDA", "$4000", OVERFLOW_RANGE, "$4000", 0xC6, 0x40, 0x00);
+        ATEST(0x3FF0, "BSR", "$3FFF",                          0xAD, 0x0D);
+        AERRT(0x3FF0, "BSR", "$0000", OVERFLOW_RANGE, "$0000", 0xAD, 0x0E);
+    }
+
+    if (m68hc08() || m68hcs08()) {
+        TEST(         "LDA", "$FFFF",                          0xC6, 0xFF, 0xFF);
+        AERRT(0xFFF0, "BSR", "$0000", OVERFLOW_RANGE, "$0000", 0xAD, 0x0E);
+    }
 }
 
 void test_indexed() {
@@ -509,7 +529,11 @@ void test_relative() {
     ATEST(0x1000, "BSR", "*",                       0xAD, 0xFE);
     ATEST(0x1000, "BSR", "*+2",                     0xAD, 0x00);
     ATEST(0x1000, "BSR", "sub1081",                 0xAD, 0x7F);
-    AERRT(0x1FF0, "BSR", "*+16", OVERFLOW_RANGE, "*+16", 0xAD, 0x0E);
+    if (m68hc08() || m68hcs08()) {
+        AERRT(0xFFF0, "BSR", "*+16", OVERFLOW_RANGE, "*+16", 0xAD, 0x0E);
+    } else {
+        AERRT(0x1FF0, "BSR", "*+16", OVERFLOW_RANGE, "*+16", 0xAD, 0x0E);
+    }
 }
 
 void test_bit_ops() {
@@ -526,7 +550,11 @@ void test_bit_ops() {
     ATEST(0x1000, "BRCLR", "7, $90, *-125",           0x0F, 0x90, 0x80);
     ANMEM(0x1000, "BRCLR", "7, $90, *+2",      "*+2", 0x0F, 0x90);
     ANMEM(0x1000, "BRCLR", "7, $00, *+1", "$00, *+1", 0x0F);
-    AERRT(0x1FF0, "BRCLR", "7, $90, *+17", OVERFLOW_RANGE, "*+17", 0x0F, 0x90, 0x0E);
+    if (m68hc08() || m68hcs08()) {
+        AERRT(0xFFF0, "BRCLR", "7, $90, *+17", OVERFLOW_RANGE, "*+17", 0x0F, 0x90, 0x0E);
+    } else {
+        AERRT(0x1FF0, "BRCLR", "7, $90, *+17", OVERFLOW_RANGE, "*+17", 0x0F, 0x90, 0x0E);
+    }
     disassembler.setOption("relative", "disable");
 
     symtab.intern(0x90, "dir90");
