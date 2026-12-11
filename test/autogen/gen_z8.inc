@@ -56,7 +56,7 @@
       JR    LE, $+46
       JP    LE, 2E2FH
       JP    @32H
-      SRP   #40H
+      SRP   #32H
       SBC   R3, R3
       SBC   R3, @R4
       SBC   36H, 35H
