@@ -72,6 +72,40 @@ label3: equ    0bde00h
 )");
 }
 
+void test_asm_relax() {
+    PREP_ASM(i8086::AsmI8086, IntelDirective);
+
+    driver.setUpperHex(false);
+
+    // An intermediate pass sees |label1| before the JMPs shrink.
+    ASM("i8086",
+        R"(        cpu    i8086
+        org    1000h
+        jmp    label0
+        jmp    label0
+        jmp    label0
+        jmp    label0
+label0: jnz    label1
+        ds     125
+label1: jnz    label2
+        ds     128
+label2: nop
+)",
+        R"(          0 :                            cpu    i8086
+       1000 :                            org    1000h
+       1000 : eb 06                      jmp    label0
+       1002 : eb 04                      jmp    label0
+       1004 : eb 02                      jmp    label0
+       1006 : eb 00                      jmp    label0
+       1008 : 75 7d              label0: jnz    label1
+       100a :                            ds     125
+i8086:9:16: error: Operand too far: "label2"
+       1087 : 75 80              label1: jnz    label2
+       1089 :                            ds     128
+       1109 : 90                 label2: nop
+)");
+}
+
 void test_dis_i8086() {
     PREP_DIS(i8086::DisI8086);
 
@@ -154,6 +188,7 @@ void test_dis_i80486() {
 
 void run_tests() {
     RUN_TEST(test_asm_i8086);
+    RUN_TEST(test_asm_relax);
     RUN_TEST(test_dis_i8086);
     RUN_TEST(test_asm_i80486);
     RUN_TEST(test_dis_i80486);
