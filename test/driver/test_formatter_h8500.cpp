@@ -163,6 +163,49 @@ void test_asm_h8500_assign() {
 )");
 }
 
+void test_label_align() {
+    PREP_ASM(h8500::AsmH8500, H8500Directive);
+
+    driver.setUpperHex(false);
+
+    ASM("H8/510",
+            R"(        cpu      H8/510
+        .org     H'1000
+        .data.b  1
+word:   .data.w  word
+        .data.b  2
+long:   .data.l  long
+        .data.b  3
+data:   .data    data
+        .data.b  4
+space:  .res.w   1
+        .data.b  5
+lspace: .res.l   1
+        .data.b  6
+bspace: .res.b   1
+        .data.l  word, long, data, space, lspace, bspace
+)",
+            R"(          0 :                            cpu      H8/510
+       1000 :                            .org     H'1000
+       1000 : 01                         .data.b  1
+       1002 : 10 02              word:   .data.w  word
+       1004 : 02                         .data.b  2
+       1006 : 00 00 10 06        long:   .data.l  long
+       100a : 03                         .data.b  3
+       100c : 10 0c              data:   .data    data
+       100e : 04                         .data.b  4
+       1010 :                    space:  .res.w   1
+       1012 : 05                         .data.b  5
+       1014 :                    lspace: .res.l   1
+       1018 : 06                         .data.b  6
+       1019 :                    bspace: .res.b   1
+       101a : 00 00 10 02 00 00          .data.l  word, long, data, space, lspace, bspace
+       1020 : 10 06 00 00 10 0c
+       1026 : 00 00 10 10 00 00
+       102c : 10 14 00 00 10 19
+)");
+}
+
 // Maximum mode on H8/530: the pin-limited chip reaches 1MB (20-bit), so the org
 // prints 5 hex digits (between the 64KB minimum and the H8/510 16MB maximum).
 void test_dis_h8530_max() {
@@ -194,6 +237,7 @@ void run_tests() {
     RUN_TEST(test_dis_h8510_max);
     RUN_TEST(test_asm_h8520);
     RUN_TEST(test_asm_h8500_assign);
+    RUN_TEST(test_label_align);
     RUN_TEST(test_dis_h8530_max);
 }
 
