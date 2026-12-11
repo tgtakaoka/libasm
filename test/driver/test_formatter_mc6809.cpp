@@ -74,6 +74,27 @@ label3: equ   $b000 ;          define label
 )");
 }
 
+void test_reserve_top() {
+    PREP_ASM(mc6809::AsmMc6809, MotorolaDirective);
+
+    driver.setUpperHex(true);
+
+    ASM("mc6809",
+            R"(        cpu   mc6809
+        org   $fffc
+        rmb   2
+resetv: rmb   2
+        nop
+)",
+            R"(          0 :                            cpu   mc6809
+       FFFC :                            org   $fffc
+       FFFC :                            rmb   2
+       FFFE :                    resetv: rmb   2
+mc6809:5:9: error: Overflow range: "nop"
+      10000 :                            nop
+)");
+}
+
 void test_dis_mc6809() {
     PREP_DIS(mc6809::DisMc6809);
 
@@ -101,6 +122,7 @@ test.bin: error: Unknown post-byte
 
 void run_tests() {
     RUN_TEST(test_asm_mc6809);
+    RUN_TEST(test_reserve_top);
     RUN_TEST(test_dis_mc6809);
 }
 
