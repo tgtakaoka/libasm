@@ -639,6 +639,14 @@ void test_data_constant() {
     TEST(R"(.data "AB")",                         0x4142);
     TEST(R"(.data "Hi!")",                        0x4869, 0x2100);  // odd-length string padded
     TEST(R"(.data H'1234, "OK")",                 0x1234, 0x4F4B);
+    // Sized forms: .data.b bytes, .data.w words, .data.l longwords. In the
+    // sized byte/word forms a quoted operand is a character constant.
+    TEST(".data.b H'12, H'34",                    0x1234);
+    TEST(R"(.data.b "A", "B")",                   0x4142);
+    TEST(R"(.data.w "AB", "A")",                  0x4142, 0x0041);
+    TEST(".data.w H'1234, H'5678",                0x1234, 0x5678);
+    TEST(".data.l H'12345678",                    0x1234, 0x5678);
+    TEST(R"(.data.l "ABCD")",                     0x4142, 0x4344);
 
     // Floating-point data constants. .fdata.s emits a 4-byte IEEE-754 single,
     // .fdata.d an 8-byte double, both big-endian (TEST args are 16-bit words).
