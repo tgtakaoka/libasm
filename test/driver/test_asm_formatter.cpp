@@ -412,6 +412,60 @@ mc6809:5:18: error: Include file not found: "data/not-exist.inc""
 )");
 }
 
+void test_end() {
+    PREP_ASM(mc6809::AsmMc6809, MotorolaDirective);
+
+    driver.setUpperHex(true);
+
+    ASM("mc6809",
+            R"(        org   $e000
+later:  rts
+        end   later
+        bogus
+later:  fcb   1
+)",
+            R"(       E000 :                            org   $e000
+       E000 : 39                 later:  rts
+       E001 :                            end   later
+)");
+
+    driver.clearSymbols();
+
+    TestReader inc("data/end.inc");
+    sources.add(inc);
+    inc.add("        fcb   1\n"
+            "        end\n"
+            "        bogus\n");
+
+    ASM("mc6809",
+            R"(        org   $1000
+        include "data/end.inc"
+        bogus
+)",
+            R"(       1000 :                            org   $1000
+       1000 :                            include "data/end.inc"
+(1)    1000 : 01                         fcb   1
+(1)    1001 :                            end
+)");
+}
+
+void test_end_intel() {
+    PREP_ASM(i8080::AsmI8080, IntelDirective);
+
+    driver.setUpperHex(true);
+
+    ASM("i8080",
+            R"(        org   100H
+        ret
+        end
+        bogus
+)",
+            R"(        100 :                            org   100H
+        100 : C9                         ret
+        101 :                            end
+)");
+}
+
 void run_tests() {
     RUN_TEST(test_symbols_mc6809);
     RUN_TEST(test_symbols_ins8060);
@@ -423,6 +477,8 @@ void run_tests() {
     RUN_TEST(test_function);
     RUN_TEST(test_forward_labels);
     RUN_TEST(test_include);
+    RUN_TEST(test_end);
+    RUN_TEST(test_end_intel);
 }
 
 }  // namespace test
