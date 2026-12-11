@@ -24,8 +24,8 @@
       BIH   *+50
       NEG   $31
       CBEQ  $32, *+54
+      LDHX  $3334
       LDHX  >$0001
-      LDHX  $0102
       COM   $34
       LSR   $35
       STHX  $36
@@ -37,8 +37,8 @@
       DBNZ  $3C, *+64
       INC   $3D
       TST   $3E
+      CPHX  $3F40
       CPHX  >$0001
-      CPHX  $0102
       CLR   $40
       NEGA
       CBEQA #$42, *+70
@@ -125,8 +125,8 @@
       BLE   *-106
       TXS
       TSX
+      STHX  $9798
       STHX  >$0001
-      STHX  $0102
       TAX
       CLC
       SEC
@@ -230,38 +230,38 @@
       JSR   $BE
       LDX   $BF
       STX   $C0
+      SUB   $C1C2
       SUB   >$0001
-      SUB   $0102
+      CMP   $C2C3
       CMP   >$0001
-      CMP   $0102
+      SBC   $C3C4
       SBC   >$0001
-      SBC   $0102
+      CPX   $C4C5
       CPX   >$0001
-      CPX   $0102
+      AND   $C5C6
       AND   >$0001
-      AND   $0102
+      BIT   $C6C7
       BIT   >$0001
-      BIT   $0102
+      LDA   $C7C8
       LDA   >$0001
-      LDA   $0102
+      STA   $C8C9
       STA   >$0001
-      STA   $0102
+      EOR   $C9CA
       EOR   >$0001
-      EOR   $0102
+      ADC   $CACB
       ADC   >$0001
-      ADC   $0102
+      ORA   $CBCC
       ORA   >$0001
-      ORA   $0102
+      ADD   $CCCD
       ADD   >$0001
-      ADD   $0102
+      JMP   $CDCE
       JMP   >$0001
-      JMP   $0102
+      JSR   $CECF
       JSR   >$0001
-      JSR   $0102
+      LDX   $CFD0
       LDX   >$0001
-      LDX   $0102
+      STX   $D0D1
       STX   >$0001
-      STX   $0102
       SUB   $D1D2,X
       SUB   >$0001,X
       CMP   $D2D3,X
