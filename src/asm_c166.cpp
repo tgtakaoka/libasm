@@ -31,13 +31,14 @@ using namespace text::c166;
 
 namespace {
 
+// A word access to an odd address traps, so word data aligns to a word boundary.
 // clang-format off
 constexpr Pseudo PSEUDOS[] = {
-    { TEXT_dBYTE, &Assembler::defineDataConstant, Assembler::DATA_BYTE_NO_STRING },
-    { TEXT_dWORD, &Assembler::defineDataConstant, Assembler::DATA_WORD_NO_STRING },
-    { TEXT_DB, &Assembler::defineDataConstant, Assembler::DATA_BYTE },
-    { TEXT_DS, &Assembler::allocateSpaces,     Assembler::DATA_BYTE },
-    { TEXT_DW, &Assembler::defineDataConstant, Assembler::DATA_WORD_NO_STRING },
+    { TEXT_dBYTE, &Assembler::defineDataConstant, Assembler::DATA_BYTE_NO_STRING                        },
+    { TEXT_dWORD, &Assembler::defineDataConstant, Assembler::DATA_WORD_NO_STRING|Assembler::DATA_ALIGN2 },
+    { TEXT_DB,    &Assembler::defineDataConstant, Assembler::DATA_BYTE                                  },
+    { TEXT_DS,    &Assembler::allocateSpaces,     Assembler::DATA_BYTE                                  },
+    { TEXT_DW,    &Assembler::defineDataConstant, Assembler::DATA_WORD_NO_STRING|Assembler::DATA_ALIGN2 },
 };
 constexpr Pseudos PSEUDO_TABLE{ARRAY_RANGE(PSEUDOS)};
 
