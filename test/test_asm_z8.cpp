@@ -367,7 +367,10 @@ void test_one_operand() {
     TZ88("CALL #%D6", 0xD4, 0xD6);
     EZ88("CALL #%D7", OPERAND_NOT_ALIGNED, "#%D7", 0xD4, 0xD7);
     TEST("SRP  #%30", 0x31, 0x30);
-    ERRT("SRP  #%38", OPERAND_NOT_ALLOWED, "#%38", 0x31, 0x38);
+    TZ86("SRP  #%38", 0x31, 0x38);
+    EZ88("SRP  #%38", OPERAND_NOT_ALLOWED, "#%38", 0x31, 0x38);
+    TZ86("SRP  #%0F", 0x31, 0x0F);
+    TZ86("SRP  #%08", 0x31, 0x08);
     EZ86("SRP0 #%30", UNKNOWN_INSTRUCTION, "SRP0 #%30");
     TZ88("SRP0 #%30", 0x31, 0x32);
     EZ86("SRP1 #%38", UNKNOWN_INSTRUCTION, "SRP1 #%38");
@@ -887,21 +890,21 @@ void test_setrp() {
 
     TEST("SRP #%10",                              0x31, 0x10);
 
-    EZ86("SRP #%11", OPERAND_NOT_ALLOWED, "#%11", 0x31, 0x11);
-    EZ86("SRP #%12", OPERAND_NOT_ALLOWED, "#%12", 0x31, 0x12);
-    EZ86("SRP #%13", OPERAND_NOT_ALLOWED, "#%13", 0x31, 0x13);
-    EZ86("SRP #%14", OPERAND_NOT_ALLOWED, "#%14", 0x31, 0x14);
-    EZ86("SRP #%15", OPERAND_NOT_ALLOWED, "#%15", 0x31, 0x15);
-    EZ86("SRP #%16", OPERAND_NOT_ALLOWED, "#%16", 0x31, 0x16);
-    EZ86("SRP #%17", OPERAND_NOT_ALLOWED, "#%17", 0x31, 0x17);
-    EZ86("SRP #%18", OPERAND_NOT_ALLOWED, "#%18", 0x31, 0x18);
-    EZ86("SRP #%19", OPERAND_NOT_ALLOWED, "#%19", 0x31, 0x19);
-    EZ86("SRP #%1A", OPERAND_NOT_ALLOWED, "#%1A", 0x31, 0x1A);
-    EZ86("SRP #%1B", OPERAND_NOT_ALLOWED, "#%1B", 0x31, 0x1B);
-    EZ86("SRP #%1C", OPERAND_NOT_ALLOWED, "#%1C", 0x31, 0x1C);
-    EZ86("SRP #%1D", OPERAND_NOT_ALLOWED, "#%1D", 0x31, 0x1D);
-    EZ86("SRP #%1E", OPERAND_NOT_ALLOWED, "#%1E", 0x31, 0x1E);
-    EZ86("SRP #%1F", OPERAND_NOT_ALLOWED, "#%1F", 0x31, 0x1F);
+    TZ86("SRP #%11",                              0x31, 0x11);
+    TZ86("SRP #%12",                              0x31, 0x12);
+    TZ86("SRP #%13",                              0x31, 0x13);
+    TZ86("SRP #%14",                              0x31, 0x14);
+    TZ86("SRP #%15",                              0x31, 0x15);
+    TZ86("SRP #%16",                              0x31, 0x16);
+    TZ86("SRP #%17",                              0x31, 0x17);
+    TZ86("SRP #%18",                              0x31, 0x18);
+    TZ86("SRP #%19",                              0x31, 0x19);
+    TZ86("SRP #%1A",                              0x31, 0x1A);
+    TZ86("SRP #%1B",                              0x31, 0x1B);
+    TZ86("SRP #%1C",                              0x31, 0x1C);
+    TZ86("SRP #%1D",                              0x31, 0x1D);
+    TZ86("SRP #%1E",                              0x31, 0x1E);
+    TZ86("SRP #%1F",                              0x31, 0x1F);
 
     EZ88("SRP #%11", OPERAND_NOT_ALLOWED, "#%11", 0x31, 0x10);
     EZ88("SRP #%12", OPERAND_NOT_ALLOWED, "#%12", 0x31, 0x10);

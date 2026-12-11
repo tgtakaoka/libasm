@@ -332,10 +332,7 @@ void AsmZ8::encodeImmediate(AsmInsn &insn, AddrMode mode, OprPos pos, const Oper
         insn.setErrorIf(op, OPERAND_NOT_ALIGNED);
     if (insn.opCode() == TableZ8::SRP) {
         const auto postFormat = insn.postFormat();
-        if (postFormat == PF_NONE) {  // Z8
-            if ((val16 & ~0xF0) != 0)
-                insn.setErrorIf(op, OPERAND_NOT_ALLOWED);
-        } else {                                              // Z88
+        if (postFormat != PF_NONE) {                          // Z88
             if (postFormat == PF2_0 && (val16 & ~0xF0) != 0)  // SRP
                 insn.setErrorIf(op, OPERAND_NOT_ALLOWED);
             if (postFormat == PF2_1 && (val16 & ~0xF8) != 0)  // SRP1
