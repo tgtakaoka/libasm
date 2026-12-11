@@ -208,8 +208,7 @@ Error DisCp1600::decodeImpl(DisMemory &memory, Insn &_insn, StrBuffer &out) cons
             cont.sdbd_prefix = cont.is_sdbdAware();  // double-byte only when aware
             decodeBody(cont, out);
         }
-        _insn.nameBuffer().reset().text(work.name());
-        return _insn.setError(cont);
+        return _insn.adoptName(work, cont);
     }
 
     const auto raw1 = insn.readUint16();
