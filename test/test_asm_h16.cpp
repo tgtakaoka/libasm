@@ -637,6 +637,24 @@ void test_undef() {
     // short branch at a high address whose -base delta would otherwise overflow.
     AERUS(0x100000, "BRA.B undef", "undef",         0x98, 0x00);
     AERUS(0x100000, "SCB/EQ.B R1, undef", "undef",  0xB4, 0x17, 0x00);
+    // A forward label+n is still a forward ref (issue#288): its offset must not
+    // turn the placeholder into a defined value that overflows or mis-sizes.
+    AERUS(0x100000, "BRA.B undef+2", "undef+2",     0x98, 0x00);
+    AERUS(0x100000, "BRA.B undef-2", "undef-2",     0x98, 0x00);
+    AERUS(0x100000, "BRA.W undef+2", "undef+2",     0x99, 0x00, 0x00);
+    AERUS(0x100000, "BRA.L undef+2", "undef+2",     0x9A, 0x00, 0x00, 0x00, 0x00);
+    AERUS(0x1000, "ADD:G.B @R1, @(undef+2:8, PC)", "undef+2:8, PC)",
+            0x00, 0x01, 0x7D, 0x90, 0x00);
+    symtab.intern(0x1004, "fwd");
+    symtab.intern(0x0FF0, "near");
+    symtab.intern(0x0F00, "back");
+    ATEST(0x1000, "BRA.B fwd+2",  0x98, 0x04);
+    ATEST(0x1000, "BRA.B fwd-2",  0x98, 0x00);
+    ATEST(0x1000, "BRA.L fwd+2",  0x9A, 0x00, 0x00, 0x00, 0x01);
+    ATEST(0x1000, "BRA.B near-2", 0x98, 0xEC);
+    ATEST(0x1000, "BRA.W back+2", 0x99, 0xFE, 0xFF);
+    TEST("option smart-branch, on");
+    AERUS(0x1000, "BRA undef+2", "undef+2",         0x99, 0x00, 0x00);
     // Two-EA insn: the undefined operand is flagged in any position (the
     // end-of-encode pass propagates whichever operand carries the error).
     ERUS("ADD:G.W @undef, @$20",   "undef, @$20",   0x01, 0x75, 0x00, 0x75, 0x20);
