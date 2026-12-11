@@ -85,7 +85,8 @@ hword:  .hword  hword
 word:   .word   word
         .byte   3
 space:  .space  2
-        .word   hword, word, space
+empty:  .hword  ""
+        .word   hword, word, space, empty
 )",
             R"(          0 :                            cpu     AM29030
        1000 :                            org     0x1000
@@ -95,8 +96,9 @@ space:  .space  2
        1008 : 00001008           word:   .word   word
        100C : 03000000                   .byte   3
        100D :                    space:  .space  2
-       1010 : 00001002 00001008          .word   hword, word, space
-       1018 : 0000100D
+       1010 :                    empty:  .hword  ""
+       1010 : 00001002 00001008          .word   hword, word, space, empty
+       1018 : 0000100D 00001010
 )");
 }
 

@@ -87,7 +87,9 @@ int:    .int    int
 float:  .float  1.5
         .byte   4
 double: .double 2.5
-        .int    short, int, float, double
+        .byte   5
+empty:  .short  ""
+        .int    short, int, float, double, empty
 )",
             R"(          0 :                            .cpu    80960
        1000 :                            .org    0x1000
@@ -99,8 +101,11 @@ double: .double 2.5
        1010 : 3FC00000           float:  .float  1.5
        1014 : 00000004                   .byte   4
        1018 : 00000000 40040000  double: .double 2.5
-       1020 : 00001002 00001008          .int    short, int, float, double
-       1028 : 00001010 00001018
+       1020 : 00000005                   .byte   5
+       1022 :                    empty:  .short  ""
+       1024 : 00001002 00001008          .int    short, int, float, double, empty
+       102C : 00001010 00001018
+       1034 : 00001022
 )");
 }
 

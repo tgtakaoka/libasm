@@ -94,7 +94,9 @@ space:  dsw    1
 lspace: dsl    1
         dcb    5
 none:   dsw    0
-        dcw    word, long, space, lspace, none
+        dcb    6
+empty:  dcw    ''
+        dcw    word, long, space, lspace, none, empty
 )",
             R"(          0 :                            cpu    i8096
        1000 :                            org    1000h
@@ -108,8 +110,10 @@ none:   dsw    0
        1010 :                    lspace: dsl    1
        1014 : 05                         dcb    5
        1016 :                    none:   dsw    0
-       1016 : 02 10 06 10 0c 10          dcw    word, long, space, lspace, none
-       101c : 10 10 15 10
+       1016 : 06                         dcb    6
+       1018 :                    empty:  dcw    ''
+       1018 : 02 10 06 10 0c 10          dcw    word, long, space, lspace, none, empty
+       101e : 10 10 16 10 18 10
 )");
 }
 
