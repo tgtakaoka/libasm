@@ -111,9 +111,14 @@ int AsmCommander::assemble() {
             _driver.setOption(it.first.c_str(), it.second.c_str());
         }
         _driver.assemble(sources, memory, listout, errorout, reportError);
+        // Only the first pass reports duplicate symbols.
+        if (!reportError && errorout.size())
+            break;
         reportError = true;
         converged = (memory == prev && symbols == _driver.symbols());
-    } while (errorout.size() == 0 && !converged && ++passes < MAX_PASSES);
+        // A later pass may see stale symbol values and report a spurious
+        // error, so the errors count only once the passes converge.
+    } while (!converged && ++passes < MAX_PASSES);
 
     if (!converged && errorout.size() == 0) {
         fprintf(stderr, "%s: assembly didn't converge after %d passes\n", _input_name, passes);
