@@ -40,6 +40,17 @@ constexpr Pseudo PSEUDOS[] = {
 // clang-format on
 constexpr Pseudos PSEUDO_TABLE{ARRAY_RANGE(PSEUDOS)};
 
+// Integer data is 32-bit, so H'FFFFFF80 is -128.
+bool overflowData(const Value &val, int32_t min, int32_t max) {
+    const auto s = val.getSigned();
+    return val.overflowUint32() || s < min || s > max;
+}
+
+uint8_t alignStep(uint16_t dataType) {
+    const auto n = (dataType & Assembler::DATA_ALIGN_MASK) / Assembler::DATA_ALIGN2;
+    return 1 << n;
+}
+
 }  // namespace
 
 Assembler::Assembler(
@@ -244,10 +255,11 @@ Error Assembler::alignOrigin(StrScanner &scan, Insn &insn, uint16_t step) {
 }
 
 Error Assembler::allocateSpaces(StrScanner &scan, Insn &insn, uint16_t dataType) {
-    const auto align = (dataType & DATA_ALIGN2) != 0;
-    if (align && insn.address() % 2)
-        insn.align(2);
-    const auto type = static_cast<DataType>(dataType & ~DATA_ALIGN2);
+    const auto step = alignStep(dataType);
+    const auto align = step > 1;
+    if (align)
+        insn.align(step);
+    const auto type = static_cast<DataType>(dataType & ~DATA_ALIGN_MASK);
     auto p = scan;
     ErrorAt error;
     auto value = parseExpr(p, error);
@@ -274,7 +286,7 @@ Error Assembler::allocateSpaces(StrScanner &scan, Insn &insn, uint16_t dataType)
     return OK;
 }
 
-Error Assembler::defineString(StrScanner &scan, Insn &insn, uint16_t) {
+Error Assembler::defineString(StrScanner &scan, Insn &insn, uint16_t stringType) {
     ErrorAt error;
     do {
         const auto delim = *scan.skipSpaces()++;
@@ -301,6 +313,8 @@ Error Assembler::defineString(StrScanner &scan, Insn &insn, uint16_t) {
         }
         if (!closed)
             return insn.setErrorIf(p, MISSING_CLOSING_DELIMITER);
+        if (stringType == STRING_ZERO)
+            error.setErrorIf(p, insn.emitByte(0));
         scan = p;
     } while (scan.skipSpaces().expect(','));
 
@@ -374,11 +388,14 @@ void Assembler::generateString(
 
 Error Assembler::defineDataConstant(StrScanner &scan, Insn &insn, uint16_t dataType) {
     // Do alignment if requested.
-    if (dataType & DATA_ALIGN2)
-        setCurrentLocation(insn.align(2));
-    const auto type = static_cast<DataType>(dataType & ~DATA_ALIGN2);
+    const auto step = alignStep(dataType);
+    if (step > 1)
+        setCurrentLocation(insn.align(step));
+    const auto type = static_cast<DataType>(dataType & ~DATA_ALIGN_MASK);
     const auto big = config().endian() == ENDIAN_BIG;
-    const auto hasString = !(type == DATA_BYTE_NO_STRING || type == DATA_WORD_NO_STRING);
+    const auto hasString = !(type == DATA_BYTE_NO_STRING || type == DATA_WORD_NO_STRING ||
+                             type == DATA_BYTE_INTEGER || type == DATA_WORD_INTEGER ||
+                             type == DATA_LONG_INTEGER);
     ErrorAt error;
     do {
         scan.skipSpaces();
@@ -415,6 +432,10 @@ Error Assembler::defineDataConstant(StrScanner &scan, Insn &insn, uint16_t dataT
             if (val.overflowUint8())
                 goto emit_word;
             // Fall-through
+        case DATA_BYTE_INTEGER:
+            if (overflowData(val, INT8_MIN, UINT8_MAX))
+                exprErr.setErrorIf(scan, OVERFLOW_RANGE);
+            // Fall-through
         case DATA_BYTE:
         case DATA_BYTE_NO_STRING:
             exprErr.setErrorIf(scan, insn.emitByte(v));
@@ -422,11 +443,19 @@ Error Assembler::defineDataConstant(StrScanner &scan, Insn &insn, uint16_t dataT
         case DATA_BYTE_IN_WORD:
             v &= 0xFF;
             // Fall-through
+        case DATA_WORD_INTEGER:
+            if (overflowData(val, INT16_MIN, UINT16_MAX))
+                exprErr.setErrorIf(scan, OVERFLOW_RANGE);
+            // Fall-through
         case DATA_WORD:
         case DATA_WORD_NO_STRING:
         emit_word:
             exprErr.setErrorIf(scan, big ? insn.emitUint16Be(v) : insn.emitUint16Le(v));
             break;
+        case DATA_LONG_INTEGER:
+            if (val.overflowUint32())
+                exprErr.setErrorIf(scan, OVERFLOW_RANGE);
+            // Fall-through
         case DATA_LONG:
             exprErr.setErrorIf(scan, big ? insn.emitUint32Be(v) : insn.emitUint32Le(v));
             break;
@@ -449,6 +478,8 @@ Error Assembler::defineDataConstant(StrScanner &scan, Insn &insn, uint16_t dataT
 #endif
             break;
         case DATA_ALIGN2:
+        case DATA_ALIGN4:
+        case DATA_ALIGN8:
             break;
         }
         scan = p;

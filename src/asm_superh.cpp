@@ -34,6 +34,8 @@ constexpr char TEXT_dDATA[]    = ".data";
 constexpr char TEXT_dDATA_B[]  = ".data.b";
 constexpr char TEXT_dDATA_L[]  = ".data.l";
 constexpr char TEXT_dDATA_W[]  = ".data.w";
+constexpr char TEXT_dSDATA[]   = ".sdata";
+constexpr char TEXT_dSDATAZ[]  = ".sdataz";
 // Float data constants are a floating-point feature (guarded by LIBASM_ASM_NOFLOAT
 // in defineDataConstant), independent of the FPU *instruction* set: IEEE bytes can
 // be emitted without the FPU, so these are not gated by LIBASM_SUPERH_NOFPU.
@@ -41,12 +43,14 @@ constexpr char TEXT_dFDATA_S[] = ".fdata.s";
 constexpr char TEXT_dFDATA_D[] = ".fdata.d";
 
 constexpr Pseudo PSEUDOS[] = {
-    { TEXT_dDATA,    &Assembler::defineDataConstant, Assembler::DATA_WORD           },
-    { TEXT_dDATA_B,  &Assembler::defineDataConstant, Assembler::DATA_BYTE_NO_STRING },
-    { TEXT_dDATA_L,  &Assembler::defineDataConstant, Assembler::DATA_LONG           },
-    { TEXT_dDATA_W,  &Assembler::defineDataConstant, Assembler::DATA_WORD_NO_STRING },
-    { TEXT_dFDATA_D, &Assembler::defineDataConstant, Assembler::DATA_FLOAT64        },
-    { TEXT_dFDATA_S, &Assembler::defineDataConstant, Assembler::DATA_FLOAT32        },
+    { TEXT_dDATA,    &Assembler::defineDataConstant, Assembler::DATA_LONG_INTEGER|Assembler::DATA_ALIGN4 },
+    { TEXT_dDATA_B,  &Assembler::defineDataConstant, Assembler::DATA_BYTE_INTEGER                        },
+    { TEXT_dDATA_L,  &Assembler::defineDataConstant, Assembler::DATA_LONG_INTEGER|Assembler::DATA_ALIGN4 },
+    { TEXT_dDATA_W,  &Assembler::defineDataConstant, Assembler::DATA_WORD_INTEGER|Assembler::DATA_ALIGN2 },
+    { TEXT_dFDATA_D, &Assembler::defineDataConstant, Assembler::DATA_FLOAT64|Assembler::DATA_ALIGN8      },
+    { TEXT_dFDATA_S, &Assembler::defineDataConstant, Assembler::DATA_FLOAT32|Assembler::DATA_ALIGN4      },
+    { TEXT_dSDATA,   &Assembler::defineString,       Assembler::STRING_PLAIN                             },
+    { TEXT_dSDATAZ,  &Assembler::defineString,       Assembler::STRING_ZERO                              },
 };
 constexpr Pseudos PSEUDO_TABLE{ARRAY_RANGE(PSEUDOS)};
 // clang-format on

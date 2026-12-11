@@ -46,7 +46,7 @@ start:  movi20  #H'7FFFF, r0
         mov.w   data, r1
         bra     start
         nop
-data:   .data   const
+data:   .data.w const
 )",
             R"(          0 :                            .cpu    SH-2A
           0 :                    ; comment line
@@ -56,7 +56,7 @@ data:   .data   const
        1004 : 9101                       mov.w   data, r1
        1006 : affb                       bra     start
        1008 : 0009                       nop
-       100a : 1234               data:   .data   const
+       100a : 1234               data:   .data.w const
 )");
 }
 
@@ -91,7 +91,42 @@ void test_dis_listing() {
 
 // clang-format on
 
+void test_label_align() {
+    PREP_ASM(superh::AsmSuperH, HitachiDirective);
+
+    driver.setUpperHex(false);
+
+    ASM("SH-1",
+            R"(        .cpu    SH-1
+        .org    H'1000
+        .data.b 1
+word:   .data.w word
+        .data.b 2
+long:   .data.l long
+        .data.b 3
+data:   .data   data
+        .data.b 4
+even:   .align  2
+        .data.l word, long, data, even
+)",
+            R"(          0 :                            .cpu    SH-1
+       1000 :                            .org    H'1000
+       1000 : 01                         .data.b 1
+       1002 : 1002               word:   .data.w word
+       1004 : 02                         .data.b 2
+       1008 : 0000 1008          long:   .data.l long
+       100c : 03                         .data.b 3
+       1010 : 0000 1010          data:   .data   data
+       1014 : 04                         .data.b 4
+       1016 :                    even:   .align  2
+       1018 : 0000 1002 0000             .data.l word, long, data, even
+       101e : 1008 0000 1010
+       1024 : 0000 1015
+)");
+}
+
 void run_tests() {
+    RUN_TEST(test_label_align);
     RUN_TEST(test_asm_listing);
     RUN_TEST(test_dis_listing);
 }
