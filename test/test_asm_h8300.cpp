@@ -833,6 +833,11 @@ void test_data_constant() {
     TEST(".data.w H'8000", 0x8000);
     TEST(".data.b H'AB, H'CD", 0xABCD);
     TEST(".data.l H'12345678", 0x1234, 0x5678);
+    // Word and longword data align to an even address.
+    ATEST(0x1001, ".data.b H'12, H'34",          0x1234);
+    CTEST(0x1001, 0x1002, ".data H'1234",        0x1234);
+    CTEST(0x1001, 0x1002, ".data.w H'1234",      0x1234);
+    CTEST(0x1001, 0x1002, ".data.l H'12345678",  0x1234, 0x5678);
 
     // .SDATA emits raw string bytes; comma-separated operands concatenate.
     TEST(R"(.sdata "Hi")",       0x4869);
@@ -851,6 +856,10 @@ void test_data_constant() {
     TEST(".res.b 3");
     TEST(".res.w 1");
     TEST(".res.l 1");
+    ATEST(0x1001, ".res.b 1");
+    CTEST(0x1001, 0x1002, ".res 1");
+    CTEST(0x1001, 0x1002, ".res.w 1");
+    CTEST(0x1001, 0x1002, ".res.l 1");
 }
 
 void test_h8s_extensions() {

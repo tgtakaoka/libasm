@@ -38,16 +38,18 @@ constexpr char TEXT_dRES_B[]  PROGMEM = ".RES.B";
 constexpr char TEXT_dRES_W[]  PROGMEM = ".RES.W";
 constexpr char TEXT_dRES_L[]  PROGMEM = ".RES.L";
 
+// A word or longword access ignores address bit 0, so word and longword data
+// and areas align to an even address.
 constexpr Pseudo PSEUDOS[] PROGMEM = {
-    { TEXT_dDATA,   &Assembler::defineDataConstant, Assembler::DATA_WORD_NO_STRING },
-    { TEXT_dDATA_B, &Assembler::defineDataConstant, Assembler::DATA_BYTE_NO_STRING },
-    { TEXT_dDATA_L, &Assembler::defineDataConstant, Assembler::DATA_LONG           },
-    { TEXT_dDATA_W, &Assembler::defineDataConstant, Assembler::DATA_WORD_NO_STRING },
-    { TEXT_dRES,    &Assembler::allocateSpaces,     Assembler::DATA_WORD           },
-    { TEXT_dRES_B,  &Assembler::allocateSpaces,     Assembler::DATA_BYTE           },
-    { TEXT_dRES_L,  &Assembler::allocateSpaces,     Assembler::DATA_LONG           },
-    { TEXT_dRES_W,  &Assembler::allocateSpaces,     Assembler::DATA_WORD           },
-    { TEXT_dSDATA,  &Assembler::defineString,       0                              },
+    { TEXT_dDATA,   &Assembler::defineDataConstant, Assembler::DATA_WORD_NO_STRING|Assembler::DATA_ALIGN2 },
+    { TEXT_dDATA_B, &Assembler::defineDataConstant, Assembler::DATA_BYTE_NO_STRING                        },
+    { TEXT_dDATA_L, &Assembler::defineDataConstant, Assembler::DATA_LONG|Assembler::DATA_ALIGN2           },
+    { TEXT_dDATA_W, &Assembler::defineDataConstant, Assembler::DATA_WORD_NO_STRING|Assembler::DATA_ALIGN2 },
+    { TEXT_dRES,    &Assembler::allocateSpaces,     Assembler::DATA_WORD|Assembler::DATA_ALIGN2           },
+    { TEXT_dRES_B,  &Assembler::allocateSpaces,     Assembler::DATA_BYTE                                  },
+    { TEXT_dRES_L,  &Assembler::allocateSpaces,     Assembler::DATA_LONG|Assembler::DATA_ALIGN2           },
+    { TEXT_dRES_W,  &Assembler::allocateSpaces,     Assembler::DATA_WORD|Assembler::DATA_ALIGN2           },
+    { TEXT_dSDATA,  &Assembler::defineString,       0                                                     },
 };
 PROGMEM constexpr Pseudos PSEUDO_TABLE{ARRAY_RANGE(PSEUDOS)};
 // clang-format on
