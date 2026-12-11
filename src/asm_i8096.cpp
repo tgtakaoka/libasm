@@ -28,14 +28,15 @@ using namespace text::common;
 
 namespace {
 
+// Word and long-word data and storage align to a word boundary.
 // clang-format off
 constexpr Pseudo PSEUDOS[] = {
-    { TEXT_DCB, &Assembler::defineDataConstant, Assembler::DATA_BYTE },
-    { TEXT_DCL, &Assembler::defineDataConstant, Assembler::DATA_LONG },
-    { TEXT_DCW, &Assembler::defineDataConstant, Assembler::DATA_WORD },
-    { TEXT_DSB, &Assembler::allocateSpaces,     Assembler::DATA_BYTE },
-    { TEXT_DSL, &Assembler::allocateSpaces,     Assembler::DATA_LONG },
-    { TEXT_DSW, &Assembler::allocateSpaces,     Assembler::DATA_WORD },
+    { TEXT_DCB, &Assembler::defineDataConstant, Assembler::DATA_BYTE                        },
+    { TEXT_DCL, &Assembler::defineDataConstant, Assembler::DATA_LONG|Assembler::DATA_ALIGN2 },
+    { TEXT_DCW, &Assembler::defineDataConstant, Assembler::DATA_WORD|Assembler::DATA_ALIGN2 },
+    { TEXT_DSB, &Assembler::allocateSpaces,     Assembler::DATA_BYTE                        },
+    { TEXT_DSL, &Assembler::allocateSpaces,     Assembler::DATA_LONG|Assembler::DATA_ALIGN2 },
+    { TEXT_DSW, &Assembler::allocateSpaces,     Assembler::DATA_WORD|Assembler::DATA_ALIGN2 },
 };
 constexpr Pseudos PSEUDO_TABLE{ARRAY_RANGE(PSEUDOS)};
 // clang-format on
