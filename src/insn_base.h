@@ -50,6 +50,9 @@ struct Insn final : ErrorAt {
     // re-displays the same bytes/address (e.g. a TMS320 parallel pair).
     uint8_t continueOffset() const { return _continueOffset; }
     void setContinueOffset(uint8_t offset) { _continueOffset = offset; }
+    /** True if the line places data or space at address(), possibly none (Assembler). */
+    bool reserved() const { return _reserved; }
+    void setReserved() { _reserved = true; }
     /** Copy |work|'s name and |error|; an error location in |work|'s name is moved into ours. */
     Error adoptName(const Insn &work, const ErrorAt &error);
 
@@ -187,6 +190,7 @@ private:
     uint32_t _address;
     uint8_t _length;
     uint8_t _continueOffset;
+    bool _reserved;
     const /*PROGMEM*/ char *_continueMark_P;
 
     char _name[MAX_NAME + 1];

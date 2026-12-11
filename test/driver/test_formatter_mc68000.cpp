@@ -127,7 +127,9 @@ space:  ds.w    1
 align:  align   2
         dc.b    5
 none:   ds.w    0
-        dc.l    word, long, space, align, none
+        dc.b    6
+empty:  dc.w    ''
+        dc.l    word, long, space, align, none, empty
 )",
             R"(          0 :                            cpu     mc68000
        1000 :                            org     $1000
@@ -141,10 +143,12 @@ none:   ds.w    0
        1010 :                    align:  align   2
        1010 : 05                         dc.b    5
        1012 :                    none:   ds.w    0
-       1012 : 0000 1002 0000             dc.l    word, long, space, align, none
-       1018 : 1006 0000 100c
-       101e : 0000 100f 0000
-       1024 : 1011
+       1012 : 06                         dc.b    6
+       1014 :                    empty:  dc.w    ''
+       1014 : 0000 1002 0000             dc.l    word, long, space, align, none, empty
+       101a : 1006 0000 100c
+       1020 : 0000 100f 0000
+       1026 : 1012 0000 1014
 )");
 }
 

@@ -117,8 +117,7 @@ Error AsmDirective::encode(StrScanner &scan, Insn &insn, Context &context) {
     const auto origin = insn.address();
     _assembler.encode(scan.str(), insn, &context.symbols);
     const auto aligned = insn.address();
-    const auto reserved = insn.length() || _assembler.currentLocation() != aligned;
-    if (interned && aligned > origin && reserved) {
+    if (interned && aligned > origin && (insn.length() || insn.reserved())) {
         // The label moves with the data or instruction aligned to a boundary;
         // encode again so that the line sees the moved label.
         internLabel(aligned, context);
