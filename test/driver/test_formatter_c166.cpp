@@ -142,8 +142,37 @@ void test_dis_xc16x() {
             0x40, 0x23, 0xea, 0x21, 0x56, 0x23, 0x8c, 0x00, 0xa3, 0x56, 0xd1, 0x00);
 }
 
+void test_label_align() {
+    PREP_ASM(c166::AsmC166, IntelDirective);
+
+    driver.setUpperHex(false);
+
+    ASM("80c166",
+            R"(        cpu    80c166
+        org    1000h
+        db     1
+word:   dw     word
+        db     2
+gnu:    .word  gnu
+        db     3
+space:  ds     2
+        dw     word, gnu, space
+)",
+            R"(          0 :                            cpu    80c166
+       1000 :                            org    1000h
+       1000 : 01                         db     1
+       1002 : 02 10              word:   dw     word
+       1004 : 02                         db     2
+       1006 : 06 10              gnu:    .word  gnu
+       1008 : 03                         db     3
+       1009 :                    space:  ds     2
+       100c : 02 10 06 10 09 10          dw     word, gnu, space
+)");
+}
+
 void run_tests() {
     RUN_TEST(test_asm_c166);
+    RUN_TEST(test_label_align);
     RUN_TEST(test_dis_c166);
     RUN_TEST(test_asm_xc16x);
     RUN_TEST(test_dis_xc16x);
