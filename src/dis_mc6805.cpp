@@ -26,7 +26,7 @@ using namespace reg;
 namespace {
 
 const char OPT_INT_PCBITS[] = "pc-bits";
-const char OPT_DESC_PCBITS[] = "program counter width in bit (default 13)";
+const char OPT_DESC_PCBITS[] = "program counter width in bit, default 13, fixed 16 on 68HC08/68HCS08";
 
 }  // namespace
 
@@ -42,7 +42,7 @@ DisMc6805::DisMc6805(const ValueFormatter::Plugins &plugins)
 }
 
 AddressWidth DisMc6805::addressWidth() const {
-    return AddressWidth(_pc_bits == 0 ? 13 : _pc_bits);
+    return is08() ? ADDRESS_16BIT : AddressWidth(_pc_bits == 0 ? 13 : _pc_bits);
 }
 
 void DisMc6805::reset() {
