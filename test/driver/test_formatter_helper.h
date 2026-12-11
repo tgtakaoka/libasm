@@ -73,8 +73,10 @@ private:
             options.set(driver);                                                        \
             driver.setCpu(_cpu);                                                        \
             driver.assemble(sources, memory, list, error, reportError);                 \
+            if (!reportError && error.size())                                           \
+                break;                                                                  \
             reportError = true;                                                         \
-        } while (error.size() == 0 && (memory != prev || symbols != driver.symbols())); \
+        } while (memory != prev || symbols != driver.symbols());                        \
         for (size_t lineno = 1; lineno <= list.size(); lineno++)                        \
             EQ("line", expected.readLine(), list.line(lineno));                         \
         EQ("line eor", nullptr, expected.readLine());                                   \
