@@ -31,20 +31,24 @@ using namespace text::v850;
 
 namespace {
 
-// The data directives of GNU as.  None of them aligns its data.
+// The data directives of GNU as.
 constexpr char TEXT_dHWORD[] = ".hword";
 constexpr char TEXT_dSHORT[] = ".short";
 constexpr char TEXT_dSPACE[] = ".space";
 
+// An unaligned access masks the low address bits, so half-word and word data
+// align to their size.
+// clang-format off
 constexpr Pseudo PSEUDOS[] = {
-    {TEXT_dASCII, &Assembler::defineDataConstant, Assembler::DATA_BYTE},
-    {TEXT_dBYTE,  &Assembler::defineDataConstant, Assembler::DATA_BYTE},
-    {TEXT_dHWORD, &Assembler::defineDataConstant, Assembler::DATA_WORD},
-    {TEXT_dLONG,  &Assembler::defineDataConstant, Assembler::DATA_LONG},
-    {TEXT_dSHORT, &Assembler::defineDataConstant, Assembler::DATA_WORD},
-    {TEXT_dSPACE, &Assembler::allocateSpaces,     Assembler::DATA_BYTE},
-    {TEXT_dWORD,  &Assembler::defineDataConstant, Assembler::DATA_LONG},
+    { TEXT_dASCII, &Assembler::defineDataConstant, Assembler::DATA_BYTE                        },
+    { TEXT_dBYTE,  &Assembler::defineDataConstant, Assembler::DATA_BYTE                        },
+    { TEXT_dHWORD, &Assembler::defineDataConstant, Assembler::DATA_WORD|Assembler::DATA_ALIGN2 },
+    { TEXT_dLONG,  &Assembler::defineDataConstant, Assembler::DATA_LONG|Assembler::DATA_ALIGN4 },
+    { TEXT_dSHORT, &Assembler::defineDataConstant, Assembler::DATA_WORD|Assembler::DATA_ALIGN2 },
+    { TEXT_dSPACE, &Assembler::allocateSpaces,     Assembler::DATA_BYTE                        },
+    { TEXT_dWORD,  &Assembler::defineDataConstant, Assembler::DATA_LONG|Assembler::DATA_ALIGN4 },
 };
+// clang-format on
 
 constexpr Pseudos PSEUDO_TABLE{ARRAY_RANGE(PSEUDOS)};
 

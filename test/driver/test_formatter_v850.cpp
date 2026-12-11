@@ -136,8 +136,46 @@ void test_dis_v850e() {
             0x0622, 0x5678, 0x1234, 0x0784, 0x0C3B, 0x5678, 0x1234, 0x0205);
 }
 
+void test_label_align() {
+    PREP_ASM(v850::AsmV850, V850Directive);
+
+    ASM("v850",
+            R"(        .cpu    v850
+        .org    0x1000
+        .byte   1
+hword:  .hword  hword
+        .byte   2
+short:  .short  short
+        .byte   3
+word:   .word   word
+        .byte   4
+long:   .long   long
+        .byte   5
+space:  .space  2
+        .word   hword, short, word, long, space
+)",
+            R"(          0 :                            .cpu    v850
+       1000 :                            .org    0x1000
+       1000 :   01                       .byte   1
+       1002 : 1002               hword:  .hword  hword
+       1004 :   02                       .byte   2
+       1006 : 1006               short:  .short  short
+       1008 :   03                       .byte   3
+       100C : 100C 0000          word:   .word   word
+       1010 :   04                       .byte   4
+       1014 : 1014 0000          long:   .long   long
+       1018 :   05                       .byte   5
+       1019 :                    space:  .space  2
+       101C : 1002 0000 1006             .word   hword, short, word, long, space
+       1022 : 0000 100C 0000
+       1028 : 1014 0000 1019
+       102E : 0000
+)");
+}
+
 void run_tests() {
     RUN_TEST(test_asm_v850);
+    RUN_TEST(test_label_align);
     RUN_TEST(test_asm_v850e);
     RUN_TEST(test_dis_v850);
     RUN_TEST(test_dis_v850e);
