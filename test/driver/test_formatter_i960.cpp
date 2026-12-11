@@ -73,7 +73,30 @@ void test_dis_i960() {
             0x59944090, 0x90B57D14, 0x00001234);
 }
 
+void test_label_align() {
+    PREP_ASM(i960::AsmI960, I960Directive);
+
+    ASM("80960",
+            R"(        .cpu    80960
+        .org    0x1000
+        .byte   1
+short:  .short  short
+        .byte   2
+int:    .int    int
+        .int    short, int
+)",
+            R"(          0 :                            .cpu    80960
+       1000 :                            .org    0x1000
+       1000 : 00000001                   .byte   1
+       1002 : 00001002           short:  .short  short
+       1004 : 00000002                   .byte   2
+       1006 : 00001006           int:    .int    int
+       100A : 00001002 00001006          .int    short, int
+)");
+}
+
 void run_tests() {
+    RUN_TEST(test_label_align);
     RUN_TEST(test_asm_i960);
     RUN_TEST(test_dis_i960);
 }

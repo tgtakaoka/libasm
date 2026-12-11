@@ -89,7 +89,32 @@ test.bin: error: Unknown instruction
           0x002a, 0x4861, 0x4a4b, 0x4c4d, 0x0383, 0x0c60, 0x9ac8);
 }
 
+void test_label_align() {
+    PREP_ASM(tms9900::AsmTms9900, IntelDirective);
+
+    driver.setUpperHex(false);
+
+    ASM("tms9900",
+            R"(        cpu   tms9900
+        aorg  >1000
+        byte  1
+word:   data  word
+        byte  2
+even:   even
+        data  word, even
+)",
+            R"(          0 :                            cpu   tms9900
+       1000 :                            aorg  >1000
+       1000 : 01                         byte  1
+       1002 : 1002               word:   data  word
+       1004 : 02                         byte  2
+       1006 :                    even:   even
+       1006 : 1002 1005                  data  word, even
+)");
+}
+
 void run_tests() {
+    RUN_TEST(test_label_align);
     RUN_TEST(test_asm_tms99110);
     RUN_TEST(test_dis_tms99110);
 }

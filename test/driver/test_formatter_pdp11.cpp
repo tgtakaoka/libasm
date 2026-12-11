@@ -132,7 +132,44 @@ test.bin: error: Unknown instruction
             0014445, 0105465, 012345, 070201, 0004237, 012346);
 }
 
+void test_label_align() {
+    PREP_ASM(pdp11::AsmPdp11, DecDirective);
+
+    ASM("j11",
+            R"(        cpu     j11
+        .=      1000
+        .byte   1
+word:   .word   word
+        .byte   2
+space:  .blkw   1
+        .byte   3
+flt:    .flt2   1.0
+        .byte   4
+even:   .even
+        .byte   5
+none:   .blkw   0
+        .word   word, space, flt, even, none
+)",
+            R"(          0 :                            cpu     j11
+       1000 :                            .=      1000
+       1000 :    001                     .byte   1
+       1002 : 001002             word:   .word   word
+       1004 :    002                     .byte   2
+       1006 :                    space:  .blkw   1
+       1010 :    003                     .byte   3
+       1012 : 040200 000000      flt:    .flt2   1.0
+       1016 :    004                     .byte   4
+       1020 :                    even:   .even
+       1020 :    005                     .byte   5
+       1022 :                    none:   .blkw   0
+       1022 : 001002 001006              .word   word, space, flt, even, none
+       1026 : 001012 001017
+       1032 : 001021
+)");
+}
+
 void run_tests() {
+    RUN_TEST(test_label_align);
     RUN_TEST(test_asm_j11);
     RUN_TEST(test_asm_t11);
     RUN_TEST(test_dis_j11);
