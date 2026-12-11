@@ -626,27 +626,47 @@ void test_sh2a_only() {
 }
 
 void test_data_constant() {
-    // .data emits 16-bit big-endian words; multiple comma-separated values
-    // and strings are both accepted.
-    TEST(".data H'1234",                          0x1234);
-    TEST(".data H'1234, H'5678",                  0x1234, 0x5678);
-    TEST(".data H'1234, H'5678, H'9ABC",          0x1234, 0x5678, 0x9ABC);
-    TEST(".data 0",                               0x0000);
-    TEST(".data 65535",                           0xFFFF);
-    TEST(".data -1",                              0xFFFF);
-    TEST(".data H'7FFF, -H'8000",                 0x7FFF, 0x8000);
-    // Hitachi character literal: "X" inside .data emits the ASCII code.
-    TEST(R"(.data "AB")",                         0x4142);
-    TEST(R"(.data "Hi!")",                        0x4869, 0x2100);  // odd-length string padded
-    TEST(R"(.data H'1234, "OK")",                 0x1234, 0x4F4B);
-    // Sized forms: .data.b bytes, .data.w words, .data.l longwords. In the
-    // sized byte/word forms a quoted operand is a character constant.
+    // .data reserves longwords by default; .data.b bytes, .data.w words.
+    TEST(".data H'12345678",                      0x1234, 0x5678);
+    TEST(".data H'1234, H'5678",                  0x0000, 0x1234, 0x0000, 0x5678);
+    TEST(".data 0",                               0x0000, 0x0000);
+    TEST(".data -1",                              0xFFFF, 0xFFFF);
+    TEST(".data H'7FFFFFFF, -H'80000000",         0x7FFF, 0xFFFF, 0x8000, 0x0000);
+    // A character constant is up to four characters, right-justified.
+    TEST(R"(.data "AB")",                         0x0000, 0x4142);
+    TEST(R"(.data "Hi!")",                        0x0048, 0x6921);
+    TEST(R"(.data H'1234, "OK")",                 0x0000, 0x1234, 0x0000, 0x4F4B);
     TEST(".data.b H'12, H'34",                    0x1234);
+    TEST(".data.b -128, 255",                     0x80FF);
+    TEST(".data.b H'FFFFFF80, H'FFFFFFFF",        0x80FF);
+    BERRT(".data.b 256",          OVERFLOW_RANGE, "256",    0x00);
+    BERRT(".data.b -129",         OVERFLOW_RANGE, "-129",   0x7F);
     TEST(R"(.data.b "A", "B")",                   0x4142);
-    TEST(R"(.data.w "AB", "A")",                  0x4142, 0x0041);
+    BERRT(R"(.data.b "OK")",      OVERFLOW_RANGE, R"("OK")", 0x4B);
     TEST(".data.w H'1234, H'5678",                0x1234, 0x5678);
+    TEST(".data.w -32768, 65535",                 0x8000, 0xFFFF);
+    TEST(".data.w H'FFFF8000, H'FFFFFFFF",        0x8000, 0xFFFF);
+    ERRT(".data.w 65536",         OVERFLOW_RANGE, "65536",  0x0000);
+    ERRT(".data.w -32769",        OVERFLOW_RANGE, "-32769", 0x7FFF);
+    TEST(R"(.data.w "AB", "A")",                  0x4142, 0x0041);
+    ERRT(R"(.data.w "ABC")",      OVERFLOW_RANGE, R"("ABC")", 0x4243);
     TEST(".data.l H'12345678",                    0x1234, 0x5678);
+    TEST(".data.l H'FFFFFFFF",                    0xFFFF, 0xFFFF);
     TEST(R"(.data.l "ABCD")",                     0x4142, 0x4344);
+    TEST(R"(.data.l "ABC")",                      0x0041, 0x4243);
+    ERRT(R"(.data.l "ABCDE")",  ILLEGAL_CONSTANT, R"("ABCDE")");
+
+    // Word data aligns to 2 and longword data to 4, without fill.
+    ATEST(0x1001, ".data.b H'12, H'34",           0x1234);
+    CTEST(0x1001, 0x1002, ".data.w H'1234",       0x1234);
+    CTEST(0x1001, 0x1004, ".data.l H'12345678",   0x1234, 0x5678);
+    CTEST(0x1002, 0x1004, ".data H'12345678",     0x1234, 0x5678);
+
+    // Character strings; .sdataz terminates each string with a zero byte.
+    BTEST(R"(.sdata "AAAAA", """BBB""")",
+            0x41, 0x41, 0x41, 0x41, 0x41, 0x22, 0x42, 0x42, 0x42, 0x22);
+    BTEST(R"(.sdataz "AAAAA", """BBB""")",
+            0x41, 0x41, 0x41, 0x41, 0x41, 0x00, 0x22, 0x42, 0x42, 0x42, 0x22, 0x00);
 
     // Floating-point data constants. .fdata.s emits a 4-byte IEEE-754 single,
     // .fdata.d an 8-byte double, both big-endian (TEST args are 16-bit words).
@@ -669,6 +689,9 @@ void test_data_constant() {
     // C-style float backup (no F' prefix) still works.
     TEST(".fdata.s 0.5",                          0x3F00, 0x0000);
     TEST(".fdata.s 0.5, F'1.0",                   0x3F00, 0x0000, 0x3F80, 0x0000);
+    // Single-precision data aligns to 4 and double-precision data to 8.
+    CTEST(0x1002, 0x1004, ".fdata.s F'1.0",       0x3F80, 0x0000);
+    CTEST(0x1004, 0x1008, ".fdata.d F'1.5",       0x3FF8, 0x0000, 0x0000, 0x0000);
 #endif
 }
 
