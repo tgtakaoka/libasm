@@ -106,6 +106,8 @@ Error AsmDirective::encode(StrScanner &scan, Insn &insn, Context &context) {
             interned = true;
         }
     }
+    if (error == END_ASSEMBLE)
+        return END_ASSEMBLE;
     if (error != UNKNOWN_DIRECTIVE)
         return getError();
 
