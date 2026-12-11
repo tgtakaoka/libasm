@@ -83,8 +83,8 @@ Error Assembler::setSmartBranch(bool enable) {
     return OK;
 }
 
-Error Assembler::setCurrentLocation(uint32_t location, bool align) {
-    return config().checkAddr(_currentLocation = location, align);
+Error Assembler::setCurrentLocation(uint32_t location) {
+    return config().checkAddr(_currentLocation = location);
 }
 
 Error Assembler::encode(const char *line, Insn &insn, const SymbolTable *symtab) {
@@ -256,8 +256,7 @@ Error Assembler::alignOrigin(StrScanner &scan, Insn &insn, uint16_t step) {
 
 Error Assembler::allocateSpaces(StrScanner &scan, Insn &insn, uint16_t dataType) {
     const auto step = alignStep(dataType);
-    const auto align = step > 1;
-    if (align)
+    if (step > 1)
         insn.align(step);
     const auto type = static_cast<DataType>(dataType & ~DATA_ALIGN_MASK);
     auto p = scan;
@@ -279,9 +278,11 @@ Error Assembler::allocateSpaces(StrScanner &scan, Insn &insn, uint16_t dataType)
     default:
         unit = sizeof(uint8_t);
     }
-    const auto bytes = value.getUnsigned() * unit;
-    const auto addr = insn.address() + (bytes / config().addressUnit());
-    insn.setErrorIf(scan, setCurrentLocation(addr, align));
+    const auto size = value.getUnsigned() * unit / config().addressUnit();
+    _currentLocation = insn.address() + size;
+    // The space may end at the top of memory; check its last address.
+    const auto last = size ? _currentLocation - 1 : _currentLocation;
+    insn.setErrorIf(scan, config().checkAddr(last));
     scan = p;
     return OK;
 }
