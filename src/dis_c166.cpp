@@ -547,8 +547,7 @@ Error DisC166::decodeFollower(Insn &_insn, StrBuffer &out) const {
     follower.setEsfr(state.esfr);
     state = ExtState{};
     decodeInsn(follower, out);
-    _insn.nameBuffer().reset().text(work.name());
-    return _insn.setError(follower);
+    return _insn.adoptName(work, follower);
 }
 
 Error DisC166::decodeImpl(DisMemory &memory, Insn &_insn, StrBuffer &out) const {
