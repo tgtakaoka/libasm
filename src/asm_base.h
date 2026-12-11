@@ -58,7 +58,7 @@ struct Assembler {
     Radix listRadix() const { return _listRadix; }
     Error setSmartBranch(bool enable);
 
-    Error setCurrentLocation(uint32_t location, bool align = false);
+    Error setCurrentLocation(uint32_t location);
     uint32_t currentLocation() const { return _currentLocation; }
 
     virtual Error processPseudo(StrScanner &scan, Insn &insn);
