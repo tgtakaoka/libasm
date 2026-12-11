@@ -220,6 +220,8 @@ void DisI8086::decodeImmediate(DisInsn &insn, StrBuffer &out, AddrMode mode) con
     } else if ((mode == M_WIMM && insn.size() == SZ_BYTE) || mode == M_IOA) {
         outDec(out, insn.readByte(), 8);
     } else if (mode == M_BIMM) {
+        if (insn.size() == SZ_DATA)
+            (void)insn.useData32();  // sign-extended to the operand size
         outDec(out, insn.readByte(), -8);
     } else if (mode == M_UI16) {
         outHex(out, insn.readUint16(), 16);
@@ -771,13 +773,19 @@ void DisInsn::readModReg() {
         _modReg = opCode();
 }
 
-static constexpr auto CALLF = 0x9A;   // CALL far
-static constexpr auto JMPF = 0xEA;    // JMPF far
-static constexpr auto PUSHiw = 0x68;  // PUSH iw
+static constexpr auto CALLF = 0x9A;  // CALL far
+static constexpr auto JMPF = 0xEA;   // JMPF far
 
 bool DisInsn::needData32() const {
     const auto opc = opCode();
-    return data32() && prefix() == 0 && (opc == CALLF || opc == JMPF || opc == PUSHiw);
+    return data32() && prefix() == 0 && (opc == CALLF || opc == JMPF);
+}
+
+// Only the operand-size prefix shows the data size of an immediate-only
+// operand (PUSH imm), since it can't be recovered from the value.
+bool DisInsn::needDataPrefix() const {
+    return hasData32() && size() == SZ_DATA && (dst() == M_WIMM || dst() == M_BIMM) &&
+           src() == M_NONE;
 }
 
 void DisInsn::addPrefix(const /*PROGMEM*/ char *prefix_P, StrBuffer &out) {
@@ -818,6 +826,8 @@ Error DisI8086::decodeInsn(
         decodeOperand(insn, out, insn.dst(), insn.dstPos());
         if (_gnuAs && insn.needData32() && !model32())
             insn.addPrefix(TEXT_PRE_DATA32, out);
+        if (insn.needDataPrefix())
+            insn.addPrefix(insn.data32() ? TEXT_PRE_DATA32 : TEXT_PRE_DATA16, out);
         if (insn.src() != M_NONE && !imulHasSameDstSrc(insn)) {
             if (insn.src() != M_OFF)
                 out.comma();

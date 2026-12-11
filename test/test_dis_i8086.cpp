@@ -629,11 +629,26 @@ void test_data_transfer() {
         TEST("PUSH", "1234H", 0x68, 0x34, 0x12);
     }
     if (is80386() || is80486()) {
-        // PUSH imm32
-        TEST("PUSH", "12345678H", DATA32, 0x68, 0x78, 0x56, 0x34, 0x12);
+        // The operand-size prefix is the only clue to the pushed size.
+        TEST("DATA32 PUSH", "12345678H", DATA32, 0x68, 0x78, 0x56, 0x34, 0x12);
+        TEST("DATA32 PUSH", "00001234H", DATA32, 0x68, 0x34, 0x12, 0x00, 0x00);
+        TEST("DATA32 PUSH", "-1",        DATA32, 0x6A, 0xFF);
+        use32();
+        TEST("PUSH",        "12345678H",         0x68, 0x78, 0x56, 0x34, 0x12);
+        TEST("PUSH",        "-1",                0x6A, 0xFF);
+        TEST("DATA16 PUSH", "1234H",     DATA16, 0x68, 0x34, 0x12);
+        TEST("DATA16 PUSH", "-1",        DATA16, 0x6A, 0xFF);
+        use16();
 
         gnu_as(true);
         TEST("data32 push", "0x12345678", DATA32, 0x68, 0x78, 0x56, 0x34, 0x12);
+        TEST("data32 push", "-1",         DATA32, 0x6A, 0xFF);
+        use32();
+        TEST("push",        "0x12345678",         0x68, 0x78, 0x56, 0x34, 0x12);
+        TEST("push",        "-1",                 0x6A, 0xFF);
+        TEST("data16 push", "0x1234",     DATA16, 0x68, 0x34, 0x12);
+        TEST("data16 push", "-1",         DATA16, 0x6A, 0xFF);
+        use16();
         gnu_as(false);
     }
 
