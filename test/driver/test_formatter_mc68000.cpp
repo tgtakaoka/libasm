@@ -109,8 +109,48 @@ test.bin: error: Operand not aligned: "$9abd6b"
             0x00b9, 0xbdbe, 0xbfc0, 0x00c2, 0xc3c4, 0041774, 0060400 | 0x7F);
 }
 
+void test_label_align() {
+    PREP_ASM(mc68000::AsmMc68000, MotorolaDirective);
+
+    driver.setUpperHex(false);
+
+    ASM("mc68000",
+            R"(        cpu     mc68000
+        org     $1000
+        dc.b    1
+word:   dc.w    word
+        dc.b    2
+long:   dc.l    long
+        dc.b    3
+space:  ds.w    1
+        dc.b    4
+align:  align   2
+        dc.b    5
+none:   ds.w    0
+        dc.l    word, long, space, align, none
+)",
+            R"(          0 :                            cpu     mc68000
+       1000 :                            org     $1000
+       1000 : 01                         dc.b    1
+       1002 : 1002               word:   dc.w    word
+       1004 : 02                         dc.b    2
+       1006 : 0000 1006          long:   dc.l    long
+       100a : 03                         dc.b    3
+       100c :                    space:  ds.w    1
+       100e : 04                         dc.b    4
+       1010 :                    align:  align   2
+       1010 : 05                         dc.b    5
+       1012 :                    none:   ds.w    0
+       1012 : 0000 1002 0000             dc.l    word, long, space, align, none
+       1018 : 1006 0000 100c
+       101e : 0000 100f 0000
+       1024 : 1011
+)");
+}
+
 void run_tests() {
     RUN_TEST(test_asm_mc68000);
+    RUN_TEST(test_label_align);
     RUN_TEST(test_dis_mc68000);
 }
 
