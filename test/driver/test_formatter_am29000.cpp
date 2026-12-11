@@ -73,8 +73,36 @@ void test_dis_am29000() {
             0x14606162, 0x03126034);
 }
 
+void test_label_align() {
+    PREP_ASM(am29000::AsmAm29000, IntelDirective);
+
+    ASM("AM29030",
+            R"(        cpu     AM29030
+        org     0x1000
+        .byte   1
+hword:  .hword  hword
+        .byte   2
+word:   .word   word
+        .byte   3
+space:  .space  2
+        .word   hword, word, space
+)",
+            R"(          0 :                            cpu     AM29030
+       1000 :                            org     0x1000
+       1000 : 01000000                   .byte   1
+       1002 : 10020000           hword:  .hword  hword
+       1004 : 02000000                   .byte   2
+       1008 : 00001008           word:   .word   word
+       100C : 03000000                   .byte   3
+       100D :                    space:  .space  2
+       1010 : 00001002 00001008          .word   hword, word, space
+       1018 : 0000100D
+)");
+}
+
 void run_tests() {
     RUN_TEST(test_asm_am29000);
+    RUN_TEST(test_label_align);
     RUN_TEST(test_dis_am29000);
 }
 
