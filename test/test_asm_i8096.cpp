@@ -947,6 +947,10 @@ void test_data_constant() {
     TEST("DCL 12345678H", 0x78, 0x56, 0x34, 0x12);
     TEST(R"(DCL 'A''B"C')", 0x41, 0x27, 0x42, 0x22, 0x43, 0x00, 0x00, 0x00);
     ERRT(R"(DCL 'A''B"C)",  MISSING_CLOSING_QUOTE, "'A''B\"C");
+    // Word and long-word data align to a word boundary.
+    ATEST(0x1001, "DCB 12H, 34H",                0x12, 0x34);
+    CTEST(0x1001, 0x1002, "DCW 1234H",           0x34, 0x12);
+    CTEST(0x1001, 0x1002, "DCL 12345678H",       0x78, 0x56, 0x34, 0x12);
     ERUS("DCB 1, UNDEF, 2", "UNDEF, 2", 0x01, 0x00, 0x02);
     ERUS("DCW 1, UNDEF, 2", "UNDEF, 2", 0x01, 0x00, 0x00, 0x00, 0x02, 0x00);
     ERUS("DCL 1, UNDEF, 2", "UNDEF, 2",

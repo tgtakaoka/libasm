@@ -76,8 +76,46 @@ test.bin: error: Illegal register: "[18]"
             0xfe, 0x7f, 0x7d, 0x7b, 0x81, 0x82, 0x67, 0x13, 0x34, 0x56, 0x79);
 }
 
+void test_label_align() {
+    PREP_ASM(i8096::AsmI8096, IntelDirective);
+
+    driver.setUpperHex(false);
+
+    ASM("i8096",
+            R"(        cpu    i8096
+        org    1000h
+        dcb    1
+word:   dcw    word
+        dcb    2
+long:   dcl    long
+        dcb    3
+space:  dsw    1
+        dcb    4
+lspace: dsl    1
+        dcb    5
+none:   dsw    0
+        dcw    word, long, space, lspace, none
+)",
+            R"(          0 :                            cpu    i8096
+       1000 :                            org    1000h
+       1000 : 01                         dcb    1
+       1002 : 02 10              word:   dcw    word
+       1004 : 02                         dcb    2
+       1006 : 06 10 00 00        long:   dcl    long
+       100a : 03                         dcb    3
+       100c :                    space:  dsw    1
+       100e : 04                         dcb    4
+       1010 :                    lspace: dsl    1
+       1014 : 05                         dcb    5
+       1016 :                    none:   dsw    0
+       1016 : 02 10 06 10 0c 10          dcw    word, long, space, lspace, none
+       101c : 10 10 15 10
+)");
+}
+
 void run_tests() {
     RUN_TEST(test_asm_i8096);
+    RUN_TEST(test_label_align);
     RUN_TEST(test_dis_i8096);
 }
 
