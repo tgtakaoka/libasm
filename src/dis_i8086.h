@@ -35,6 +35,7 @@ struct DisI8086 final : Disassembler, Config {
     Error setSegmentInsn(bool enable);
     Error setFarInsn(bool enable);
     Error setPtrSuffix(bool enable);
+    Error setWaitFollower(bool enable);
 
 private:
     const TextOption<Config> _opt_fpu;
@@ -46,12 +47,14 @@ private:
     const BoolOption<DisI8086> _opt_ptrSuffix;
     const BoolOption<DisI8086> _opt_use16;
     const BoolOption<DisI8086> _opt_use32;
+    const BoolOption<DisI8086> _opt_waitFollower;
 
     bool _segInsn;
     bool _repInsn;
     bool _lockInsn;
     FarMode _farMode;
     bool _ptrSuffix;
+    bool _waitFollower;
 
     Error setGnuAs(bool enable) override;
     StrBuffer &outRegister(StrBuffer &out, RegName name, const char prefix = 0) const;

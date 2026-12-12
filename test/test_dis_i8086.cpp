@@ -5107,6 +5107,21 @@ void test_float() {
     PERRT("WAIT", "REPNE NOP", "",
           ILLEGAL_COMBINATION, "NOP", FWAIT, 0xF2, 0x90);
 
+    // The opcode alone rejects a WAIT that doesn't merge.
+    dis8086.setOption("wait-follower", "disable");
+    TEST("WAIT",  "",                       FWAIT);
+    TEST("FINIT", "",                       FWAIT, 0xDB, 0xE3);
+    TEST("FSTCW", "[1234H]",                FWAIT, 0xD9, 0076, 0x34, 0x12);
+    NMEM("WAIT",  "", "",                   FWAIT, 0xD9);
+    NMEM("WAIT",  "", "",                   FWAIT, SEGES);
+    ERRT("WAIT",  "", UNKNOWN_INSTRUCTION, "", FWAIT, 0xD9, 0007);
+    ERRT("WAIT",  "", UNKNOWN_INSTRUCTION, "", FWAIT, 0xD8, 0xC1);
+    ERRT("WAIT",  "", UNKNOWN_INSTRUCTION, "", FWAIT, 0x8A);
+    ERRT("WAIT",  "", UNKNOWN_INSTRUCTION, "", FWAIT, SEGES, 0x8A);
+    ERRT("WAIT",  "", UNKNOWN_INSTRUCTION, "", FWAIT, 0x9C);
+    ERRT("WAIT",  "", UNKNOWN_INSTRUCTION, "", FWAIT, FWAIT);
+    dis8086.setOption("wait-follower", "enable");
+
     TEST("FLDCW", "[SI]",          0xD9, 0054);
     TEST("FLDCW", "[1234H]",       0xD9, 0056, 0x34, 0x12);
     TEST("FLDCW", "[DI+52]",       0xD9, 0155, 0x34);
