@@ -128,6 +128,8 @@ int main(int argc, const char **argv) {
 
     dis8086.setOption("relative", "enable");
     dis8086.setOption("segment-insn", "enable");
+    // WAIT merges only with an 8087 instruction; reject the rest.
+    dis8086.setOption("wait-follower", "disable");
     if (driver.generateGas()) {
         dis8086.setOption("gnu-as", "on");
         dis8086.setOption("origin-char", "$");

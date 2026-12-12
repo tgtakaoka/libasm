@@ -39,6 +39,7 @@ const char OPT_BOOL_FAR_INSN[] PROGMEM = "far-insn";
 const char OPT_DESC_FAR_INSN[] PROGMEM = "use callf/jmpf for far call/jump";
 const char OPT_BOOL_PTR_SUFFIX[] PROGMEM = "ptr-suffix";
 const char OPT_DESC_PTR_SUFFIX[] PROGMEM = "add ptr suffix for memory reference";
+const char OPT_BOOL_WAIT_FOLLOWER[] PROGMEM = "wait-follower";
 }  // namespace
 
 const ValueFormatter::Plugins &DisI8086::defaultPlugins() {
@@ -61,7 +62,8 @@ DisI8086::DisI8086(const ValueFormatter::Plugins &plugins)
       _opt_ptrSuffix(
               this, &DisI8086::setPtrSuffix, OPT_BOOL_PTR_SUFFIX, OPT_DESC_PTR_SUFFIX, &_opt_use16),
       _opt_use16(this, &Config::setUse16, OPT_BOOL_USE16, OPT_DESC_USE16, &_opt_use32),
-      _opt_use32(this, &Config::setUse32, OPT_BOOL_USE32, OPT_DESC_USE32) {
+      _opt_use32(this, &Config::setUse32, OPT_BOOL_USE32, OPT_DESC_USE32, &_opt_waitFollower),
+      _opt_waitFollower(this, &DisI8086::setWaitFollower, OPT_BOOL_WAIT_FOLLOWER, nullptr) {
     reset();
 }
 
@@ -77,6 +79,7 @@ void DisI8086::reset() {
     setLockInsn(false);
     setFarInsn(false);
     setPtrSuffix(false);
+    setWaitFollower(true);
     setModel(_cpuSpec.has32bit());
 }
 
@@ -107,6 +110,11 @@ Error DisI8086::setFarInsn(bool enable) {
 
 Error DisI8086::setPtrSuffix(bool enable) {
     _ptrSuffix = enable;
+    return OK;
+}
+
+Error DisI8086::setWaitFollower(bool enable) {
+    _waitFollower = enable;
     return OK;
 }
 
@@ -212,6 +220,8 @@ void DisI8086::decodeImmediate(DisInsn &insn, StrBuffer &out, AddrMode mode) con
     } else if ((mode == M_WIMM && insn.size() == SZ_BYTE) || mode == M_IOA) {
         outDec(out, insn.readByte(), 8);
     } else if (mode == M_BIMM) {
+        if (insn.size() == SZ_DATA)
+            (void)insn.useData32();  // sign-extended to the operand size
         outDec(out, insn.readByte(), -8);
     } else if (mode == M_UI16) {
         outHex(out, insn.readUint16(), 16);
@@ -763,13 +773,19 @@ void DisInsn::readModReg() {
         _modReg = opCode();
 }
 
-static constexpr auto CALLF = 0x9A;   // CALL far
-static constexpr auto JMPF = 0xEA;    // JMPF far
-static constexpr auto PUSHiw = 0x68;  // PUSH iw
+static constexpr auto CALLF = 0x9A;  // CALL far
+static constexpr auto JMPF = 0xEA;   // JMPF far
 
 bool DisInsn::needData32() const {
     const auto opc = opCode();
-    return data32() && prefix() == 0 && (opc == CALLF || opc == JMPF || opc == PUSHiw);
+    return data32() && prefix() == 0 && (opc == CALLF || opc == JMPF);
+}
+
+// Only the operand-size prefix shows the data size of an immediate-only
+// operand (PUSH imm), since it can't be recovered from the value.
+bool DisInsn::needDataPrefix() const {
+    return hasData32() && size() == SZ_DATA && (dst() == M_WIMM || dst() == M_BIMM) &&
+           src() == M_NONE;
 }
 
 void DisInsn::addPrefix(const /*PROGMEM*/ char *prefix_P, StrBuffer &out) {
@@ -810,6 +826,8 @@ Error DisI8086::decodeInsn(
         decodeOperand(insn, out, insn.dst(), insn.dstPos());
         if (_gnuAs && insn.needData32() && !model32())
             insn.addPrefix(TEXT_PRE_DATA32, out);
+        if (insn.needDataPrefix())
+            insn.addPrefix(insn.data32() ? TEXT_PRE_DATA32 : TEXT_PRE_DATA16, out);
         if (insn.src() != M_NONE && !imulHasSameDstSrc(insn)) {
             if (insn.src() != M_OFF)
                 out.comma();
@@ -860,14 +878,18 @@ Error DisI8086::decodeWait(DisMemory &memory, Insn &_insn, StrBuffer &out) const
         _insn.emitByte(work.bytes()[i]);
     if (error == NO_MEMORY && work.length() == 0)
         return _insn.getError();  // WAIT at the end of memory
-    if (error == NO_MEMORY || error == UNKNOWN_INSTRUCTION)
-        return _insn.setError(error);
 
     const ArrayMemory waiting(_insn.address(), _insn.bytes(), _insn.length());
     auto probe = waiting.iterator();
     Insn trial(waiting.origin());
     DisInsn control(trial, probe, discard);
-    if (searchCodes(control, discard, _cpuSpec, true) == OK) {
+    const auto merge = searchCodes(control, discard, _cpuSpec, true);
+    // Without followers, the opcode alone rejects a WAIT it can't merge with.
+    if (!_waitFollower && merge == UNKNOWN_INSTRUCTION)
+        return _insn.setError(UNKNOWN_INSTRUCTION);
+    if (error == NO_MEMORY || error == UNKNOWN_INSTRUCTION)
+        return _insn.setError(error);
+    if (merge == OK) {
         auto reader = waiting.iterator();
         Insn merged(waiting.origin());
         DisInsn insn(merged, reader, out);
