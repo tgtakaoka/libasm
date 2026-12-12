@@ -39,6 +39,7 @@ const char OPT_BOOL_FAR_INSN[] PROGMEM = "far-insn";
 const char OPT_DESC_FAR_INSN[] PROGMEM = "use callf/jmpf for far call/jump";
 const char OPT_BOOL_PTR_SUFFIX[] PROGMEM = "ptr-suffix";
 const char OPT_DESC_PTR_SUFFIX[] PROGMEM = "add ptr suffix for memory reference";
+const char OPT_BOOL_WAIT_FOLLOWER[] PROGMEM = "wait-follower";
 }  // namespace
 
 const ValueFormatter::Plugins &DisI8086::defaultPlugins() {
@@ -61,7 +62,8 @@ DisI8086::DisI8086(const ValueFormatter::Plugins &plugins)
       _opt_ptrSuffix(
               this, &DisI8086::setPtrSuffix, OPT_BOOL_PTR_SUFFIX, OPT_DESC_PTR_SUFFIX, &_opt_use16),
       _opt_use16(this, &Config::setUse16, OPT_BOOL_USE16, OPT_DESC_USE16, &_opt_use32),
-      _opt_use32(this, &Config::setUse32, OPT_BOOL_USE32, OPT_DESC_USE32) {
+      _opt_use32(this, &Config::setUse32, OPT_BOOL_USE32, OPT_DESC_USE32, &_opt_waitFollower),
+      _opt_waitFollower(this, &DisI8086::setWaitFollower, OPT_BOOL_WAIT_FOLLOWER, nullptr) {
     reset();
 }
 
@@ -77,6 +79,7 @@ void DisI8086::reset() {
     setLockInsn(false);
     setFarInsn(false);
     setPtrSuffix(false);
+    setWaitFollower(true);
     setModel(_cpuSpec.has32bit());
 }
 
@@ -107,6 +110,11 @@ Error DisI8086::setFarInsn(bool enable) {
 
 Error DisI8086::setPtrSuffix(bool enable) {
     _ptrSuffix = enable;
+    return OK;
+}
+
+Error DisI8086::setWaitFollower(bool enable) {
+    _waitFollower = enable;
     return OK;
 }
 
@@ -860,14 +868,18 @@ Error DisI8086::decodeWait(DisMemory &memory, Insn &_insn, StrBuffer &out) const
         _insn.emitByte(work.bytes()[i]);
     if (error == NO_MEMORY && work.length() == 0)
         return _insn.getError();  // WAIT at the end of memory
-    if (error == NO_MEMORY || error == UNKNOWN_INSTRUCTION)
-        return _insn.setError(error);
 
     const ArrayMemory waiting(_insn.address(), _insn.bytes(), _insn.length());
     auto probe = waiting.iterator();
     Insn trial(waiting.origin());
     DisInsn control(trial, probe, discard);
-    if (searchCodes(control, discard, _cpuSpec, true) == OK) {
+    const auto merge = searchCodes(control, discard, _cpuSpec, true);
+    // Without followers, the opcode alone rejects a WAIT it can't merge with.
+    if (!_waitFollower && merge == UNKNOWN_INSTRUCTION)
+        return _insn.setError(UNKNOWN_INSTRUCTION);
+    if (error == NO_MEMORY || error == UNKNOWN_INSTRUCTION)
+        return _insn.setError(error);
+    if (merge == OK) {
         auto reader = waiting.iterator();
         Insn merged(waiting.origin());
         DisInsn insn(merged, reader, out);
