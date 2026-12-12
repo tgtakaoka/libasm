@@ -128221,7 +128221,7 @@
       add     [bx+si], cx
       add     [bp+si], cx
       add     [si], cx
-      push    0x6a69
+      data16 push 0x6a69
       imul    bp, [ebp+ebp*2+110], 0x706f
       imul    bp, [esi+ebp*2+111], 0x7170
       imul    bp, [eax+esi*2+113], 0x7372
@@ -128685,6 +128685,8 @@
       imul    cx, [eax+esi+49], 0x3332
       imul    cx, [esi+esi+55], 0x3938
       imul    sp, [eax+97], 0x6362
+      data16 push 107
+      data16 push -128
       imul    bp, [ebp+ebp*2+110], 111
       imul    bp, [ebp+ebp*2+110], -128
       imul    bp, [esi+ebp*2+111], 112
