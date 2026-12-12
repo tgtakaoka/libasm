@@ -31610,7 +31610,7 @@
       ADD     [BX+SI], CX
       ADD     [BP+SI], CX
       ADD     [SI], CX
-      PUSH    6A69H
+      DATA16 PUSH 6A69H
       IMUL    BP, [EBP+EBP*2+110], 706FH
       IMUL    BP, [ESI+EBP*2+111], 7170H
       IMUL    BP, [EAX+ESI*2+113], 7372H
@@ -32074,6 +32074,8 @@
       IMUL    CX, [EAX+ESI+49], 3332H
       IMUL    CX, [ESI+ESI+55], 3938H
       IMUL    SP, [EAX+97], 6362H
+      DATA16 PUSH 107
+      DATA16 PUSH -128
       IMUL    BP, [EBP+EBP*2+110], 111
       IMUL    BP, [EBP+EBP*2+110], -128
       IMUL    BP, [ESI+EBP*2+111], 112
