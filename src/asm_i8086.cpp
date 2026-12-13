@@ -998,9 +998,10 @@ void AsmInsn::applyAutoSizePrefix() {
     if (!model32()) {
         // use16: 32-bit register or 32-bit memory operand needs DATA32 to
         // promote, and 32-bit base/index needs ADDR32. SZ_DWORD entries
-        // with an immediate slot (e.g. PUSHD imm32) also need DATA32 since
+        // with an immediate slot (e.g. PUSHD imm) also need DATA32 since
         // the opcode's operand width follows the mode in use16.
-        if ((size() == SZ_DWORD && (dst() == M_WIMM || src() == M_WIMM)) ||
+        if ((size() == SZ_DWORD &&
+                        (dst() == M_WIMM || dst() == M_BIMM || src() == M_WIMM)) ||
                 (is32BitReg(dstMode) && (dst() == M_WREG || dst() == M_WMOD)) ||
                 (is32BitReg(srcMode) && (src() == M_WREG || src() == M_WMOD)) ||
                 (size() == SZ_DATA &&
