@@ -773,19 +773,15 @@ void DisInsn::readModReg() {
         _modReg = opCode();
 }
 
-static constexpr auto CALLF = 0x9A;  // CALL far
-static constexpr auto JMPF = 0xEA;   // JMPF far
-
-bool DisInsn::needData32() const {
-    const auto opc = opCode();
-    return data32() && prefix() == 0 && (opc == CALLF || opc == JMPF);
-}
-
 // Only the operand-size prefix shows the data size of an immediate-only
-// operand (PUSH imm), since it can't be recovered from the value.
+// operand (PUSH imm) and of a far pointer (CALL/JMP seg:off), since it can't
+// be recovered from the value.
 bool DisInsn::needDataPrefix() const {
-    return hasData32() && size() == SZ_DATA && (dst() == M_WIMM || dst() == M_BIMM) &&
-           src() == M_NONE;
+    if (!hasData32())
+        return false;
+    if (dst() == M_FAR || dst() == M_SEG)
+        return true;
+    return size() == SZ_DATA && (dst() == M_WIMM || dst() == M_BIMM) && src() == M_NONE;
 }
 
 void DisInsn::addPrefix(const char *prefix_P, StrBuffer &out) {
@@ -824,8 +820,6 @@ Error DisI8086::decodeInsn(
         decodeStringInsn(insn, out);
     } else {
         decodeOperand(insn, out, insn.dst(), insn.dstPos());
-        if (_gnuAs && insn.needData32() && !model32())
-            insn.addPrefix(TEXT_PRE_DATA32, out);
         if (insn.needDataPrefix())
             insn.addPrefix(insn.data32() ? TEXT_PRE_DATA32 : TEXT_PRE_DATA16, out);
         if (insn.src() != M_NONE && !imulHasSameDstSrc(insn)) {
