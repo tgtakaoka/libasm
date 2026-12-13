@@ -373,6 +373,21 @@ void test_double_operands() {
     ERRT("BIT @.+012345, R4",    OPERAND_NOT_ALIGNED,
          "@.+012345, R4"  ,      0037704, 012341);
 
+    TEST("ADD #100000, R2",      0062702, 0100000);
+    TEST("ADD #177777, R2",      0062702, 0177777);
+    TEST("ADD #-100000, R2",     0062702, 0100000);
+    ERRT("ADD #200000, R2",      OVERFLOW_RANGE,
+         "#200000, R2",          0062702, 0000000);
+    ERRT("ADD #-100001, R2",     OVERFLOW_RANGE,
+         "#-100001, R2",         0062702, 0077777);
+    TEST("SUB #100000, R2",      0162702, 0100000);
+    TEST("SUB #177777, R2",      0162702, 0177777);
+    TEST("SUB #-100000, R2",     0162702, 0100000);
+    ERRT("SUB #200000, R2",      OVERFLOW_RANGE,
+         "#200000, R2",          0162702, 0000000);
+    ERRT("SUB #-100001, R2",     OVERFLOW_RANGE,
+         "#-100001, R2",         0162702, 0077777);
+
     TEST("CMPB R0, R1",          0120001);
     TEST("BITB R1, (R2)",        0130112);
     TEST("BICB R2, (R3)+",       0140223);
@@ -467,6 +482,8 @@ void test_double_operands() {
     if (dcj11()) {
         TEST("MUL  R1, R2",        070201);
         TEST("DIV  #^D5349, R3",   071327, 012345);
+        TEST("MUL  #177777, R2",   070227, 0177777);
+        TEST("DIV  #100000, R2",   071227, 0100000);
         TEST("ASH  (R5), R4",      072415);
         TEST("ASHC @#012346, SP",  073637, 012346);
     }
@@ -797,9 +814,14 @@ void test_floating_point() {
          REGISTER_NOT_ALLOWED, "R1", 0177126);
     TEST("LDCLD #^D1234567890, AC2",  0177227, 1234567890 >> 16, 1234567890 & 0xFFFF);
     TEST("LDCLF #^D 1234567890, AC2", 0177227, 1234567890 >> 16, 1234567890 & 0xFFFF);
+    TEST("LDCLD #37777777777, AC2",   0177227, 0177777, 0177777);
+    TEST("LDCLF #20000000000, AC2",   0177227, 0100000, 0000000);
+    TEST("LDCLD #-1, AC2",            0177227, 0177777, 0177777);
     ERRT("LDCLF (R4)+, R2",
          REGISTER_NOT_ALLOWED, "R2",  0177224);
     TEST("LDCID #12345., AC2",        0177227, 12345);
+    TEST("LDCID #177777, AC2",        0177227, 0177777);
+    TEST("LDCIF #100000, AC2",        0177227, 0100000);
     ERRT("LDCID #^D(12345), R0",
          REGISTER_NOT_ALLOWED, "R0",  0177027, 12345);
     TEST("LDCIF #^D<12345>, AC2",     0177227, 12345);
