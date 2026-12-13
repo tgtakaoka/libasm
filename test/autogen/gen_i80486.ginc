@@ -139737,7 +139737,7 @@
       xchg    ax, si
       cbw
       cwd
-      lcall   0x9e9d, 0x9c9b
+      data16 lcall    0x9e9d, 0x9c9b
       pushf
       popf
       movsw   es:[di], ds:[si]
@@ -143211,7 +143211,7 @@
       out     232, ax
       data16 call $-0x1513
       data16 jmp  $-0x1412
-      ljmp    0xeeed, 0xeceb
+      data16 ljmp 0xeeed, 0xeceb
       in      ax, dx
       out     dx, ax
       lock not    word ptr [eax]
