@@ -292,16 +292,12 @@ void AsmPdp11::encodeImmediate(AsmInsn &insn, const Operand &op, AddrMode mode, 
             if (op.val.overflowUint8())
                 insn.setErrorIf(op, OVERFLOW_RANGE);
             insn.emitOperand16(op.val.getUnsigned());
-        } else if (size == SZ_WORD) {
+        } else if (size == SZ_WORD || size == SZ_INTG) {
             if (op.val.overflowUint16())
                 insn.setErrorIf(op, OVERFLOW_RANGE);
             insn.emitOperand16(op.val.getUnsigned());
-        } else if (size == SZ_INTG) {
-            if (op.val.overflowInt16())
-                insn.setErrorIf(op, OVERFLOW_RANGE);
-            insn.emitOperand16(op.val.getUnsigned());
         } else if (size == SZ_LONG) {
-            if (op.val.overflowInt32())
+            if (op.val.overflowUint32())
                 insn.setErrorIf(op, OVERFLOW_RANGE);
             const auto val = op.val.getInteger();
             insn.emitOperand32(val, insn.operandPos());
