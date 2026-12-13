@@ -3853,6 +3853,12 @@ void test_i80386_32bit_addressing() {
     TEST("DATA32 PUSH 0x1234",    DATA32, 0x68, 0x34, 0x12, 0x00, 0x00);
     TEST("DATA32 PUSH 12345678H", DATA32, 0x68, 0x78, 0x56, 0x34, 0x12);
     TEST("DATA32 PUSH -1",        DATA32, 0x6A, 0xFF);
+    TEST("PUSHD -1",              DATA32, 0x6A, 0xFF);
+    TEST("PUSHD 127",             DATA32, 0x6A, 0x7F);
+    TEST("PUSHD -128",            DATA32, 0x6A, 0x80);
+    TEST("PUSHD 128",             DATA32, 0x68, 0x80, 0x00, 0x00, 0x00);
+    TEST("PUSHD -129",            DATA32, 0x68, 0x7F, 0xFF, 0xFF, 0xFF);
+    TEST("PUSHD 12345678H",       DATA32, 0x68, 0x78, 0x56, 0x34, 0x12);
 
     // In 32-bit mode a signed displacement assembles to the minimal form:
     // a value that fits disp8 uses disp8 (matching GAS/nasm), otherwise the
@@ -3867,6 +3873,13 @@ void test_i80386_32bit_addressing() {
     TEST("PUSH -1",                   0x6A, 0xFF);
     TEST("DATA16 PUSH 1234H",         DATA32, 0x68, 0x34, 0x12);
     TEST("DATA16 PUSH -1",            DATA32, 0x6A, 0xFF);
+    TEST("PUSHD -1",                  0x6A, 0xFF);
+    TEST("PUSHD 127",                 0x6A, 0x7F);
+    TEST("PUSHD -128",                0x6A, 0x80);
+    TEST("PUSHD 128",                 0x68, 0x80, 0x00, 0x00, 0x00);
+    TEST("PUSHD -129",                0x68, 0x7F, 0xFF, 0xFF, 0xFF);
+    TEST("PUSHD 0FFFFFFFFH",          0x68, 0xFF, 0xFF, 0xFF, 0xFF);
+    TEST("PUSH 0FFFFFFFFH",           0x68, 0xFF, 0xFF, 0xFF, 0xFF);
     assembler.setOption("use16", "enable");
 }
 

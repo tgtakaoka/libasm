@@ -864,9 +864,10 @@ constexpr uint8_t I80286_0F01[] PROGMEM = {
 constexpr Entry T80386_00[] PROGMEM = {
     E0(0x64, CF_00, TEXT_SEGFS, SZ_NONE),
     E0(0x65, CF_00, TEXT_SEGGS, SZ_NONE),
-    // PUSHD imm32: asm-only alias for "DATA32 PUSH imm32" in use16 / "PUSH
-    // imm32" in use32. Disasm prefers TEXT_PUSH (with explicit data32) so the
+    // PUSHD imm: asm-only alias for "DATA32 PUSH imm" in use16 / "PUSH imm"
+    // in use32. Disasm prefers TEXT_PUSH (with explicit data32) so the
     // existing roundtrip text stays unchanged.
+    E1(0x6A, CF_00, TEXT_PUSHD, SZ_DWORD, M_BIMM, P_OPR),
     E1(0x68, CF_00, TEXT_PUSHD, SZ_DWORD, M_WIMM, P_OPR),
     E2(0xE0, CF_00, TEXT_LOOPNE, SZ_NONE, M_REL8, M_ECX, P_OPR, P_NONE),
     E2(0xE0, CF_00, TEXT_LOOPNZ, SZ_NONE, M_REL8, M_ECX, P_OPR, P_NONE),
@@ -876,12 +877,13 @@ constexpr Entry T80386_00[] PROGMEM = {
 };
 
 constexpr uint8_t I80386_00[] PROGMEM = {
-      7,  // TEXT_LOOP
-      5,  // TEXT_LOOPE
-      3,  // TEXT_LOOPNE
-      4,  // TEXT_LOOPNZ
-      6,  // TEXT_LOOPZ
+      8,  // TEXT_LOOP
+      6,  // TEXT_LOOPE
+      4,  // TEXT_LOOPNE
+      5,  // TEXT_LOOPNZ
+      7,  // TEXT_LOOPZ
       2,  // TEXT_PUSHD
+      3,  // TEXT_PUSHD
       0,  // TEXT_SEGFS
       1,  // TEXT_SEGGS
 };
