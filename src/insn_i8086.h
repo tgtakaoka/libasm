@@ -205,7 +205,6 @@ struct DisInsn final : DisInsnImpl<Config>, EntryInsn {
     bool hasUnusedData32() const { return _hasUnusedData32; }
     bool hasUnusedAddr32() const { return _hasUnusedAddr32; }
 
-    bool needData32() const;
     bool needDataPrefix() const;
 
     uint32_t farOffset;
