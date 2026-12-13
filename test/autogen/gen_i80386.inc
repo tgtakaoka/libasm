@@ -34425,7 +34425,7 @@
       XCHG    AX, SI
       CBW
       CWD
-      CALLF   9E9DH:9C9BH
+      DATA16 CALLF    9E9DH:9C9BH
       PUSHF
       POPF
       MOVSW
@@ -37899,7 +37899,7 @@
       OUT     232, AX
       DATA16 CALL $-1513H
       DATA16 JMP  $-1412H
-      JMPF    0EEEDH:0ECEBH
+      DATA16 JMPF 0EEEDH:0ECEBH
       IN      AX, DX
       OUT     DX, AX
       LOCK NOT    WORD PTR [EAX]
