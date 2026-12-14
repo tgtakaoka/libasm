@@ -330,16 +330,16 @@ void DisNs32000::decodeGeneric(DisInsn &insn, StrBuffer &out, AddrMode mode, Opr
     case 5:
     case 6:
     case 7:  // M_GREG, M_FREG
+        if (scaledIndex) {  // M_XREG
+            outRegName(out, decodeRegName(gen));
+            break;
+        }
         if (mode == M_GENA)
             insn.setErrorIf(out, REGISTER_NOT_ALLOWED);
-        reg = decodeRegName(gen, !scaledIndex && (mode == M_FENR || mode == M_FENW));
+        reg = decodeRegName(gen, mode == M_FENR || mode == M_FENW);
         if (size == SZ_OCTA && !isRegPair(reg))
             insn.setErrorIf(out, REGISTER_NOT_ALIGNED);
-        if (scaledIndex)
-            out.letter('0').letter('(');
         outRegName(out, reg);
-        if (scaledIndex)
-            out.letter(')');
         break;
     case 8:
     case 9:
