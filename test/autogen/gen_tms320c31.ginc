@@ -42,7 +42,6 @@
       absi     rs, r0
       absi     re, r0
       absi     rc, r0
-      absi     r-1, r0
       absi     r0, ar0
       absi     ar0, ar0
       absi     dp, ar0
@@ -56,7 +55,6 @@
       absi     rs, ar0
       absi     re, ar0
       absi     rc, ar0
-      absi     r-1, ar0
       absi     r0, dp
       absi     ar0, dp
       absi     dp, dp
@@ -70,7 +68,6 @@
       absi     rs, dp
       absi     re, dp
       absi     rc, dp
-      absi     r-1, dp
       absi     r0, ir0
       absi     ar0, ir0
       absi     dp, ir0
@@ -84,7 +81,6 @@
       absi     rs, ir0
       absi     re, ir0
       absi     rc, ir0
-      absi     r-1, ir0
       absi     r0, bk
       absi     ar0, bk
       absi     dp, bk
@@ -98,7 +94,6 @@
       absi     rs, bk
       absi     re, bk
       absi     rc, bk
-      absi     r-1, bk
       absi     r0, sp
       absi     ar0, sp
       absi     dp, sp
@@ -112,7 +107,6 @@
       absi     rs, sp
       absi     re, sp
       absi     rc, sp
-      absi     r-1, sp
       absi     r0, st
       absi     ar0, st
       absi     dp, st
@@ -126,7 +120,6 @@
       absi     rs, st
       absi     re, st
       absi     rc, st
-      absi     r-1, st
       absi     r0, ie
       absi     ar0, ie
       absi     dp, ie
@@ -140,7 +133,6 @@
       absi     rs, ie
       absi     re, ie
       absi     rc, ie
-      absi     r-1, ie
       absi     r0, if
       absi     ar0, if
       absi     dp, if
@@ -154,7 +146,6 @@
       absi     rs, if
       absi     re, if
       absi     rc, if
-      absi     r-1, if
       absi     r0, iof
       absi     ar0, iof
       absi     dp, iof
@@ -168,7 +159,6 @@
       absi     rs, iof
       absi     re, iof
       absi     rc, iof
-      absi     r-1, iof
       absi     r0, rs
       absi     ar0, rs
       absi     dp, rs
@@ -182,7 +172,6 @@
       absi     rs, rs
       absi     re, rs
       absi     rc, rs
-      absi     r-1, rs
       absi     r0, re
       absi     ar0, re
       absi     dp, re
@@ -196,7 +185,6 @@
       absi     rs, re
       absi     re, re
       absi     rc, re
-      absi     r-1, re
       absi     r0, rc
       absi     ar0, rc
       absi     dp, rc
@@ -210,7 +198,6 @@
       absi     rs, rc
       absi     re, rc
       absi     rc, rc
-      absi     r-1, rc
       absi     @0x000000, r0
       absi     @0x000000, ar0
       absi     @0x000000, dp
@@ -601,7 +588,6 @@
       addc     rs, r0
       addc     re, r0
       addc     rc, r0
-      addc     r-1, r0
       addc     r0, ar0
       addc     ar0, ar0
       addc     dp, ar0
@@ -615,7 +601,6 @@
       addc     rs, ar0
       addc     re, ar0
       addc     rc, ar0
-      addc     r-1, ar0
       addc     r0, dp
       addc     ar0, dp
       addc     dp, dp
@@ -629,7 +614,6 @@
       addc     rs, dp
       addc     re, dp
       addc     rc, dp
-      addc     r-1, dp
       addc     r0, ir0
       addc     ar0, ir0
       addc     dp, ir0
@@ -643,7 +627,6 @@
       addc     rs, ir0
       addc     re, ir0
       addc     rc, ir0
-      addc     r-1, ir0
       addc     r0, bk
       addc     ar0, bk
       addc     dp, bk
@@ -657,7 +640,6 @@
       addc     rs, bk
       addc     re, bk
       addc     rc, bk
-      addc     r-1, bk
       addc     r0, sp
       addc     ar0, sp
       addc     dp, sp
@@ -671,7 +653,6 @@
       addc     rs, sp
       addc     re, sp
       addc     rc, sp
-      addc     r-1, sp
       addc     r0, st
       addc     ar0, st
       addc     dp, st
@@ -685,7 +666,6 @@
       addc     rs, st
       addc     re, st
       addc     rc, st
-      addc     r-1, st
       addc     r0, ie
       addc     ar0, ie
       addc     dp, ie
@@ -699,7 +679,6 @@
       addc     rs, ie
       addc     re, ie
       addc     rc, ie
-      addc     r-1, ie
       addc     r0, if
       addc     ar0, if
       addc     dp, if
@@ -713,7 +692,6 @@
       addc     rs, if
       addc     re, if
       addc     rc, if
-      addc     r-1, if
       addc     r0, iof
       addc     ar0, iof
       addc     dp, iof
@@ -727,7 +705,6 @@
       addc     rs, iof
       addc     re, iof
       addc     rc, iof
-      addc     r-1, iof
       addc     r0, rs
       addc     ar0, rs
       addc     dp, rs
@@ -741,7 +718,6 @@
       addc     rs, rs
       addc     re, rs
       addc     rc, rs
-      addc     r-1, rs
       addc     r0, re
       addc     ar0, re
       addc     dp, re
@@ -755,7 +731,6 @@
       addc     rs, re
       addc     re, re
       addc     rc, re
-      addc     r-1, re
       addc     r0, rc
       addc     ar0, rc
       addc     dp, rc
@@ -769,7 +744,6 @@
       addc     rs, rc
       addc     re, rc
       addc     rc, rc
-      addc     r-1, rc
       addc     @0x000000, r0
       addc     @0x000000, ar0
       addc     @0x000000, dp
@@ -1189,7 +1163,6 @@
       addi     rs, r0
       addi     re, r0
       addi     rc, r0
-      addi     r-1, r0
       addi     r0, ar0
       addi     ar0, ar0
       addi     dp, ar0
@@ -1203,7 +1176,6 @@
       addi     rs, ar0
       addi     re, ar0
       addi     rc, ar0
-      addi     r-1, ar0
       addi     r0, dp
       addi     ar0, dp
       addi     dp, dp
@@ -1217,7 +1189,6 @@
       addi     rs, dp
       addi     re, dp
       addi     rc, dp
-      addi     r-1, dp
       addi     r0, ir0
       addi     ar0, ir0
       addi     dp, ir0
@@ -1231,7 +1202,6 @@
       addi     rs, ir0
       addi     re, ir0
       addi     rc, ir0
-      addi     r-1, ir0
       addi     r0, bk
       addi     ar0, bk
       addi     dp, bk
@@ -1245,7 +1215,6 @@
       addi     rs, bk
       addi     re, bk
       addi     rc, bk
-      addi     r-1, bk
       addi     r0, sp
       addi     ar0, sp
       addi     dp, sp
@@ -1259,7 +1228,6 @@
       addi     rs, sp
       addi     re, sp
       addi     rc, sp
-      addi     r-1, sp
       addi     r0, st
       addi     ar0, st
       addi     dp, st
@@ -1273,7 +1241,6 @@
       addi     rs, st
       addi     re, st
       addi     rc, st
-      addi     r-1, st
       addi     r0, ie
       addi     ar0, ie
       addi     dp, ie
@@ -1287,7 +1254,6 @@
       addi     rs, ie
       addi     re, ie
       addi     rc, ie
-      addi     r-1, ie
       addi     r0, if
       addi     ar0, if
       addi     dp, if
@@ -1301,7 +1267,6 @@
       addi     rs, if
       addi     re, if
       addi     rc, if
-      addi     r-1, if
       addi     r0, iof
       addi     ar0, iof
       addi     dp, iof
@@ -1315,7 +1280,6 @@
       addi     rs, iof
       addi     re, iof
       addi     rc, iof
-      addi     r-1, iof
       addi     r0, rs
       addi     ar0, rs
       addi     dp, rs
@@ -1329,7 +1293,6 @@
       addi     rs, rs
       addi     re, rs
       addi     rc, rs
-      addi     r-1, rs
       addi     r0, re
       addi     ar0, re
       addi     dp, re
@@ -1343,7 +1306,6 @@
       addi     rs, re
       addi     re, re
       addi     rc, re
-      addi     r-1, re
       addi     r0, rc
       addi     ar0, rc
       addi     dp, rc
@@ -1357,7 +1319,6 @@
       addi     rs, rc
       addi     re, rc
       addi     rc, rc
-      addi     r-1, rc
       addi     @0x000000, r0
       addi     @0x000000, ar0
       addi     @0x000000, dp
@@ -1748,7 +1709,6 @@
       and      rs, r0
       and      re, r0
       and      rc, r0
-      and      r-1, r0
       and      r0, ar0
       and      ar0, ar0
       and      dp, ar0
@@ -1762,7 +1722,6 @@
       and      rs, ar0
       and      re, ar0
       and      rc, ar0
-      and      r-1, ar0
       and      r0, dp
       and      ar0, dp
       and      dp, dp
@@ -1776,7 +1735,6 @@
       and      rs, dp
       and      re, dp
       and      rc, dp
-      and      r-1, dp
       and      r0, ir0
       and      ar0, ir0
       and      dp, ir0
@@ -1790,7 +1748,6 @@
       and      rs, ir0
       and      re, ir0
       and      rc, ir0
-      and      r-1, ir0
       and      r0, bk
       and      ar0, bk
       and      dp, bk
@@ -1804,7 +1761,6 @@
       and      rs, bk
       and      re, bk
       and      rc, bk
-      and      r-1, bk
       and      r0, sp
       and      ar0, sp
       and      dp, sp
@@ -1818,7 +1774,6 @@
       and      rs, sp
       and      re, sp
       and      rc, sp
-      and      r-1, sp
       and      r0, st
       and      ar0, st
       and      dp, st
@@ -1832,7 +1787,6 @@
       and      rs, st
       and      re, st
       and      rc, st
-      and      r-1, st
       and      r0, ie
       and      ar0, ie
       and      dp, ie
@@ -1846,7 +1800,6 @@
       and      rs, ie
       and      re, ie
       and      rc, ie
-      and      r-1, ie
       and      r0, if
       and      ar0, if
       and      dp, if
@@ -1860,7 +1813,6 @@
       and      rs, if
       and      re, if
       and      rc, if
-      and      r-1, if
       and      r0, iof
       and      ar0, iof
       and      dp, iof
@@ -1874,7 +1826,6 @@
       and      rs, iof
       and      re, iof
       and      rc, iof
-      and      r-1, iof
       and      r0, rs
       and      ar0, rs
       and      dp, rs
@@ -1888,7 +1839,6 @@
       and      rs, rs
       and      re, rs
       and      rc, rs
-      and      r-1, rs
       and      r0, re
       and      ar0, re
       and      dp, re
@@ -1902,7 +1852,6 @@
       and      rs, re
       and      re, re
       and      rc, re
-      and      r-1, re
       and      r0, rc
       and      ar0, rc
       and      dp, rc
@@ -1916,7 +1865,6 @@
       and      rs, rc
       and      re, rc
       and      rc, rc
-      and      r-1, rc
       and      @0x000000, r0
       and      @0x000000, ar0
       and      @0x000000, dp
@@ -2294,7 +2242,6 @@
       andn     rs, r0
       andn     re, r0
       andn     rc, r0
-      andn     r-1, r0
       andn     r0, ar0
       andn     ar0, ar0
       andn     dp, ar0
@@ -2308,7 +2255,6 @@
       andn     rs, ar0
       andn     re, ar0
       andn     rc, ar0
-      andn     r-1, ar0
       andn     r0, dp
       andn     ar0, dp
       andn     dp, dp
@@ -2322,7 +2268,6 @@
       andn     rs, dp
       andn     re, dp
       andn     rc, dp
-      andn     r-1, dp
       andn     r0, ir0
       andn     ar0, ir0
       andn     dp, ir0
@@ -2336,7 +2281,6 @@
       andn     rs, ir0
       andn     re, ir0
       andn     rc, ir0
-      andn     r-1, ir0
       andn     r0, bk
       andn     ar0, bk
       andn     dp, bk
@@ -2350,7 +2294,6 @@
       andn     rs, bk
       andn     re, bk
       andn     rc, bk
-      andn     r-1, bk
       andn     r0, sp
       andn     ar0, sp
       andn     dp, sp
@@ -2364,7 +2307,6 @@
       andn     rs, sp
       andn     re, sp
       andn     rc, sp
-      andn     r-1, sp
       andn     r0, st
       andn     ar0, st
       andn     dp, st
@@ -2378,7 +2320,6 @@
       andn     rs, st
       andn     re, st
       andn     rc, st
-      andn     r-1, st
       andn     r0, ie
       andn     ar0, ie
       andn     dp, ie
@@ -2392,7 +2333,6 @@
       andn     rs, ie
       andn     re, ie
       andn     rc, ie
-      andn     r-1, ie
       andn     r0, if
       andn     ar0, if
       andn     dp, if
@@ -2406,7 +2346,6 @@
       andn     rs, if
       andn     re, if
       andn     rc, if
-      andn     r-1, if
       andn     r0, iof
       andn     ar0, iof
       andn     dp, iof
@@ -2420,7 +2359,6 @@
       andn     rs, iof
       andn     re, iof
       andn     rc, iof
-      andn     r-1, iof
       andn     r0, rs
       andn     ar0, rs
       andn     dp, rs
@@ -2434,7 +2372,6 @@
       andn     rs, rs
       andn     re, rs
       andn     rc, rs
-      andn     r-1, rs
       andn     r0, re
       andn     ar0, re
       andn     dp, re
@@ -2448,7 +2385,6 @@
       andn     rs, re
       andn     re, re
       andn     rc, re
-      andn     r-1, re
       andn     r0, rc
       andn     ar0, rc
       andn     dp, rc
@@ -2462,7 +2398,6 @@
       andn     rs, rc
       andn     re, rc
       andn     rc, rc
-      andn     r-1, rc
       andn     @0x000000, r0
       andn     @0x000000, ar0
       andn     @0x000000, dp
@@ -2840,7 +2775,6 @@
       ash      rs, r0
       ash      re, r0
       ash      rc, r0
-      ash      r-1, r0
       ash      r0, ar0
       ash      ar0, ar0
       ash      dp, ar0
@@ -2854,7 +2788,6 @@
       ash      rs, ar0
       ash      re, ar0
       ash      rc, ar0
-      ash      r-1, ar0
       ash      r0, dp
       ash      ar0, dp
       ash      dp, dp
@@ -2868,7 +2801,6 @@
       ash      rs, dp
       ash      re, dp
       ash      rc, dp
-      ash      r-1, dp
       ash      r0, ir0
       ash      ar0, ir0
       ash      dp, ir0
@@ -2882,7 +2814,6 @@
       ash      rs, ir0
       ash      re, ir0
       ash      rc, ir0
-      ash      r-1, ir0
       ash      r0, bk
       ash      ar0, bk
       ash      dp, bk
@@ -2896,7 +2827,6 @@
       ash      rs, bk
       ash      re, bk
       ash      rc, bk
-      ash      r-1, bk
       ash      r0, sp
       ash      ar0, sp
       ash      dp, sp
@@ -2910,7 +2840,6 @@
       ash      rs, sp
       ash      re, sp
       ash      rc, sp
-      ash      r-1, sp
       ash      r0, st
       ash      ar0, st
       ash      dp, st
@@ -2924,7 +2853,6 @@
       ash      rs, st
       ash      re, st
       ash      rc, st
-      ash      r-1, st
       ash      r0, ie
       ash      ar0, ie
       ash      dp, ie
@@ -2938,7 +2866,6 @@
       ash      rs, ie
       ash      re, ie
       ash      rc, ie
-      ash      r-1, ie
       ash      r0, if
       ash      ar0, if
       ash      dp, if
@@ -2952,7 +2879,6 @@
       ash      rs, if
       ash      re, if
       ash      rc, if
-      ash      r-1, if
       ash      r0, iof
       ash      ar0, iof
       ash      dp, iof
@@ -2966,7 +2892,6 @@
       ash      rs, iof
       ash      re, iof
       ash      rc, iof
-      ash      r-1, iof
       ash      r0, rs
       ash      ar0, rs
       ash      dp, rs
@@ -2980,7 +2905,6 @@
       ash      rs, rs
       ash      re, rs
       ash      rc, rs
-      ash      r-1, rs
       ash      r0, re
       ash      ar0, re
       ash      dp, re
@@ -2994,7 +2918,6 @@
       ash      rs, re
       ash      re, re
       ash      rc, re
-      ash      r-1, re
       ash      r0, rc
       ash      ar0, rc
       ash      dp, rc
@@ -3008,7 +2931,6 @@
       ash      rs, rc
       ash      re, rc
       ash      rc, rc
-      ash      r-1, rc
       ash      @0x000000, r0
       ash      @0x000000, ar0
       ash      @0x000000, dp
@@ -3428,7 +3350,6 @@
       cmpi     rs, r0
       cmpi     re, r0
       cmpi     rc, r0
-      cmpi     r-1, r0
       cmpi     r0, ar0
       cmpi     ar0, ar0
       cmpi     dp, ar0
@@ -3442,7 +3363,6 @@
       cmpi     rs, ar0
       cmpi     re, ar0
       cmpi     rc, ar0
-      cmpi     r-1, ar0
       cmpi     r0, dp
       cmpi     ar0, dp
       cmpi     dp, dp
@@ -3456,7 +3376,6 @@
       cmpi     rs, dp
       cmpi     re, dp
       cmpi     rc, dp
-      cmpi     r-1, dp
       cmpi     r0, ir0
       cmpi     ar0, ir0
       cmpi     dp, ir0
@@ -3470,7 +3389,6 @@
       cmpi     rs, ir0
       cmpi     re, ir0
       cmpi     rc, ir0
-      cmpi     r-1, ir0
       cmpi     r0, bk
       cmpi     ar0, bk
       cmpi     dp, bk
@@ -3484,7 +3402,6 @@
       cmpi     rs, bk
       cmpi     re, bk
       cmpi     rc, bk
-      cmpi     r-1, bk
       cmpi     r0, sp
       cmpi     ar0, sp
       cmpi     dp, sp
@@ -3498,7 +3415,6 @@
       cmpi     rs, sp
       cmpi     re, sp
       cmpi     rc, sp
-      cmpi     r-1, sp
       cmpi     r0, st
       cmpi     ar0, st
       cmpi     dp, st
@@ -3512,7 +3428,6 @@
       cmpi     rs, st
       cmpi     re, st
       cmpi     rc, st
-      cmpi     r-1, st
       cmpi     r0, ie
       cmpi     ar0, ie
       cmpi     dp, ie
@@ -3526,7 +3441,6 @@
       cmpi     rs, ie
       cmpi     re, ie
       cmpi     rc, ie
-      cmpi     r-1, ie
       cmpi     r0, if
       cmpi     ar0, if
       cmpi     dp, if
@@ -3540,7 +3454,6 @@
       cmpi     rs, if
       cmpi     re, if
       cmpi     rc, if
-      cmpi     r-1, if
       cmpi     r0, iof
       cmpi     ar0, iof
       cmpi     dp, iof
@@ -3554,7 +3467,6 @@
       cmpi     rs, iof
       cmpi     re, iof
       cmpi     rc, iof
-      cmpi     r-1, iof
       cmpi     r0, rs
       cmpi     ar0, rs
       cmpi     dp, rs
@@ -3568,7 +3480,6 @@
       cmpi     rs, rs
       cmpi     re, rs
       cmpi     rc, rs
-      cmpi     r-1, rs
       cmpi     r0, re
       cmpi     ar0, re
       cmpi     dp, re
@@ -3582,7 +3493,6 @@
       cmpi     rs, re
       cmpi     re, re
       cmpi     rc, re
-      cmpi     r-1, re
       cmpi     r0, rc
       cmpi     ar0, rc
       cmpi     dp, rc
@@ -3596,7 +3506,6 @@
       cmpi     rs, rc
       cmpi     re, rc
       cmpi     rc, rc
-      cmpi     r-1, rc
       cmpi     @0x000000, r0
       cmpi     @0x000000, ar0
       cmpi     @0x000000, dp
@@ -4364,7 +4273,6 @@
       float    rs, r0
       float    re, r0
       float    rc, r0
-      float    r-1, r0
       float    @0x000000, r0
       float    *+ar0(0), r0
       float    *+ar0, r0
@@ -4494,7 +4402,6 @@
       ldi      rs, r0
       ldi      re, r0
       ldi      rc, r0
-      ldi      r-1, r0
       ldi      r0, ar0
       ldi      ar0, ar0
       ldi      dp, ar0
@@ -4508,7 +4415,6 @@
       ldi      rs, ar0
       ldi      re, ar0
       ldi      rc, ar0
-      ldi      r-1, ar0
       ldi      r0, dp
       ldi      ar0, dp
       ldi      dp, dp
@@ -4522,7 +4428,6 @@
       ldi      rs, dp
       ldi      re, dp
       ldi      rc, dp
-      ldi      r-1, dp
       ldi      r0, ir0
       ldi      ar0, ir0
       ldi      dp, ir0
@@ -4536,7 +4441,6 @@
       ldi      rs, ir0
       ldi      re, ir0
       ldi      rc, ir0
-      ldi      r-1, ir0
       ldi      r0, bk
       ldi      ar0, bk
       ldi      dp, bk
@@ -4550,7 +4454,6 @@
       ldi      rs, bk
       ldi      re, bk
       ldi      rc, bk
-      ldi      r-1, bk
       ldi      r0, sp
       ldi      ar0, sp
       ldi      dp, sp
@@ -4564,7 +4467,6 @@
       ldi      rs, sp
       ldi      re, sp
       ldi      rc, sp
-      ldi      r-1, sp
       ldi      r0, st
       ldi      ar0, st
       ldi      dp, st
@@ -4578,7 +4480,6 @@
       ldi      rs, st
       ldi      re, st
       ldi      rc, st
-      ldi      r-1, st
       ldi      r0, ie
       ldi      ar0, ie
       ldi      dp, ie
@@ -4592,7 +4493,6 @@
       ldi      rs, ie
       ldi      re, ie
       ldi      rc, ie
-      ldi      r-1, ie
       ldi      r0, if
       ldi      ar0, if
       ldi      dp, if
@@ -4606,7 +4506,6 @@
       ldi      rs, if
       ldi      re, if
       ldi      rc, if
-      ldi      r-1, if
       ldi      r0, iof
       ldi      ar0, iof
       ldi      dp, iof
@@ -4620,7 +4519,6 @@
       ldi      rs, iof
       ldi      re, iof
       ldi      rc, iof
-      ldi      r-1, iof
       ldi      r0, rs
       ldi      ar0, rs
       ldi      dp, rs
@@ -4634,7 +4532,6 @@
       ldi      rs, rs
       ldi      re, rs
       ldi      rc, rs
-      ldi      r-1, rs
       ldi      r0, re
       ldi      ar0, re
       ldi      dp, re
@@ -4648,7 +4545,6 @@
       ldi      rs, re
       ldi      re, re
       ldi      rc, re
-      ldi      r-1, re
       ldi      r0, rc
       ldi      ar0, rc
       ldi      dp, rc
@@ -4662,7 +4558,6 @@
       ldi      rs, rc
       ldi      re, rc
       ldi      rc, rc
-      ldi      r-1, rc
       ldi      @0x000000, r0
       ldi      @0x000000, ar0
       ldi      @0x000000, dp
@@ -5432,7 +5327,6 @@
       lsh      rs, r0
       lsh      re, r0
       lsh      rc, r0
-      lsh      r-1, r0
       lsh      r0, ar0
       lsh      ar0, ar0
       lsh      dp, ar0
@@ -5446,7 +5340,6 @@
       lsh      rs, ar0
       lsh      re, ar0
       lsh      rc, ar0
-      lsh      r-1, ar0
       lsh      r0, dp
       lsh      ar0, dp
       lsh      dp, dp
@@ -5460,7 +5353,6 @@
       lsh      rs, dp
       lsh      re, dp
       lsh      rc, dp
-      lsh      r-1, dp
       lsh      r0, ir0
       lsh      ar0, ir0
       lsh      dp, ir0
@@ -5474,7 +5366,6 @@
       lsh      rs, ir0
       lsh      re, ir0
       lsh      rc, ir0
-      lsh      r-1, ir0
       lsh      r0, bk
       lsh      ar0, bk
       lsh      dp, bk
@@ -5488,7 +5379,6 @@
       lsh      rs, bk
       lsh      re, bk
       lsh      rc, bk
-      lsh      r-1, bk
       lsh      r0, sp
       lsh      ar0, sp
       lsh      dp, sp
@@ -5502,7 +5392,6 @@
       lsh      rs, sp
       lsh      re, sp
       lsh      rc, sp
-      lsh      r-1, sp
       lsh      r0, st
       lsh      ar0, st
       lsh      dp, st
@@ -5516,7 +5405,6 @@
       lsh      rs, st
       lsh      re, st
       lsh      rc, st
-      lsh      r-1, st
       lsh      r0, ie
       lsh      ar0, ie
       lsh      dp, ie
@@ -5530,7 +5418,6 @@
       lsh      rs, ie
       lsh      re, ie
       lsh      rc, ie
-      lsh      r-1, ie
       lsh      r0, if
       lsh      ar0, if
       lsh      dp, if
@@ -5544,7 +5431,6 @@
       lsh      rs, if
       lsh      re, if
       lsh      rc, if
-      lsh      r-1, if
       lsh      r0, iof
       lsh      ar0, iof
       lsh      dp, iof
@@ -5558,7 +5444,6 @@
       lsh      rs, iof
       lsh      re, iof
       lsh      rc, iof
-      lsh      r-1, iof
       lsh      r0, rs
       lsh      ar0, rs
       lsh      dp, rs
@@ -5572,7 +5457,6 @@
       lsh      rs, rs
       lsh      re, rs
       lsh      rc, rs
-      lsh      r-1, rs
       lsh      r0, re
       lsh      ar0, re
       lsh      dp, re
@@ -5586,7 +5470,6 @@
       lsh      rs, re
       lsh      re, re
       lsh      rc, re
-      lsh      r-1, re
       lsh      r0, rc
       lsh      ar0, rc
       lsh      dp, rc
@@ -5600,7 +5483,6 @@
       lsh      rs, rc
       lsh      re, rc
       lsh      rc, rc
-      lsh      r-1, rc
       lsh      @0x000000, r0
       lsh      @0x000000, ar0
       lsh      @0x000000, dp
@@ -6020,7 +5902,6 @@
       mpyi     rs, r0
       mpyi     re, r0
       mpyi     rc, r0
-      mpyi     r-1, r0
       mpyi     r0, ar0
       mpyi     ar0, ar0
       mpyi     dp, ar0
@@ -6034,7 +5915,6 @@
       mpyi     rs, ar0
       mpyi     re, ar0
       mpyi     rc, ar0
-      mpyi     r-1, ar0
       mpyi     r0, dp
       mpyi     ar0, dp
       mpyi     dp, dp
@@ -6048,7 +5928,6 @@
       mpyi     rs, dp
       mpyi     re, dp
       mpyi     rc, dp
-      mpyi     r-1, dp
       mpyi     r0, ir0
       mpyi     ar0, ir0
       mpyi     dp, ir0
@@ -6062,7 +5941,6 @@
       mpyi     rs, ir0
       mpyi     re, ir0
       mpyi     rc, ir0
-      mpyi     r-1, ir0
       mpyi     r0, bk
       mpyi     ar0, bk
       mpyi     dp, bk
@@ -6076,7 +5954,6 @@
       mpyi     rs, bk
       mpyi     re, bk
       mpyi     rc, bk
-      mpyi     r-1, bk
       mpyi     r0, sp
       mpyi     ar0, sp
       mpyi     dp, sp
@@ -6090,7 +5967,6 @@
       mpyi     rs, sp
       mpyi     re, sp
       mpyi     rc, sp
-      mpyi     r-1, sp
       mpyi     r0, st
       mpyi     ar0, st
       mpyi     dp, st
@@ -6104,7 +5980,6 @@
       mpyi     rs, st
       mpyi     re, st
       mpyi     rc, st
-      mpyi     r-1, st
       mpyi     r0, ie
       mpyi     ar0, ie
       mpyi     dp, ie
@@ -6118,7 +5993,6 @@
       mpyi     rs, ie
       mpyi     re, ie
       mpyi     rc, ie
-      mpyi     r-1, ie
       mpyi     r0, if
       mpyi     ar0, if
       mpyi     dp, if
@@ -6132,7 +6006,6 @@
       mpyi     rs, if
       mpyi     re, if
       mpyi     rc, if
-      mpyi     r-1, if
       mpyi     r0, iof
       mpyi     ar0, iof
       mpyi     dp, iof
@@ -6146,7 +6019,6 @@
       mpyi     rs, iof
       mpyi     re, iof
       mpyi     rc, iof
-      mpyi     r-1, iof
       mpyi     r0, rs
       mpyi     ar0, rs
       mpyi     dp, rs
@@ -6160,7 +6032,6 @@
       mpyi     rs, rs
       mpyi     re, rs
       mpyi     rc, rs
-      mpyi     r-1, rs
       mpyi     r0, re
       mpyi     ar0, re
       mpyi     dp, re
@@ -6174,7 +6045,6 @@
       mpyi     rs, re
       mpyi     re, re
       mpyi     rc, re
-      mpyi     r-1, re
       mpyi     r0, rc
       mpyi     ar0, rc
       mpyi     dp, rc
@@ -6188,7 +6058,6 @@
       mpyi     rs, rc
       mpyi     re, rc
       mpyi     rc, rc
-      mpyi     r-1, rc
       mpyi     @0x000000, r0
       mpyi     @0x000000, ar0
       mpyi     @0x000000, dp
@@ -6579,7 +6448,6 @@
       negb     rs, r0
       negb     re, r0
       negb     rc, r0
-      negb     r-1, r0
       negb     r0, ar0
       negb     ar0, ar0
       negb     dp, ar0
@@ -6593,7 +6461,6 @@
       negb     rs, ar0
       negb     re, ar0
       negb     rc, ar0
-      negb     r-1, ar0
       negb     r0, dp
       negb     ar0, dp
       negb     dp, dp
@@ -6607,7 +6474,6 @@
       negb     rs, dp
       negb     re, dp
       negb     rc, dp
-      negb     r-1, dp
       negb     r0, ir0
       negb     ar0, ir0
       negb     dp, ir0
@@ -6621,7 +6487,6 @@
       negb     rs, ir0
       negb     re, ir0
       negb     rc, ir0
-      negb     r-1, ir0
       negb     r0, bk
       negb     ar0, bk
       negb     dp, bk
@@ -6635,7 +6500,6 @@
       negb     rs, bk
       negb     re, bk
       negb     rc, bk
-      negb     r-1, bk
       negb     r0, sp
       negb     ar0, sp
       negb     dp, sp
@@ -6649,7 +6513,6 @@
       negb     rs, sp
       negb     re, sp
       negb     rc, sp
-      negb     r-1, sp
       negb     r0, st
       negb     ar0, st
       negb     dp, st
@@ -6663,7 +6526,6 @@
       negb     rs, st
       negb     re, st
       negb     rc, st
-      negb     r-1, st
       negb     r0, ie
       negb     ar0, ie
       negb     dp, ie
@@ -6677,7 +6539,6 @@
       negb     rs, ie
       negb     re, ie
       negb     rc, ie
-      negb     r-1, ie
       negb     r0, if
       negb     ar0, if
       negb     dp, if
@@ -6691,7 +6552,6 @@
       negb     rs, if
       negb     re, if
       negb     rc, if
-      negb     r-1, if
       negb     r0, iof
       negb     ar0, iof
       negb     dp, iof
@@ -6705,7 +6565,6 @@
       negb     rs, iof
       negb     re, iof
       negb     rc, iof
-      negb     r-1, iof
       negb     r0, rs
       negb     ar0, rs
       negb     dp, rs
@@ -6719,7 +6578,6 @@
       negb     rs, rs
       negb     re, rs
       negb     rc, rs
-      negb     r-1, rs
       negb     r0, re
       negb     ar0, re
       negb     dp, re
@@ -6733,7 +6591,6 @@
       negb     rs, re
       negb     re, re
       negb     rc, re
-      negb     r-1, re
       negb     r0, rc
       negb     ar0, rc
       negb     dp, rc
@@ -6747,7 +6604,6 @@
       negb     rs, rc
       negb     re, rc
       negb     rc, rc
-      negb     r-1, rc
       negb     @0x000000, r0
       negb     @0x000000, ar0
       negb     @0x000000, dp
@@ -7167,7 +7023,6 @@
       negi     rs, r0
       negi     re, r0
       negi     rc, r0
-      negi     r-1, r0
       negi     r0, ar0
       negi     ar0, ar0
       negi     dp, ar0
@@ -7181,7 +7036,6 @@
       negi     rs, ar0
       negi     re, ar0
       negi     rc, ar0
-      negi     r-1, ar0
       negi     r0, dp
       negi     ar0, dp
       negi     dp, dp
@@ -7195,7 +7049,6 @@
       negi     rs, dp
       negi     re, dp
       negi     rc, dp
-      negi     r-1, dp
       negi     r0, ir0
       negi     ar0, ir0
       negi     dp, ir0
@@ -7209,7 +7062,6 @@
       negi     rs, ir0
       negi     re, ir0
       negi     rc, ir0
-      negi     r-1, ir0
       negi     r0, bk
       negi     ar0, bk
       negi     dp, bk
@@ -7223,7 +7075,6 @@
       negi     rs, bk
       negi     re, bk
       negi     rc, bk
-      negi     r-1, bk
       negi     r0, sp
       negi     ar0, sp
       negi     dp, sp
@@ -7237,7 +7088,6 @@
       negi     rs, sp
       negi     re, sp
       negi     rc, sp
-      negi     r-1, sp
       negi     r0, st
       negi     ar0, st
       negi     dp, st
@@ -7251,7 +7101,6 @@
       negi     rs, st
       negi     re, st
       negi     rc, st
-      negi     r-1, st
       negi     r0, ie
       negi     ar0, ie
       negi     dp, ie
@@ -7265,7 +7114,6 @@
       negi     rs, ie
       negi     re, ie
       negi     rc, ie
-      negi     r-1, ie
       negi     r0, if
       negi     ar0, if
       negi     dp, if
@@ -7279,7 +7127,6 @@
       negi     rs, if
       negi     re, if
       negi     rc, if
-      negi     r-1, if
       negi     r0, iof
       negi     ar0, iof
       negi     dp, iof
@@ -7293,7 +7140,6 @@
       negi     rs, iof
       negi     re, iof
       negi     rc, iof
-      negi     r-1, iof
       negi     r0, rs
       negi     ar0, rs
       negi     dp, rs
@@ -7307,7 +7153,6 @@
       negi     rs, rs
       negi     re, rs
       negi     rc, rs
-      negi     r-1, rs
       negi     r0, re
       negi     ar0, re
       negi     dp, re
@@ -7321,7 +7166,6 @@
       negi     rs, re
       negi     re, re
       negi     rc, re
-      negi     r-1, re
       negi     r0, rc
       negi     ar0, rc
       negi     dp, rc
@@ -7335,7 +7179,6 @@
       negi     rs, rc
       negi     re, rc
       negi     rc, rc
-      negi     r-1, rc
       negi     @0x000000, r0
       negi     @0x000000, ar0
       negi     @0x000000, dp
@@ -7726,7 +7569,6 @@
       nop      rs
       nop      re
       nop      rc
-      nop      r-1
       nop      *+ar0(0)
       nop      *+ar0
       nop      *-ar0(0)
@@ -7795,7 +7637,6 @@
       not      rs, r0
       not      re, r0
       not      rc, r0
-      not      r-1, r0
       not      r0, ar0
       not      ar0, ar0
       not      dp, ar0
@@ -7809,7 +7650,6 @@
       not      rs, ar0
       not      re, ar0
       not      rc, ar0
-      not      r-1, ar0
       not      r0, dp
       not      ar0, dp
       not      dp, dp
@@ -7823,7 +7663,6 @@
       not      rs, dp
       not      re, dp
       not      rc, dp
-      not      r-1, dp
       not      r0, ir0
       not      ar0, ir0
       not      dp, ir0
@@ -7837,7 +7676,6 @@
       not      rs, ir0
       not      re, ir0
       not      rc, ir0
-      not      r-1, ir0
       not      r0, bk
       not      ar0, bk
       not      dp, bk
@@ -7851,7 +7689,6 @@
       not      rs, bk
       not      re, bk
       not      rc, bk
-      not      r-1, bk
       not      r0, sp
       not      ar0, sp
       not      dp, sp
@@ -7865,7 +7702,6 @@
       not      rs, sp
       not      re, sp
       not      rc, sp
-      not      r-1, sp
       not      r0, st
       not      ar0, st
       not      dp, st
@@ -7879,7 +7715,6 @@
       not      rs, st
       not      re, st
       not      rc, st
-      not      r-1, st
       not      r0, ie
       not      ar0, ie
       not      dp, ie
@@ -7893,7 +7728,6 @@
       not      rs, ie
       not      re, ie
       not      rc, ie
-      not      r-1, ie
       not      r0, if
       not      ar0, if
       not      dp, if
@@ -7907,7 +7741,6 @@
       not      rs, if
       not      re, if
       not      rc, if
-      not      r-1, if
       not      r0, iof
       not      ar0, iof
       not      dp, iof
@@ -7921,7 +7754,6 @@
       not      rs, iof
       not      re, iof
       not      rc, iof
-      not      r-1, iof
       not      r0, rs
       not      ar0, rs
       not      dp, rs
@@ -7935,7 +7767,6 @@
       not      rs, rs
       not      re, rs
       not      rc, rs
-      not      r-1, rs
       not      r0, re
       not      ar0, re
       not      dp, re
@@ -7949,7 +7780,6 @@
       not      rs, re
       not      re, re
       not      rc, re
-      not      r-1, re
       not      r0, rc
       not      ar0, rc
       not      dp, rc
@@ -7963,7 +7793,6 @@
       not      rs, rc
       not      re, rc
       not      rc, rc
-      not      r-1, rc
       not      @0x000000, r0
       not      @0x000000, ar0
       not      @0x000000, dp
@@ -8369,7 +8198,6 @@
       or       rs, r0
       or       re, r0
       or       rc, r0
-      or       r-1, r0
       or       r0, ar0
       or       ar0, ar0
       or       dp, ar0
@@ -8383,7 +8211,6 @@
       or       rs, ar0
       or       re, ar0
       or       rc, ar0
-      or       r-1, ar0
       or       r0, dp
       or       ar0, dp
       or       dp, dp
@@ -8397,7 +8224,6 @@
       or       rs, dp
       or       re, dp
       or       rc, dp
-      or       r-1, dp
       or       r0, ir0
       or       ar0, ir0
       or       dp, ir0
@@ -8411,7 +8237,6 @@
       or       rs, ir0
       or       re, ir0
       or       rc, ir0
-      or       r-1, ir0
       or       r0, bk
       or       ar0, bk
       or       dp, bk
@@ -8425,7 +8250,6 @@
       or       rs, bk
       or       re, bk
       or       rc, bk
-      or       r-1, bk
       or       r0, sp
       or       ar0, sp
       or       dp, sp
@@ -8439,7 +8263,6 @@
       or       rs, sp
       or       re, sp
       or       rc, sp
-      or       r-1, sp
       or       r0, st
       or       ar0, st
       or       dp, st
@@ -8453,7 +8276,6 @@
       or       rs, st
       or       re, st
       or       rc, st
-      or       r-1, st
       or       r0, ie
       or       ar0, ie
       or       dp, ie
@@ -8467,7 +8289,6 @@
       or       rs, ie
       or       re, ie
       or       rc, ie
-      or       r-1, ie
       or       r0, if
       or       ar0, if
       or       dp, if
@@ -8481,7 +8302,6 @@
       or       rs, if
       or       re, if
       or       rc, if
-      or       r-1, if
       or       r0, iof
       or       ar0, iof
       or       dp, iof
@@ -8495,7 +8315,6 @@
       or       rs, iof
       or       re, iof
       or       rc, iof
-      or       r-1, iof
       or       r0, rs
       or       ar0, rs
       or       dp, rs
@@ -8509,7 +8328,6 @@
       or       rs, rs
       or       re, rs
       or       rc, rs
-      or       r-1, rs
       or       r0, re
       or       ar0, re
       or       dp, re
@@ -8523,7 +8341,6 @@
       or       rs, re
       or       re, re
       or       rc, re
-      or       r-1, re
       or       r0, rc
       or       ar0, rc
       or       dp, rc
@@ -8537,7 +8354,6 @@
       or       rs, rc
       or       re, rc
       or       rc, rc
-      or       r-1, rc
       or       @0x000000, r0
       or       @0x000000, ar0
       or       @0x000000, dp
@@ -8998,7 +8814,6 @@
       rpts     rs
       rpts     re
       rpts     rc
-      rpts     r-1
       rpts     @0x000000
       rpts     *+ar0(0)
       rpts     *+ar0
@@ -9797,7 +9612,6 @@
       subb     rs, r0
       subb     re, r0
       subb     rc, r0
-      subb     r-1, r0
       subb     r0, ar0
       subb     ar0, ar0
       subb     dp, ar0
@@ -9811,7 +9625,6 @@
       subb     rs, ar0
       subb     re, ar0
       subb     rc, ar0
-      subb     r-1, ar0
       subb     r0, dp
       subb     ar0, dp
       subb     dp, dp
@@ -9825,7 +9638,6 @@
       subb     rs, dp
       subb     re, dp
       subb     rc, dp
-      subb     r-1, dp
       subb     r0, ir0
       subb     ar0, ir0
       subb     dp, ir0
@@ -9839,7 +9651,6 @@
       subb     rs, ir0
       subb     re, ir0
       subb     rc, ir0
-      subb     r-1, ir0
       subb     r0, bk
       subb     ar0, bk
       subb     dp, bk
@@ -9853,7 +9664,6 @@
       subb     rs, bk
       subb     re, bk
       subb     rc, bk
-      subb     r-1, bk
       subb     r0, sp
       subb     ar0, sp
       subb     dp, sp
@@ -9867,7 +9677,6 @@
       subb     rs, sp
       subb     re, sp
       subb     rc, sp
-      subb     r-1, sp
       subb     r0, st
       subb     ar0, st
       subb     dp, st
@@ -9881,7 +9690,6 @@
       subb     rs, st
       subb     re, st
       subb     rc, st
-      subb     r-1, st
       subb     r0, ie
       subb     ar0, ie
       subb     dp, ie
@@ -9895,7 +9703,6 @@
       subb     rs, ie
       subb     re, ie
       subb     rc, ie
-      subb     r-1, ie
       subb     r0, if
       subb     ar0, if
       subb     dp, if
@@ -9909,7 +9716,6 @@
       subb     rs, if
       subb     re, if
       subb     rc, if
-      subb     r-1, if
       subb     r0, iof
       subb     ar0, iof
       subb     dp, iof
@@ -9923,7 +9729,6 @@
       subb     rs, iof
       subb     re, iof
       subb     rc, iof
-      subb     r-1, iof
       subb     r0, rs
       subb     ar0, rs
       subb     dp, rs
@@ -9937,7 +9742,6 @@
       subb     rs, rs
       subb     re, rs
       subb     rc, rs
-      subb     r-1, rs
       subb     r0, re
       subb     ar0, re
       subb     dp, re
@@ -9951,7 +9755,6 @@
       subb     rs, re
       subb     re, re
       subb     rc, re
-      subb     r-1, re
       subb     r0, rc
       subb     ar0, rc
       subb     dp, rc
@@ -9965,7 +9768,6 @@
       subb     rs, rc
       subb     re, rc
       subb     rc, rc
-      subb     r-1, rc
       subb     @0x000000, r0
       subb     @0x000000, ar0
       subb     @0x000000, dp
@@ -10356,7 +10158,6 @@
       subc     rs, r0
       subc     re, r0
       subc     rc, r0
-      subc     r-1, r0
       subc     r0, ar0
       subc     ar0, ar0
       subc     dp, ar0
@@ -10370,7 +10171,6 @@
       subc     rs, ar0
       subc     re, ar0
       subc     rc, ar0
-      subc     r-1, ar0
       subc     r0, dp
       subc     ar0, dp
       subc     dp, dp
@@ -10384,7 +10184,6 @@
       subc     rs, dp
       subc     re, dp
       subc     rc, dp
-      subc     r-1, dp
       subc     r0, ir0
       subc     ar0, ir0
       subc     dp, ir0
@@ -10398,7 +10197,6 @@
       subc     rs, ir0
       subc     re, ir0
       subc     rc, ir0
-      subc     r-1, ir0
       subc     r0, bk
       subc     ar0, bk
       subc     dp, bk
@@ -10412,7 +10210,6 @@
       subc     rs, bk
       subc     re, bk
       subc     rc, bk
-      subc     r-1, bk
       subc     r0, sp
       subc     ar0, sp
       subc     dp, sp
@@ -10426,7 +10223,6 @@
       subc     rs, sp
       subc     re, sp
       subc     rc, sp
-      subc     r-1, sp
       subc     r0, st
       subc     ar0, st
       subc     dp, st
@@ -10440,7 +10236,6 @@
       subc     rs, st
       subc     re, st
       subc     rc, st
-      subc     r-1, st
       subc     r0, ie
       subc     ar0, ie
       subc     dp, ie
@@ -10454,7 +10249,6 @@
       subc     rs, ie
       subc     re, ie
       subc     rc, ie
-      subc     r-1, ie
       subc     r0, if
       subc     ar0, if
       subc     dp, if
@@ -10468,7 +10262,6 @@
       subc     rs, if
       subc     re, if
       subc     rc, if
-      subc     r-1, if
       subc     r0, iof
       subc     ar0, iof
       subc     dp, iof
@@ -10482,7 +10275,6 @@
       subc     rs, iof
       subc     re, iof
       subc     rc, iof
-      subc     r-1, iof
       subc     r0, rs
       subc     ar0, rs
       subc     dp, rs
@@ -10496,7 +10288,6 @@
       subc     rs, rs
       subc     re, rs
       subc     rc, rs
-      subc     r-1, rs
       subc     r0, re
       subc     ar0, re
       subc     dp, re
@@ -10510,7 +10301,6 @@
       subc     rs, re
       subc     re, re
       subc     rc, re
-      subc     r-1, re
       subc     r0, rc
       subc     ar0, rc
       subc     dp, rc
@@ -10524,7 +10314,6 @@
       subc     rs, rc
       subc     re, rc
       subc     rc, rc
-      subc     r-1, rc
       subc     @0x000000, r0
       subc     @0x000000, ar0
       subc     @0x000000, dp
@@ -10931,7 +10720,6 @@
       subi     rs, r0
       subi     re, r0
       subi     rc, r0
-      subi     r-1, r0
       subi     r0, ar0
       subi     ar0, ar0
       subi     dp, ar0
@@ -10945,7 +10733,6 @@
       subi     rs, ar0
       subi     re, ar0
       subi     rc, ar0
-      subi     r-1, ar0
       subi     r0, dp
       subi     ar0, dp
       subi     dp, dp
@@ -10959,7 +10746,6 @@
       subi     rs, dp
       subi     re, dp
       subi     rc, dp
-      subi     r-1, dp
       subi     r0, ir0
       subi     ar0, ir0
       subi     dp, ir0
@@ -10973,7 +10759,6 @@
       subi     rs, ir0
       subi     re, ir0
       subi     rc, ir0
-      subi     r-1, ir0
       subi     r0, bk
       subi     ar0, bk
       subi     dp, bk
@@ -10987,7 +10772,6 @@
       subi     rs, bk
       subi     re, bk
       subi     rc, bk
-      subi     r-1, bk
       subi     r0, sp
       subi     ar0, sp
       subi     dp, sp
@@ -11001,7 +10785,6 @@
       subi     rs, sp
       subi     re, sp
       subi     rc, sp
-      subi     r-1, sp
       subi     r0, st
       subi     ar0, st
       subi     dp, st
@@ -11015,7 +10798,6 @@
       subi     rs, st
       subi     re, st
       subi     rc, st
-      subi     r-1, st
       subi     r0, ie
       subi     ar0, ie
       subi     dp, ie
@@ -11029,7 +10811,6 @@
       subi     rs, ie
       subi     re, ie
       subi     rc, ie
-      subi     r-1, ie
       subi     r0, if
       subi     ar0, if
       subi     dp, if
@@ -11043,7 +10824,6 @@
       subi     rs, if
       subi     re, if
       subi     rc, if
-      subi     r-1, if
       subi     r0, iof
       subi     ar0, iof
       subi     dp, iof
@@ -11057,7 +10837,6 @@
       subi     rs, iof
       subi     re, iof
       subi     rc, iof
-      subi     r-1, iof
       subi     r0, rs
       subi     ar0, rs
       subi     dp, rs
@@ -11071,7 +10850,6 @@
       subi     rs, rs
       subi     re, rs
       subi     rc, rs
-      subi     r-1, rs
       subi     r0, re
       subi     ar0, re
       subi     dp, re
@@ -11085,7 +10863,6 @@
       subi     rs, re
       subi     re, re
       subi     rc, re
-      subi     r-1, re
       subi     r0, rc
       subi     ar0, rc
       subi     dp, rc
@@ -11099,7 +10876,6 @@
       subi     rs, rc
       subi     re, rc
       subi     rc, rc
-      subi     r-1, rc
       subi     @0x000000, r0
       subi     @0x000000, ar0
       subi     @0x000000, dp
@@ -11490,7 +11266,6 @@
       subrb    rs, r0
       subrb    re, r0
       subrb    rc, r0
-      subrb    r-1, r0
       subrb    r0, ar0
       subrb    ar0, ar0
       subrb    dp, ar0
@@ -11504,7 +11279,6 @@
       subrb    rs, ar0
       subrb    re, ar0
       subrb    rc, ar0
-      subrb    r-1, ar0
       subrb    r0, dp
       subrb    ar0, dp
       subrb    dp, dp
@@ -11518,7 +11292,6 @@
       subrb    rs, dp
       subrb    re, dp
       subrb    rc, dp
-      subrb    r-1, dp
       subrb    r0, ir0
       subrb    ar0, ir0
       subrb    dp, ir0
@@ -11532,7 +11305,6 @@
       subrb    rs, ir0
       subrb    re, ir0
       subrb    rc, ir0
-      subrb    r-1, ir0
       subrb    r0, bk
       subrb    ar0, bk
       subrb    dp, bk
@@ -11546,7 +11318,6 @@
       subrb    rs, bk
       subrb    re, bk
       subrb    rc, bk
-      subrb    r-1, bk
       subrb    r0, sp
       subrb    ar0, sp
       subrb    dp, sp
@@ -11560,7 +11331,6 @@
       subrb    rs, sp
       subrb    re, sp
       subrb    rc, sp
-      subrb    r-1, sp
       subrb    r0, st
       subrb    ar0, st
       subrb    dp, st
@@ -11574,7 +11344,6 @@
       subrb    rs, st
       subrb    re, st
       subrb    rc, st
-      subrb    r-1, st
       subrb    r0, ie
       subrb    ar0, ie
       subrb    dp, ie
@@ -11588,7 +11357,6 @@
       subrb    rs, ie
       subrb    re, ie
       subrb    rc, ie
-      subrb    r-1, ie
       subrb    r0, if
       subrb    ar0, if
       subrb    dp, if
@@ -11602,7 +11370,6 @@
       subrb    rs, if
       subrb    re, if
       subrb    rc, if
-      subrb    r-1, if
       subrb    r0, iof
       subrb    ar0, iof
       subrb    dp, iof
@@ -11616,7 +11383,6 @@
       subrb    rs, iof
       subrb    re, iof
       subrb    rc, iof
-      subrb    r-1, iof
       subrb    r0, rs
       subrb    ar0, rs
       subrb    dp, rs
@@ -11630,7 +11396,6 @@
       subrb    rs, rs
       subrb    re, rs
       subrb    rc, rs
-      subrb    r-1, rs
       subrb    r0, re
       subrb    ar0, re
       subrb    dp, re
@@ -11644,7 +11409,6 @@
       subrb    rs, re
       subrb    re, re
       subrb    rc, re
-      subrb    r-1, re
       subrb    r0, rc
       subrb    ar0, rc
       subrb    dp, rc
@@ -11658,7 +11422,6 @@
       subrb    rs, rc
       subrb    re, rc
       subrb    rc, rc
-      subrb    r-1, rc
       subrb    @0x000000, r0
       subrb    @0x000000, ar0
       subrb    @0x000000, dp
@@ -12078,7 +11841,6 @@
       subri    rs, r0
       subri    re, r0
       subri    rc, r0
-      subri    r-1, r0
       subri    r0, ar0
       subri    ar0, ar0
       subri    dp, ar0
@@ -12092,7 +11854,6 @@
       subri    rs, ar0
       subri    re, ar0
       subri    rc, ar0
-      subri    r-1, ar0
       subri    r0, dp
       subri    ar0, dp
       subri    dp, dp
@@ -12106,7 +11867,6 @@
       subri    rs, dp
       subri    re, dp
       subri    rc, dp
-      subri    r-1, dp
       subri    r0, ir0
       subri    ar0, ir0
       subri    dp, ir0
@@ -12120,7 +11880,6 @@
       subri    rs, ir0
       subri    re, ir0
       subri    rc, ir0
-      subri    r-1, ir0
       subri    r0, bk
       subri    ar0, bk
       subri    dp, bk
@@ -12134,7 +11893,6 @@
       subri    rs, bk
       subri    re, bk
       subri    rc, bk
-      subri    r-1, bk
       subri    r0, sp
       subri    ar0, sp
       subri    dp, sp
@@ -12148,7 +11906,6 @@
       subri    rs, sp
       subri    re, sp
       subri    rc, sp
-      subri    r-1, sp
       subri    r0, st
       subri    ar0, st
       subri    dp, st
@@ -12162,7 +11919,6 @@
       subri    rs, st
       subri    re, st
       subri    rc, st
-      subri    r-1, st
       subri    r0, ie
       subri    ar0, ie
       subri    dp, ie
@@ -12176,7 +11932,6 @@
       subri    rs, ie
       subri    re, ie
       subri    rc, ie
-      subri    r-1, ie
       subri    r0, if
       subri    ar0, if
       subri    dp, if
@@ -12190,7 +11945,6 @@
       subri    rs, if
       subri    re, if
       subri    rc, if
-      subri    r-1, if
       subri    r0, iof
       subri    ar0, iof
       subri    dp, iof
@@ -12204,7 +11958,6 @@
       subri    rs, iof
       subri    re, iof
       subri    rc, iof
-      subri    r-1, iof
       subri    r0, rs
       subri    ar0, rs
       subri    dp, rs
@@ -12218,7 +11971,6 @@
       subri    rs, rs
       subri    re, rs
       subri    rc, rs
-      subri    r-1, rs
       subri    r0, re
       subri    ar0, re
       subri    dp, re
@@ -12232,7 +11984,6 @@
       subri    rs, re
       subri    re, re
       subri    rc, re
-      subri    r-1, re
       subri    r0, rc
       subri    ar0, rc
       subri    dp, rc
@@ -12246,7 +11997,6 @@
       subri    rs, rc
       subri    re, rc
       subri    rc, rc
-      subri    r-1, rc
       subri    @0x000000, r0
       subri    @0x000000, ar0
       subri    @0x000000, dp
@@ -12637,7 +12387,6 @@
       tstb     rs, r0
       tstb     re, r0
       tstb     rc, r0
-      tstb     r-1, r0
       tstb     r0, ar0
       tstb     ar0, ar0
       tstb     dp, ar0
@@ -12651,7 +12400,6 @@
       tstb     rs, ar0
       tstb     re, ar0
       tstb     rc, ar0
-      tstb     r-1, ar0
       tstb     r0, dp
       tstb     ar0, dp
       tstb     dp, dp
@@ -12665,7 +12413,6 @@
       tstb     rs, dp
       tstb     re, dp
       tstb     rc, dp
-      tstb     r-1, dp
       tstb     r0, ir0
       tstb     ar0, ir0
       tstb     dp, ir0
@@ -12679,7 +12426,6 @@
       tstb     rs, ir0
       tstb     re, ir0
       tstb     rc, ir0
-      tstb     r-1, ir0
       tstb     r0, bk
       tstb     ar0, bk
       tstb     dp, bk
@@ -12693,7 +12439,6 @@
       tstb     rs, bk
       tstb     re, bk
       tstb     rc, bk
-      tstb     r-1, bk
       tstb     r0, sp
       tstb     ar0, sp
       tstb     dp, sp
@@ -12707,7 +12452,6 @@
       tstb     rs, sp
       tstb     re, sp
       tstb     rc, sp
-      tstb     r-1, sp
       tstb     r0, st
       tstb     ar0, st
       tstb     dp, st
@@ -12721,7 +12465,6 @@
       tstb     rs, st
       tstb     re, st
       tstb     rc, st
-      tstb     r-1, st
       tstb     r0, ie
       tstb     ar0, ie
       tstb     dp, ie
@@ -12735,7 +12478,6 @@
       tstb     rs, ie
       tstb     re, ie
       tstb     rc, ie
-      tstb     r-1, ie
       tstb     r0, if
       tstb     ar0, if
       tstb     dp, if
@@ -12749,7 +12491,6 @@
       tstb     rs, if
       tstb     re, if
       tstb     rc, if
-      tstb     r-1, if
       tstb     r0, iof
       tstb     ar0, iof
       tstb     dp, iof
@@ -12763,7 +12504,6 @@
       tstb     rs, iof
       tstb     re, iof
       tstb     rc, iof
-      tstb     r-1, iof
       tstb     r0, rs
       tstb     ar0, rs
       tstb     dp, rs
@@ -12777,7 +12517,6 @@
       tstb     rs, rs
       tstb     re, rs
       tstb     rc, rs
-      tstb     r-1, rs
       tstb     r0, re
       tstb     ar0, re
       tstb     dp, re
@@ -12791,7 +12530,6 @@
       tstb     rs, re
       tstb     re, re
       tstb     rc, re
-      tstb     r-1, re
       tstb     r0, rc
       tstb     ar0, rc
       tstb     dp, rc
@@ -12805,7 +12543,6 @@
       tstb     rs, rc
       tstb     re, rc
       tstb     rc, rc
-      tstb     r-1, rc
       tstb     @0x000000, r0
       tstb     @0x000000, ar0
       tstb     @0x000000, dp
@@ -13183,7 +12920,6 @@
       xor      rs, r0
       xor      re, r0
       xor      rc, r0
-      xor      r-1, r0
       xor      r0, ar0
       xor      ar0, ar0
       xor      dp, ar0
@@ -13197,7 +12933,6 @@
       xor      rs, ar0
       xor      re, ar0
       xor      rc, ar0
-      xor      r-1, ar0
       xor      r0, dp
       xor      ar0, dp
       xor      dp, dp
@@ -13211,7 +12946,6 @@
       xor      rs, dp
       xor      re, dp
       xor      rc, dp
-      xor      r-1, dp
       xor      r0, ir0
       xor      ar0, ir0
       xor      dp, ir0
@@ -13225,7 +12959,6 @@
       xor      rs, ir0
       xor      re, ir0
       xor      rc, ir0
-      xor      r-1, ir0
       xor      r0, bk
       xor      ar0, bk
       xor      dp, bk
@@ -13239,7 +12972,6 @@
       xor      rs, bk
       xor      re, bk
       xor      rc, bk
-      xor      r-1, bk
       xor      r0, sp
       xor      ar0, sp
       xor      dp, sp
@@ -13253,7 +12985,6 @@
       xor      rs, sp
       xor      re, sp
       xor      rc, sp
-      xor      r-1, sp
       xor      r0, st
       xor      ar0, st
       xor      dp, st
@@ -13267,7 +12998,6 @@
       xor      rs, st
       xor      re, st
       xor      rc, st
-      xor      r-1, st
       xor      r0, ie
       xor      ar0, ie
       xor      dp, ie
@@ -13281,7 +13011,6 @@
       xor      rs, ie
       xor      re, ie
       xor      rc, ie
-      xor      r-1, ie
       xor      r0, if
       xor      ar0, if
       xor      dp, if
@@ -13295,7 +13024,6 @@
       xor      rs, if
       xor      re, if
       xor      rc, if
-      xor      r-1, if
       xor      r0, iof
       xor      ar0, iof
       xor      dp, iof
@@ -13309,7 +13037,6 @@
       xor      rs, iof
       xor      re, iof
       xor      rc, iof
-      xor      r-1, iof
       xor      r0, rs
       xor      ar0, rs
       xor      dp, rs
@@ -13323,7 +13050,6 @@
       xor      rs, rs
       xor      re, rs
       xor      rc, rs
-      xor      r-1, rs
       xor      r0, re
       xor      ar0, re
       xor      dp, re
@@ -13337,7 +13063,6 @@
       xor      rs, re
       xor      re, re
       xor      rc, re
-      xor      r-1, re
       xor      r0, rc
       xor      ar0, rc
       xor      dp, rc
@@ -13351,7 +13076,6 @@
       xor      rs, rc
       xor      re, rc
       xor      rc, rc
-      xor      r-1, rc
       xor      @0x000000, r0
       xor      @0x000000, ar0
       xor      @0x000000, dp
@@ -155125,7 +154849,6 @@
       ldiu     rs, r0
       ldiu     re, r0
       ldiu     rc, r0
-      ldiu     r-1, r0
       ldiu     r0, ar0
       ldiu     ar0, ar0
       ldiu     dp, ar0
@@ -155139,7 +154862,6 @@
       ldiu     rs, ar0
       ldiu     re, ar0
       ldiu     rc, ar0
-      ldiu     r-1, ar0
       ldiu     r0, dp
       ldiu     ar0, dp
       ldiu     dp, dp
@@ -155153,7 +154875,6 @@
       ldiu     rs, dp
       ldiu     re, dp
       ldiu     rc, dp
-      ldiu     r-1, dp
       ldiu     r0, ir0
       ldiu     ar0, ir0
       ldiu     dp, ir0
@@ -155167,7 +154888,6 @@
       ldiu     rs, ir0
       ldiu     re, ir0
       ldiu     rc, ir0
-      ldiu     r-1, ir0
       ldiu     r0, bk
       ldiu     ar0, bk
       ldiu     dp, bk
@@ -155181,7 +154901,6 @@
       ldiu     rs, bk
       ldiu     re, bk
       ldiu     rc, bk
-      ldiu     r-1, bk
       ldiu     r0, sp
       ldiu     ar0, sp
       ldiu     dp, sp
@@ -155195,7 +154914,6 @@
       ldiu     rs, sp
       ldiu     re, sp
       ldiu     rc, sp
-      ldiu     r-1, sp
       ldiu     r0, st
       ldiu     ar0, st
       ldiu     dp, st
@@ -155209,7 +154927,6 @@
       ldiu     rs, st
       ldiu     re, st
       ldiu     rc, st
-      ldiu     r-1, st
       ldiu     r0, ie
       ldiu     ar0, ie
       ldiu     dp, ie
@@ -155223,7 +154940,6 @@
       ldiu     rs, ie
       ldiu     re, ie
       ldiu     rc, ie
-      ldiu     r-1, ie
       ldiu     r0, if
       ldiu     ar0, if
       ldiu     dp, if
@@ -155237,7 +154953,6 @@
       ldiu     rs, if
       ldiu     re, if
       ldiu     rc, if
-      ldiu     r-1, if
       ldiu     r0, iof
       ldiu     ar0, iof
       ldiu     dp, iof
@@ -155251,7 +154966,6 @@
       ldiu     rs, iof
       ldiu     re, iof
       ldiu     rc, iof
-      ldiu     r-1, iof
       ldiu     r0, rs
       ldiu     ar0, rs
       ldiu     dp, rs
@@ -155265,7 +154979,6 @@
       ldiu     rs, rs
       ldiu     re, rs
       ldiu     rc, rs
-      ldiu     r-1, rs
       ldiu     r0, re
       ldiu     ar0, re
       ldiu     dp, re
@@ -155279,7 +154992,6 @@
       ldiu     rs, re
       ldiu     re, re
       ldiu     rc, re
-      ldiu     r-1, re
       ldiu     r0, rc
       ldiu     ar0, rc
       ldiu     dp, rc
@@ -155293,7 +155005,6 @@
       ldiu     rs, rc
       ldiu     re, rc
       ldiu     rc, rc
-      ldiu     r-1, rc
       ldiu     @0x000000, r0
       ldiu     @0x000000, ar0
       ldiu     @0x000000, dp
@@ -155684,7 +155395,6 @@
       ldilo    rs, r0
       ldilo    re, r0
       ldilo    rc, r0
-      ldilo    r-1, r0
       ldilo    r0, ar0
       ldilo    ar0, ar0
       ldilo    dp, ar0
@@ -155698,7 +155408,6 @@
       ldilo    rs, ar0
       ldilo    re, ar0
       ldilo    rc, ar0
-      ldilo    r-1, ar0
       ldilo    r0, dp
       ldilo    ar0, dp
       ldilo    dp, dp
@@ -155712,7 +155421,6 @@
       ldilo    rs, dp
       ldilo    re, dp
       ldilo    rc, dp
-      ldilo    r-1, dp
       ldilo    r0, ir0
       ldilo    ar0, ir0
       ldilo    dp, ir0
@@ -155726,7 +155434,6 @@
       ldilo    rs, ir0
       ldilo    re, ir0
       ldilo    rc, ir0
-      ldilo    r-1, ir0
       ldilo    r0, bk
       ldilo    ar0, bk
       ldilo    dp, bk
@@ -155740,7 +155447,6 @@
       ldilo    rs, bk
       ldilo    re, bk
       ldilo    rc, bk
-      ldilo    r-1, bk
       ldilo    r0, sp
       ldilo    ar0, sp
       ldilo    dp, sp
@@ -155754,7 +155460,6 @@
       ldilo    rs, sp
       ldilo    re, sp
       ldilo    rc, sp
-      ldilo    r-1, sp
       ldilo    r0, st
       ldilo    ar0, st
       ldilo    dp, st
@@ -155768,7 +155473,6 @@
       ldilo    rs, st
       ldilo    re, st
       ldilo    rc, st
-      ldilo    r-1, st
       ldilo    r0, ie
       ldilo    ar0, ie
       ldilo    dp, ie
@@ -155782,7 +155486,6 @@
       ldilo    rs, ie
       ldilo    re, ie
       ldilo    rc, ie
-      ldilo    r-1, ie
       ldilo    r0, if
       ldilo    ar0, if
       ldilo    dp, if
@@ -155796,7 +155499,6 @@
       ldilo    rs, if
       ldilo    re, if
       ldilo    rc, if
-      ldilo    r-1, if
       ldilo    r0, iof
       ldilo    ar0, iof
       ldilo    dp, iof
@@ -155810,7 +155512,6 @@
       ldilo    rs, iof
       ldilo    re, iof
       ldilo    rc, iof
-      ldilo    r-1, iof
       ldilo    r0, rs
       ldilo    ar0, rs
       ldilo    dp, rs
@@ -155824,7 +155525,6 @@
       ldilo    rs, rs
       ldilo    re, rs
       ldilo    rc, rs
-      ldilo    r-1, rs
       ldilo    r0, re
       ldilo    ar0, re
       ldilo    dp, re
@@ -155838,7 +155538,6 @@
       ldilo    rs, re
       ldilo    re, re
       ldilo    rc, re
-      ldilo    r-1, re
       ldilo    r0, rc
       ldilo    ar0, rc
       ldilo    dp, rc
@@ -155852,7 +155551,6 @@
       ldilo    rs, rc
       ldilo    re, rc
       ldilo    rc, rc
-      ldilo    r-1, rc
       ldilo    @0x000000, r0
       ldilo    @0x000000, ar0
       ldilo    @0x000000, dp
@@ -156243,7 +155941,6 @@
       ldils    rs, r0
       ldils    re, r0
       ldils    rc, r0
-      ldils    r-1, r0
       ldils    r0, ar0
       ldils    ar0, ar0
       ldils    dp, ar0
@@ -156257,7 +155954,6 @@
       ldils    rs, ar0
       ldils    re, ar0
       ldils    rc, ar0
-      ldils    r-1, ar0
       ldils    r0, dp
       ldils    ar0, dp
       ldils    dp, dp
@@ -156271,7 +155967,6 @@
       ldils    rs, dp
       ldils    re, dp
       ldils    rc, dp
-      ldils    r-1, dp
       ldils    r0, ir0
       ldils    ar0, ir0
       ldils    dp, ir0
@@ -156285,7 +155980,6 @@
       ldils    rs, ir0
       ldils    re, ir0
       ldils    rc, ir0
-      ldils    r-1, ir0
       ldils    r0, bk
       ldils    ar0, bk
       ldils    dp, bk
@@ -156299,7 +155993,6 @@
       ldils    rs, bk
       ldils    re, bk
       ldils    rc, bk
-      ldils    r-1, bk
       ldils    r0, sp
       ldils    ar0, sp
       ldils    dp, sp
@@ -156313,7 +156006,6 @@
       ldils    rs, sp
       ldils    re, sp
       ldils    rc, sp
-      ldils    r-1, sp
       ldils    r0, st
       ldils    ar0, st
       ldils    dp, st
@@ -156327,7 +156019,6 @@
       ldils    rs, st
       ldils    re, st
       ldils    rc, st
-      ldils    r-1, st
       ldils    r0, ie
       ldils    ar0, ie
       ldils    dp, ie
@@ -156341,7 +156032,6 @@
       ldils    rs, ie
       ldils    re, ie
       ldils    rc, ie
-      ldils    r-1, ie
       ldils    r0, if
       ldils    ar0, if
       ldils    dp, if
@@ -156355,7 +156045,6 @@
       ldils    rs, if
       ldils    re, if
       ldils    rc, if
-      ldils    r-1, if
       ldils    r0, iof
       ldils    ar0, iof
       ldils    dp, iof
@@ -156369,7 +156058,6 @@
       ldils    rs, iof
       ldils    re, iof
       ldils    rc, iof
-      ldils    r-1, iof
       ldils    r0, rs
       ldils    ar0, rs
       ldils    dp, rs
@@ -156383,7 +156071,6 @@
       ldils    rs, rs
       ldils    re, rs
       ldils    rc, rs
-      ldils    r-1, rs
       ldils    r0, re
       ldils    ar0, re
       ldils    dp, re
@@ -156397,7 +156084,6 @@
       ldils    rs, re
       ldils    re, re
       ldils    rc, re
-      ldils    r-1, re
       ldils    r0, rc
       ldils    ar0, rc
       ldils    dp, rc
@@ -156411,7 +156097,6 @@
       ldils    rs, rc
       ldils    re, rc
       ldils    rc, rc
-      ldils    r-1, rc
       ldils    @0x000000, r0
       ldils    @0x000000, ar0
       ldils    @0x000000, dp
@@ -156802,7 +156487,6 @@
       ldihi    rs, r0
       ldihi    re, r0
       ldihi    rc, r0
-      ldihi    r-1, r0
       ldihi    r0, ar0
       ldihi    ar0, ar0
       ldihi    dp, ar0
@@ -156816,7 +156500,6 @@
       ldihi    rs, ar0
       ldihi    re, ar0
       ldihi    rc, ar0
-      ldihi    r-1, ar0
       ldihi    r0, dp
       ldihi    ar0, dp
       ldihi    dp, dp
@@ -156830,7 +156513,6 @@
       ldihi    rs, dp
       ldihi    re, dp
       ldihi    rc, dp
-      ldihi    r-1, dp
       ldihi    r0, ir0
       ldihi    ar0, ir0
       ldihi    dp, ir0
@@ -156844,7 +156526,6 @@
       ldihi    rs, ir0
       ldihi    re, ir0
       ldihi    rc, ir0
-      ldihi    r-1, ir0
       ldihi    r0, bk
       ldihi    ar0, bk
       ldihi    dp, bk
@@ -156858,7 +156539,6 @@
       ldihi    rs, bk
       ldihi    re, bk
       ldihi    rc, bk
-      ldihi    r-1, bk
       ldihi    r0, sp
       ldihi    ar0, sp
       ldihi    dp, sp
@@ -156872,7 +156552,6 @@
       ldihi    rs, sp
       ldihi    re, sp
       ldihi    rc, sp
-      ldihi    r-1, sp
       ldihi    r0, st
       ldihi    ar0, st
       ldihi    dp, st
@@ -156886,7 +156565,6 @@
       ldihi    rs, st
       ldihi    re, st
       ldihi    rc, st
-      ldihi    r-1, st
       ldihi    r0, ie
       ldihi    ar0, ie
       ldihi    dp, ie
@@ -156900,7 +156578,6 @@
       ldihi    rs, ie
       ldihi    re, ie
       ldihi    rc, ie
-      ldihi    r-1, ie
       ldihi    r0, if
       ldihi    ar0, if
       ldihi    dp, if
@@ -156914,7 +156591,6 @@
       ldihi    rs, if
       ldihi    re, if
       ldihi    rc, if
-      ldihi    r-1, if
       ldihi    r0, iof
       ldihi    ar0, iof
       ldihi    dp, iof
@@ -156928,7 +156604,6 @@
       ldihi    rs, iof
       ldihi    re, iof
       ldihi    rc, iof
-      ldihi    r-1, iof
       ldihi    r0, rs
       ldihi    ar0, rs
       ldihi    dp, rs
@@ -156942,7 +156617,6 @@
       ldihi    rs, rs
       ldihi    re, rs
       ldihi    rc, rs
-      ldihi    r-1, rs
       ldihi    r0, re
       ldihi    ar0, re
       ldihi    dp, re
@@ -156956,7 +156630,6 @@
       ldihi    rs, re
       ldihi    re, re
       ldihi    rc, re
-      ldihi    r-1, re
       ldihi    r0, rc
       ldihi    ar0, rc
       ldihi    dp, rc
@@ -156970,7 +156643,6 @@
       ldihi    rs, rc
       ldihi    re, rc
       ldihi    rc, rc
-      ldihi    r-1, rc
       ldihi    @0x000000, r0
       ldihi    @0x000000, ar0
       ldihi    @0x000000, dp
@@ -157361,7 +157033,6 @@
       ldihs    rs, r0
       ldihs    re, r0
       ldihs    rc, r0
-      ldihs    r-1, r0
       ldihs    r0, ar0
       ldihs    ar0, ar0
       ldihs    dp, ar0
@@ -157375,7 +157046,6 @@
       ldihs    rs, ar0
       ldihs    re, ar0
       ldihs    rc, ar0
-      ldihs    r-1, ar0
       ldihs    r0, dp
       ldihs    ar0, dp
       ldihs    dp, dp
@@ -157389,7 +157059,6 @@
       ldihs    rs, dp
       ldihs    re, dp
       ldihs    rc, dp
-      ldihs    r-1, dp
       ldihs    r0, ir0
       ldihs    ar0, ir0
       ldihs    dp, ir0
@@ -157403,7 +157072,6 @@
       ldihs    rs, ir0
       ldihs    re, ir0
       ldihs    rc, ir0
-      ldihs    r-1, ir0
       ldihs    r0, bk
       ldihs    ar0, bk
       ldihs    dp, bk
@@ -157417,7 +157085,6 @@
       ldihs    rs, bk
       ldihs    re, bk
       ldihs    rc, bk
-      ldihs    r-1, bk
       ldihs    r0, sp
       ldihs    ar0, sp
       ldihs    dp, sp
@@ -157431,7 +157098,6 @@
       ldihs    rs, sp
       ldihs    re, sp
       ldihs    rc, sp
-      ldihs    r-1, sp
       ldihs    r0, st
       ldihs    ar0, st
       ldihs    dp, st
@@ -157445,7 +157111,6 @@
       ldihs    rs, st
       ldihs    re, st
       ldihs    rc, st
-      ldihs    r-1, st
       ldihs    r0, ie
       ldihs    ar0, ie
       ldihs    dp, ie
@@ -157459,7 +157124,6 @@
       ldihs    rs, ie
       ldihs    re, ie
       ldihs    rc, ie
-      ldihs    r-1, ie
       ldihs    r0, if
       ldihs    ar0, if
       ldihs    dp, if
@@ -157473,7 +157137,6 @@
       ldihs    rs, if
       ldihs    re, if
       ldihs    rc, if
-      ldihs    r-1, if
       ldihs    r0, iof
       ldihs    ar0, iof
       ldihs    dp, iof
@@ -157487,7 +157150,6 @@
       ldihs    rs, iof
       ldihs    re, iof
       ldihs    rc, iof
-      ldihs    r-1, iof
       ldihs    r0, rs
       ldihs    ar0, rs
       ldihs    dp, rs
@@ -157501,7 +157163,6 @@
       ldihs    rs, rs
       ldihs    re, rs
       ldihs    rc, rs
-      ldihs    r-1, rs
       ldihs    r0, re
       ldihs    ar0, re
       ldihs    dp, re
@@ -157515,7 +157176,6 @@
       ldihs    rs, re
       ldihs    re, re
       ldihs    rc, re
-      ldihs    r-1, re
       ldihs    r0, rc
       ldihs    ar0, rc
       ldihs    dp, rc
@@ -157529,7 +157189,6 @@
       ldihs    rs, rc
       ldihs    re, rc
       ldihs    rc, rc
-      ldihs    r-1, rc
       ldihs    @0x000000, r0
       ldihs    @0x000000, ar0
       ldihs    @0x000000, dp
@@ -157920,7 +157579,6 @@
       ldieq    rs, r0
       ldieq    re, r0
       ldieq    rc, r0
-      ldieq    r-1, r0
       ldieq    r0, ar0
       ldieq    ar0, ar0
       ldieq    dp, ar0
@@ -157934,7 +157592,6 @@
       ldieq    rs, ar0
       ldieq    re, ar0
       ldieq    rc, ar0
-      ldieq    r-1, ar0
       ldieq    r0, dp
       ldieq    ar0, dp
       ldieq    dp, dp
@@ -157948,7 +157605,6 @@
       ldieq    rs, dp
       ldieq    re, dp
       ldieq    rc, dp
-      ldieq    r-1, dp
       ldieq    r0, ir0
       ldieq    ar0, ir0
       ldieq    dp, ir0
@@ -157962,7 +157618,6 @@
       ldieq    rs, ir0
       ldieq    re, ir0
       ldieq    rc, ir0
-      ldieq    r-1, ir0
       ldieq    r0, bk
       ldieq    ar0, bk
       ldieq    dp, bk
@@ -157976,7 +157631,6 @@
       ldieq    rs, bk
       ldieq    re, bk
       ldieq    rc, bk
-      ldieq    r-1, bk
       ldieq    r0, sp
       ldieq    ar0, sp
       ldieq    dp, sp
@@ -157990,7 +157644,6 @@
       ldieq    rs, sp
       ldieq    re, sp
       ldieq    rc, sp
-      ldieq    r-1, sp
       ldieq    r0, st
       ldieq    ar0, st
       ldieq    dp, st
@@ -158004,7 +157657,6 @@
       ldieq    rs, st
       ldieq    re, st
       ldieq    rc, st
-      ldieq    r-1, st
       ldieq    r0, ie
       ldieq    ar0, ie
       ldieq    dp, ie
@@ -158018,7 +157670,6 @@
       ldieq    rs, ie
       ldieq    re, ie
       ldieq    rc, ie
-      ldieq    r-1, ie
       ldieq    r0, if
       ldieq    ar0, if
       ldieq    dp, if
@@ -158032,7 +157683,6 @@
       ldieq    rs, if
       ldieq    re, if
       ldieq    rc, if
-      ldieq    r-1, if
       ldieq    r0, iof
       ldieq    ar0, iof
       ldieq    dp, iof
@@ -158046,7 +157696,6 @@
       ldieq    rs, iof
       ldieq    re, iof
       ldieq    rc, iof
-      ldieq    r-1, iof
       ldieq    r0, rs
       ldieq    ar0, rs
       ldieq    dp, rs
@@ -158060,7 +157709,6 @@
       ldieq    rs, rs
       ldieq    re, rs
       ldieq    rc, rs
-      ldieq    r-1, rs
       ldieq    r0, re
       ldieq    ar0, re
       ldieq    dp, re
@@ -158074,7 +157722,6 @@
       ldieq    rs, re
       ldieq    re, re
       ldieq    rc, re
-      ldieq    r-1, re
       ldieq    r0, rc
       ldieq    ar0, rc
       ldieq    dp, rc
@@ -158088,7 +157735,6 @@
       ldieq    rs, rc
       ldieq    re, rc
       ldieq    rc, rc
-      ldieq    r-1, rc
       ldieq    @0x000000, r0
       ldieq    @0x000000, ar0
       ldieq    @0x000000, dp
@@ -158479,7 +158125,6 @@
       ldine    rs, r0
       ldine    re, r0
       ldine    rc, r0
-      ldine    r-1, r0
       ldine    r0, ar0
       ldine    ar0, ar0
       ldine    dp, ar0
@@ -158493,7 +158138,6 @@
       ldine    rs, ar0
       ldine    re, ar0
       ldine    rc, ar0
-      ldine    r-1, ar0
       ldine    r0, dp
       ldine    ar0, dp
       ldine    dp, dp
@@ -158507,7 +158151,6 @@
       ldine    rs, dp
       ldine    re, dp
       ldine    rc, dp
-      ldine    r-1, dp
       ldine    r0, ir0
       ldine    ar0, ir0
       ldine    dp, ir0
@@ -158521,7 +158164,6 @@
       ldine    rs, ir0
       ldine    re, ir0
       ldine    rc, ir0
-      ldine    r-1, ir0
       ldine    r0, bk
       ldine    ar0, bk
       ldine    dp, bk
@@ -158535,7 +158177,6 @@
       ldine    rs, bk
       ldine    re, bk
       ldine    rc, bk
-      ldine    r-1, bk
       ldine    r0, sp
       ldine    ar0, sp
       ldine    dp, sp
@@ -158549,7 +158190,6 @@
       ldine    rs, sp
       ldine    re, sp
       ldine    rc, sp
-      ldine    r-1, sp
       ldine    r0, st
       ldine    ar0, st
       ldine    dp, st
@@ -158563,7 +158203,6 @@
       ldine    rs, st
       ldine    re, st
       ldine    rc, st
-      ldine    r-1, st
       ldine    r0, ie
       ldine    ar0, ie
       ldine    dp, ie
@@ -158577,7 +158216,6 @@
       ldine    rs, ie
       ldine    re, ie
       ldine    rc, ie
-      ldine    r-1, ie
       ldine    r0, if
       ldine    ar0, if
       ldine    dp, if
@@ -158591,7 +158229,6 @@
       ldine    rs, if
       ldine    re, if
       ldine    rc, if
-      ldine    r-1, if
       ldine    r0, iof
       ldine    ar0, iof
       ldine    dp, iof
@@ -158605,7 +158242,6 @@
       ldine    rs, iof
       ldine    re, iof
       ldine    rc, iof
-      ldine    r-1, iof
       ldine    r0, rs
       ldine    ar0, rs
       ldine    dp, rs
@@ -158619,7 +158255,6 @@
       ldine    rs, rs
       ldine    re, rs
       ldine    rc, rs
-      ldine    r-1, rs
       ldine    r0, re
       ldine    ar0, re
       ldine    dp, re
@@ -158633,7 +158268,6 @@
       ldine    rs, re
       ldine    re, re
       ldine    rc, re
-      ldine    r-1, re
       ldine    r0, rc
       ldine    ar0, rc
       ldine    dp, rc
@@ -158647,7 +158281,6 @@
       ldine    rs, rc
       ldine    re, rc
       ldine    rc, rc
-      ldine    r-1, rc
       ldine    @0x000000, r0
       ldine    @0x000000, ar0
       ldine    @0x000000, dp
@@ -159038,7 +158671,6 @@
       ldilt    rs, r0
       ldilt    re, r0
       ldilt    rc, r0
-      ldilt    r-1, r0
       ldilt    r0, ar0
       ldilt    ar0, ar0
       ldilt    dp, ar0
@@ -159052,7 +158684,6 @@
       ldilt    rs, ar0
       ldilt    re, ar0
       ldilt    rc, ar0
-      ldilt    r-1, ar0
       ldilt    r0, dp
       ldilt    ar0, dp
       ldilt    dp, dp
@@ -159066,7 +158697,6 @@
       ldilt    rs, dp
       ldilt    re, dp
       ldilt    rc, dp
-      ldilt    r-1, dp
       ldilt    r0, ir0
       ldilt    ar0, ir0
       ldilt    dp, ir0
@@ -159080,7 +158710,6 @@
       ldilt    rs, ir0
       ldilt    re, ir0
       ldilt    rc, ir0
-      ldilt    r-1, ir0
       ldilt    r0, bk
       ldilt    ar0, bk
       ldilt    dp, bk
@@ -159094,7 +158723,6 @@
       ldilt    rs, bk
       ldilt    re, bk
       ldilt    rc, bk
-      ldilt    r-1, bk
       ldilt    r0, sp
       ldilt    ar0, sp
       ldilt    dp, sp
@@ -159108,7 +158736,6 @@
       ldilt    rs, sp
       ldilt    re, sp
       ldilt    rc, sp
-      ldilt    r-1, sp
       ldilt    r0, st
       ldilt    ar0, st
       ldilt    dp, st
@@ -159122,7 +158749,6 @@
       ldilt    rs, st
       ldilt    re, st
       ldilt    rc, st
-      ldilt    r-1, st
       ldilt    r0, ie
       ldilt    ar0, ie
       ldilt    dp, ie
@@ -159136,7 +158762,6 @@
       ldilt    rs, ie
       ldilt    re, ie
       ldilt    rc, ie
-      ldilt    r-1, ie
       ldilt    r0, if
       ldilt    ar0, if
       ldilt    dp, if
@@ -159150,7 +158775,6 @@
       ldilt    rs, if
       ldilt    re, if
       ldilt    rc, if
-      ldilt    r-1, if
       ldilt    r0, iof
       ldilt    ar0, iof
       ldilt    dp, iof
@@ -159164,7 +158788,6 @@
       ldilt    rs, iof
       ldilt    re, iof
       ldilt    rc, iof
-      ldilt    r-1, iof
       ldilt    r0, rs
       ldilt    ar0, rs
       ldilt    dp, rs
@@ -159178,7 +158801,6 @@
       ldilt    rs, rs
       ldilt    re, rs
       ldilt    rc, rs
-      ldilt    r-1, rs
       ldilt    r0, re
       ldilt    ar0, re
       ldilt    dp, re
@@ -159192,7 +158814,6 @@
       ldilt    rs, re
       ldilt    re, re
       ldilt    rc, re
-      ldilt    r-1, re
       ldilt    r0, rc
       ldilt    ar0, rc
       ldilt    dp, rc
@@ -159206,7 +158827,6 @@
       ldilt    rs, rc
       ldilt    re, rc
       ldilt    rc, rc
-      ldilt    r-1, rc
       ldilt    @0x000000, r0
       ldilt    @0x000000, ar0
       ldilt    @0x000000, dp
@@ -159597,7 +159217,6 @@
       ldile    rs, r0
       ldile    re, r0
       ldile    rc, r0
-      ldile    r-1, r0
       ldile    r0, ar0
       ldile    ar0, ar0
       ldile    dp, ar0
@@ -159611,7 +159230,6 @@
       ldile    rs, ar0
       ldile    re, ar0
       ldile    rc, ar0
-      ldile    r-1, ar0
       ldile    r0, dp
       ldile    ar0, dp
       ldile    dp, dp
@@ -159625,7 +159243,6 @@
       ldile    rs, dp
       ldile    re, dp
       ldile    rc, dp
-      ldile    r-1, dp
       ldile    r0, ir0
       ldile    ar0, ir0
       ldile    dp, ir0
@@ -159639,7 +159256,6 @@
       ldile    rs, ir0
       ldile    re, ir0
       ldile    rc, ir0
-      ldile    r-1, ir0
       ldile    r0, bk
       ldile    ar0, bk
       ldile    dp, bk
@@ -159653,7 +159269,6 @@
       ldile    rs, bk
       ldile    re, bk
       ldile    rc, bk
-      ldile    r-1, bk
       ldile    r0, sp
       ldile    ar0, sp
       ldile    dp, sp
@@ -159667,7 +159282,6 @@
       ldile    rs, sp
       ldile    re, sp
       ldile    rc, sp
-      ldile    r-1, sp
       ldile    r0, st
       ldile    ar0, st
       ldile    dp, st
@@ -159681,7 +159295,6 @@
       ldile    rs, st
       ldile    re, st
       ldile    rc, st
-      ldile    r-1, st
       ldile    r0, ie
       ldile    ar0, ie
       ldile    dp, ie
@@ -159695,7 +159308,6 @@
       ldile    rs, ie
       ldile    re, ie
       ldile    rc, ie
-      ldile    r-1, ie
       ldile    r0, if
       ldile    ar0, if
       ldile    dp, if
@@ -159709,7 +159321,6 @@
       ldile    rs, if
       ldile    re, if
       ldile    rc, if
-      ldile    r-1, if
       ldile    r0, iof
       ldile    ar0, iof
       ldile    dp, iof
@@ -159723,7 +159334,6 @@
       ldile    rs, iof
       ldile    re, iof
       ldile    rc, iof
-      ldile    r-1, iof
       ldile    r0, rs
       ldile    ar0, rs
       ldile    dp, rs
@@ -159737,7 +159347,6 @@
       ldile    rs, rs
       ldile    re, rs
       ldile    rc, rs
-      ldile    r-1, rs
       ldile    r0, re
       ldile    ar0, re
       ldile    dp, re
@@ -159751,7 +159360,6 @@
       ldile    rs, re
       ldile    re, re
       ldile    rc, re
-      ldile    r-1, re
       ldile    r0, rc
       ldile    ar0, rc
       ldile    dp, rc
@@ -159765,7 +159373,6 @@
       ldile    rs, rc
       ldile    re, rc
       ldile    rc, rc
-      ldile    r-1, rc
       ldile    @0x000000, r0
       ldile    @0x000000, ar0
       ldile    @0x000000, dp
@@ -160156,7 +159763,6 @@
       ldigt    rs, r0
       ldigt    re, r0
       ldigt    rc, r0
-      ldigt    r-1, r0
       ldigt    r0, ar0
       ldigt    ar0, ar0
       ldigt    dp, ar0
@@ -160170,7 +159776,6 @@
       ldigt    rs, ar0
       ldigt    re, ar0
       ldigt    rc, ar0
-      ldigt    r-1, ar0
       ldigt    r0, dp
       ldigt    ar0, dp
       ldigt    dp, dp
@@ -160184,7 +159789,6 @@
       ldigt    rs, dp
       ldigt    re, dp
       ldigt    rc, dp
-      ldigt    r-1, dp
       ldigt    r0, ir0
       ldigt    ar0, ir0
       ldigt    dp, ir0
@@ -160198,7 +159802,6 @@
       ldigt    rs, ir0
       ldigt    re, ir0
       ldigt    rc, ir0
-      ldigt    r-1, ir0
       ldigt    r0, bk
       ldigt    ar0, bk
       ldigt    dp, bk
@@ -160212,7 +159815,6 @@
       ldigt    rs, bk
       ldigt    re, bk
       ldigt    rc, bk
-      ldigt    r-1, bk
       ldigt    r0, sp
       ldigt    ar0, sp
       ldigt    dp, sp
@@ -160226,7 +159828,6 @@
       ldigt    rs, sp
       ldigt    re, sp
       ldigt    rc, sp
-      ldigt    r-1, sp
       ldigt    r0, st
       ldigt    ar0, st
       ldigt    dp, st
@@ -160240,7 +159841,6 @@
       ldigt    rs, st
       ldigt    re, st
       ldigt    rc, st
-      ldigt    r-1, st
       ldigt    r0, ie
       ldigt    ar0, ie
       ldigt    dp, ie
@@ -160254,7 +159854,6 @@
       ldigt    rs, ie
       ldigt    re, ie
       ldigt    rc, ie
-      ldigt    r-1, ie
       ldigt    r0, if
       ldigt    ar0, if
       ldigt    dp, if
@@ -160268,7 +159867,6 @@
       ldigt    rs, if
       ldigt    re, if
       ldigt    rc, if
-      ldigt    r-1, if
       ldigt    r0, iof
       ldigt    ar0, iof
       ldigt    dp, iof
@@ -160282,7 +159880,6 @@
       ldigt    rs, iof
       ldigt    re, iof
       ldigt    rc, iof
-      ldigt    r-1, iof
       ldigt    r0, rs
       ldigt    ar0, rs
       ldigt    dp, rs
@@ -160296,7 +159893,6 @@
       ldigt    rs, rs
       ldigt    re, rs
       ldigt    rc, rs
-      ldigt    r-1, rs
       ldigt    r0, re
       ldigt    ar0, re
       ldigt    dp, re
@@ -160310,7 +159906,6 @@
       ldigt    rs, re
       ldigt    re, re
       ldigt    rc, re
-      ldigt    r-1, re
       ldigt    r0, rc
       ldigt    ar0, rc
       ldigt    dp, rc
@@ -160324,7 +159919,6 @@
       ldigt    rs, rc
       ldigt    re, rc
       ldigt    rc, rc
-      ldigt    r-1, rc
       ldigt    @0x000000, r0
       ldigt    @0x000000, ar0
       ldigt    @0x000000, dp
@@ -160715,7 +160309,6 @@
       ldige    rs, r0
       ldige    re, r0
       ldige    rc, r0
-      ldige    r-1, r0
       ldige    r0, ar0
       ldige    ar0, ar0
       ldige    dp, ar0
@@ -160729,7 +160322,6 @@
       ldige    rs, ar0
       ldige    re, ar0
       ldige    rc, ar0
-      ldige    r-1, ar0
       ldige    r0, dp
       ldige    ar0, dp
       ldige    dp, dp
@@ -160743,7 +160335,6 @@
       ldige    rs, dp
       ldige    re, dp
       ldige    rc, dp
-      ldige    r-1, dp
       ldige    r0, ir0
       ldige    ar0, ir0
       ldige    dp, ir0
@@ -160757,7 +160348,6 @@
       ldige    rs, ir0
       ldige    re, ir0
       ldige    rc, ir0
-      ldige    r-1, ir0
       ldige    r0, bk
       ldige    ar0, bk
       ldige    dp, bk
@@ -160771,7 +160361,6 @@
       ldige    rs, bk
       ldige    re, bk
       ldige    rc, bk
-      ldige    r-1, bk
       ldige    r0, sp
       ldige    ar0, sp
       ldige    dp, sp
@@ -160785,7 +160374,6 @@
       ldige    rs, sp
       ldige    re, sp
       ldige    rc, sp
-      ldige    r-1, sp
       ldige    r0, st
       ldige    ar0, st
       ldige    dp, st
@@ -160799,7 +160387,6 @@
       ldige    rs, st
       ldige    re, st
       ldige    rc, st
-      ldige    r-1, st
       ldige    r0, ie
       ldige    ar0, ie
       ldige    dp, ie
@@ -160813,7 +160400,6 @@
       ldige    rs, ie
       ldige    re, ie
       ldige    rc, ie
-      ldige    r-1, ie
       ldige    r0, if
       ldige    ar0, if
       ldige    dp, if
@@ -160827,7 +160413,6 @@
       ldige    rs, if
       ldige    re, if
       ldige    rc, if
-      ldige    r-1, if
       ldige    r0, iof
       ldige    ar0, iof
       ldige    dp, iof
@@ -160841,7 +160426,6 @@
       ldige    rs, iof
       ldige    re, iof
       ldige    rc, iof
-      ldige    r-1, iof
       ldige    r0, rs
       ldige    ar0, rs
       ldige    dp, rs
@@ -160855,7 +160439,6 @@
       ldige    rs, rs
       ldige    re, rs
       ldige    rc, rs
-      ldige    r-1, rs
       ldige    r0, re
       ldige    ar0, re
       ldige    dp, re
@@ -160869,7 +160452,6 @@
       ldige    rs, re
       ldige    re, re
       ldige    rc, re
-      ldige    r-1, re
       ldige    r0, rc
       ldige    ar0, rc
       ldige    dp, rc
@@ -160883,7 +160465,6 @@
       ldige    rs, rc
       ldige    re, rc
       ldige    rc, rc
-      ldige    r-1, rc
       ldige    @0x000000, r0
       ldige    @0x000000, ar0
       ldige    @0x000000, dp
@@ -161274,7 +160855,6 @@
       ldinv    rs, r0
       ldinv    re, r0
       ldinv    rc, r0
-      ldinv    r-1, r0
       ldinv    r0, ar0
       ldinv    ar0, ar0
       ldinv    dp, ar0
@@ -161288,7 +160868,6 @@
       ldinv    rs, ar0
       ldinv    re, ar0
       ldinv    rc, ar0
-      ldinv    r-1, ar0
       ldinv    r0, dp
       ldinv    ar0, dp
       ldinv    dp, dp
@@ -161302,7 +160881,6 @@
       ldinv    rs, dp
       ldinv    re, dp
       ldinv    rc, dp
-      ldinv    r-1, dp
       ldinv    r0, ir0
       ldinv    ar0, ir0
       ldinv    dp, ir0
@@ -161316,7 +160894,6 @@
       ldinv    rs, ir0
       ldinv    re, ir0
       ldinv    rc, ir0
-      ldinv    r-1, ir0
       ldinv    r0, bk
       ldinv    ar0, bk
       ldinv    dp, bk
@@ -161330,7 +160907,6 @@
       ldinv    rs, bk
       ldinv    re, bk
       ldinv    rc, bk
-      ldinv    r-1, bk
       ldinv    r0, sp
       ldinv    ar0, sp
       ldinv    dp, sp
@@ -161344,7 +160920,6 @@
       ldinv    rs, sp
       ldinv    re, sp
       ldinv    rc, sp
-      ldinv    r-1, sp
       ldinv    r0, st
       ldinv    ar0, st
       ldinv    dp, st
@@ -161358,7 +160933,6 @@
       ldinv    rs, st
       ldinv    re, st
       ldinv    rc, st
-      ldinv    r-1, st
       ldinv    r0, ie
       ldinv    ar0, ie
       ldinv    dp, ie
@@ -161372,7 +160946,6 @@
       ldinv    rs, ie
       ldinv    re, ie
       ldinv    rc, ie
-      ldinv    r-1, ie
       ldinv    r0, if
       ldinv    ar0, if
       ldinv    dp, if
@@ -161386,7 +160959,6 @@
       ldinv    rs, if
       ldinv    re, if
       ldinv    rc, if
-      ldinv    r-1, if
       ldinv    r0, iof
       ldinv    ar0, iof
       ldinv    dp, iof
@@ -161400,7 +160972,6 @@
       ldinv    rs, iof
       ldinv    re, iof
       ldinv    rc, iof
-      ldinv    r-1, iof
       ldinv    r0, rs
       ldinv    ar0, rs
       ldinv    dp, rs
@@ -161414,7 +160985,6 @@
       ldinv    rs, rs
       ldinv    re, rs
       ldinv    rc, rs
-      ldinv    r-1, rs
       ldinv    r0, re
       ldinv    ar0, re
       ldinv    dp, re
@@ -161428,7 +160998,6 @@
       ldinv    rs, re
       ldinv    re, re
       ldinv    rc, re
-      ldinv    r-1, re
       ldinv    r0, rc
       ldinv    ar0, rc
       ldinv    dp, rc
@@ -161442,7 +161011,6 @@
       ldinv    rs, rc
       ldinv    re, rc
       ldinv    rc, rc
-      ldinv    r-1, rc
       ldinv    @0x000000, r0
       ldinv    @0x000000, ar0
       ldinv    @0x000000, dp
@@ -161833,7 +161401,6 @@
       ldiv     rs, r0
       ldiv     re, r0
       ldiv     rc, r0
-      ldiv     r-1, r0
       ldiv     r0, ar0
       ldiv     ar0, ar0
       ldiv     dp, ar0
@@ -161847,7 +161414,6 @@
       ldiv     rs, ar0
       ldiv     re, ar0
       ldiv     rc, ar0
-      ldiv     r-1, ar0
       ldiv     r0, dp
       ldiv     ar0, dp
       ldiv     dp, dp
@@ -161861,7 +161427,6 @@
       ldiv     rs, dp
       ldiv     re, dp
       ldiv     rc, dp
-      ldiv     r-1, dp
       ldiv     r0, ir0
       ldiv     ar0, ir0
       ldiv     dp, ir0
@@ -161875,7 +161440,6 @@
       ldiv     rs, ir0
       ldiv     re, ir0
       ldiv     rc, ir0
-      ldiv     r-1, ir0
       ldiv     r0, bk
       ldiv     ar0, bk
       ldiv     dp, bk
@@ -161889,7 +161453,6 @@
       ldiv     rs, bk
       ldiv     re, bk
       ldiv     rc, bk
-      ldiv     r-1, bk
       ldiv     r0, sp
       ldiv     ar0, sp
       ldiv     dp, sp
@@ -161903,7 +161466,6 @@
       ldiv     rs, sp
       ldiv     re, sp
       ldiv     rc, sp
-      ldiv     r-1, sp
       ldiv     r0, st
       ldiv     ar0, st
       ldiv     dp, st
@@ -161917,7 +161479,6 @@
       ldiv     rs, st
       ldiv     re, st
       ldiv     rc, st
-      ldiv     r-1, st
       ldiv     r0, ie
       ldiv     ar0, ie
       ldiv     dp, ie
@@ -161931,7 +161492,6 @@
       ldiv     rs, ie
       ldiv     re, ie
       ldiv     rc, ie
-      ldiv     r-1, ie
       ldiv     r0, if
       ldiv     ar0, if
       ldiv     dp, if
@@ -161945,7 +161505,6 @@
       ldiv     rs, if
       ldiv     re, if
       ldiv     rc, if
-      ldiv     r-1, if
       ldiv     r0, iof
       ldiv     ar0, iof
       ldiv     dp, iof
@@ -161959,7 +161518,6 @@
       ldiv     rs, iof
       ldiv     re, iof
       ldiv     rc, iof
-      ldiv     r-1, iof
       ldiv     r0, rs
       ldiv     ar0, rs
       ldiv     dp, rs
@@ -161973,7 +161531,6 @@
       ldiv     rs, rs
       ldiv     re, rs
       ldiv     rc, rs
-      ldiv     r-1, rs
       ldiv     r0, re
       ldiv     ar0, re
       ldiv     dp, re
@@ -161987,7 +161544,6 @@
       ldiv     rs, re
       ldiv     re, re
       ldiv     rc, re
-      ldiv     r-1, re
       ldiv     r0, rc
       ldiv     ar0, rc
       ldiv     dp, rc
@@ -162001,7 +161557,6 @@
       ldiv     rs, rc
       ldiv     re, rc
       ldiv     rc, rc
-      ldiv     r-1, rc
       ldiv     @0x000000, r0
       ldiv     @0x000000, ar0
       ldiv     @0x000000, dp
@@ -162392,7 +161947,6 @@
       ldinuf   rs, r0
       ldinuf   re, r0
       ldinuf   rc, r0
-      ldinuf   r-1, r0
       ldinuf   r0, ar0
       ldinuf   ar0, ar0
       ldinuf   dp, ar0
@@ -162406,7 +161960,6 @@
       ldinuf   rs, ar0
       ldinuf   re, ar0
       ldinuf   rc, ar0
-      ldinuf   r-1, ar0
       ldinuf   r0, dp
       ldinuf   ar0, dp
       ldinuf   dp, dp
@@ -162420,7 +161973,6 @@
       ldinuf   rs, dp
       ldinuf   re, dp
       ldinuf   rc, dp
-      ldinuf   r-1, dp
       ldinuf   r0, ir0
       ldinuf   ar0, ir0
       ldinuf   dp, ir0
@@ -162434,7 +161986,6 @@
       ldinuf   rs, ir0
       ldinuf   re, ir0
       ldinuf   rc, ir0
-      ldinuf   r-1, ir0
       ldinuf   r0, bk
       ldinuf   ar0, bk
       ldinuf   dp, bk
@@ -162448,7 +161999,6 @@
       ldinuf   rs, bk
       ldinuf   re, bk
       ldinuf   rc, bk
-      ldinuf   r-1, bk
       ldinuf   r0, sp
       ldinuf   ar0, sp
       ldinuf   dp, sp
@@ -162462,7 +162012,6 @@
       ldinuf   rs, sp
       ldinuf   re, sp
       ldinuf   rc, sp
-      ldinuf   r-1, sp
       ldinuf   r0, st
       ldinuf   ar0, st
       ldinuf   dp, st
@@ -162476,7 +162025,6 @@
       ldinuf   rs, st
       ldinuf   re, st
       ldinuf   rc, st
-      ldinuf   r-1, st
       ldinuf   r0, ie
       ldinuf   ar0, ie
       ldinuf   dp, ie
@@ -162490,7 +162038,6 @@
       ldinuf   rs, ie
       ldinuf   re, ie
       ldinuf   rc, ie
-      ldinuf   r-1, ie
       ldinuf   r0, if
       ldinuf   ar0, if
       ldinuf   dp, if
@@ -162504,7 +162051,6 @@
       ldinuf   rs, if
       ldinuf   re, if
       ldinuf   rc, if
-      ldinuf   r-1, if
       ldinuf   r0, iof
       ldinuf   ar0, iof
       ldinuf   dp, iof
@@ -162518,7 +162064,6 @@
       ldinuf   rs, iof
       ldinuf   re, iof
       ldinuf   rc, iof
-      ldinuf   r-1, iof
       ldinuf   r0, rs
       ldinuf   ar0, rs
       ldinuf   dp, rs
@@ -162532,7 +162077,6 @@
       ldinuf   rs, rs
       ldinuf   re, rs
       ldinuf   rc, rs
-      ldinuf   r-1, rs
       ldinuf   r0, re
       ldinuf   ar0, re
       ldinuf   dp, re
@@ -162546,7 +162090,6 @@
       ldinuf   rs, re
       ldinuf   re, re
       ldinuf   rc, re
-      ldinuf   r-1, re
       ldinuf   r0, rc
       ldinuf   ar0, rc
       ldinuf   dp, rc
@@ -162560,7 +162103,6 @@
       ldinuf   rs, rc
       ldinuf   re, rc
       ldinuf   rc, rc
-      ldinuf   r-1, rc
       ldinuf   @0x000000, r0
       ldinuf   @0x000000, ar0
       ldinuf   @0x000000, dp
@@ -162951,7 +162493,6 @@
       ldiuf    rs, r0
       ldiuf    re, r0
       ldiuf    rc, r0
-      ldiuf    r-1, r0
       ldiuf    r0, ar0
       ldiuf    ar0, ar0
       ldiuf    dp, ar0
@@ -162965,7 +162506,6 @@
       ldiuf    rs, ar0
       ldiuf    re, ar0
       ldiuf    rc, ar0
-      ldiuf    r-1, ar0
       ldiuf    r0, dp
       ldiuf    ar0, dp
       ldiuf    dp, dp
@@ -162979,7 +162519,6 @@
       ldiuf    rs, dp
       ldiuf    re, dp
       ldiuf    rc, dp
-      ldiuf    r-1, dp
       ldiuf    r0, ir0
       ldiuf    ar0, ir0
       ldiuf    dp, ir0
@@ -162993,7 +162532,6 @@
       ldiuf    rs, ir0
       ldiuf    re, ir0
       ldiuf    rc, ir0
-      ldiuf    r-1, ir0
       ldiuf    r0, bk
       ldiuf    ar0, bk
       ldiuf    dp, bk
@@ -163007,7 +162545,6 @@
       ldiuf    rs, bk
       ldiuf    re, bk
       ldiuf    rc, bk
-      ldiuf    r-1, bk
       ldiuf    r0, sp
       ldiuf    ar0, sp
       ldiuf    dp, sp
@@ -163021,7 +162558,6 @@
       ldiuf    rs, sp
       ldiuf    re, sp
       ldiuf    rc, sp
-      ldiuf    r-1, sp
       ldiuf    r0, st
       ldiuf    ar0, st
       ldiuf    dp, st
@@ -163035,7 +162571,6 @@
       ldiuf    rs, st
       ldiuf    re, st
       ldiuf    rc, st
-      ldiuf    r-1, st
       ldiuf    r0, ie
       ldiuf    ar0, ie
       ldiuf    dp, ie
@@ -163049,7 +162584,6 @@
       ldiuf    rs, ie
       ldiuf    re, ie
       ldiuf    rc, ie
-      ldiuf    r-1, ie
       ldiuf    r0, if
       ldiuf    ar0, if
       ldiuf    dp, if
@@ -163063,7 +162597,6 @@
       ldiuf    rs, if
       ldiuf    re, if
       ldiuf    rc, if
-      ldiuf    r-1, if
       ldiuf    r0, iof
       ldiuf    ar0, iof
       ldiuf    dp, iof
@@ -163077,7 +162610,6 @@
       ldiuf    rs, iof
       ldiuf    re, iof
       ldiuf    rc, iof
-      ldiuf    r-1, iof
       ldiuf    r0, rs
       ldiuf    ar0, rs
       ldiuf    dp, rs
@@ -163091,7 +162623,6 @@
       ldiuf    rs, rs
       ldiuf    re, rs
       ldiuf    rc, rs
-      ldiuf    r-1, rs
       ldiuf    r0, re
       ldiuf    ar0, re
       ldiuf    dp, re
@@ -163105,7 +162636,6 @@
       ldiuf    rs, re
       ldiuf    re, re
       ldiuf    rc, re
-      ldiuf    r-1, re
       ldiuf    r0, rc
       ldiuf    ar0, rc
       ldiuf    dp, rc
@@ -163119,7 +162649,6 @@
       ldiuf    rs, rc
       ldiuf    re, rc
       ldiuf    rc, rc
-      ldiuf    r-1, rc
       ldiuf    @0x000000, r0
       ldiuf    @0x000000, ar0
       ldiuf    @0x000000, dp
@@ -163510,7 +163039,6 @@
       ldinlv   rs, r0
       ldinlv   re, r0
       ldinlv   rc, r0
-      ldinlv   r-1, r0
       ldinlv   r0, ar0
       ldinlv   ar0, ar0
       ldinlv   dp, ar0
@@ -163524,7 +163052,6 @@
       ldinlv   rs, ar0
       ldinlv   re, ar0
       ldinlv   rc, ar0
-      ldinlv   r-1, ar0
       ldinlv   r0, dp
       ldinlv   ar0, dp
       ldinlv   dp, dp
@@ -163538,7 +163065,6 @@
       ldinlv   rs, dp
       ldinlv   re, dp
       ldinlv   rc, dp
-      ldinlv   r-1, dp
       ldinlv   r0, ir0
       ldinlv   ar0, ir0
       ldinlv   dp, ir0
@@ -163552,7 +163078,6 @@
       ldinlv   rs, ir0
       ldinlv   re, ir0
       ldinlv   rc, ir0
-      ldinlv   r-1, ir0
       ldinlv   r0, bk
       ldinlv   ar0, bk
       ldinlv   dp, bk
@@ -163566,7 +163091,6 @@
       ldinlv   rs, bk
       ldinlv   re, bk
       ldinlv   rc, bk
-      ldinlv   r-1, bk
       ldinlv   r0, sp
       ldinlv   ar0, sp
       ldinlv   dp, sp
@@ -163580,7 +163104,6 @@
       ldinlv   rs, sp
       ldinlv   re, sp
       ldinlv   rc, sp
-      ldinlv   r-1, sp
       ldinlv   r0, st
       ldinlv   ar0, st
       ldinlv   dp, st
@@ -163594,7 +163117,6 @@
       ldinlv   rs, st
       ldinlv   re, st
       ldinlv   rc, st
-      ldinlv   r-1, st
       ldinlv   r0, ie
       ldinlv   ar0, ie
       ldinlv   dp, ie
@@ -163608,7 +163130,6 @@
       ldinlv   rs, ie
       ldinlv   re, ie
       ldinlv   rc, ie
-      ldinlv   r-1, ie
       ldinlv   r0, if
       ldinlv   ar0, if
       ldinlv   dp, if
@@ -163622,7 +163143,6 @@
       ldinlv   rs, if
       ldinlv   re, if
       ldinlv   rc, if
-      ldinlv   r-1, if
       ldinlv   r0, iof
       ldinlv   ar0, iof
       ldinlv   dp, iof
@@ -163636,7 +163156,6 @@
       ldinlv   rs, iof
       ldinlv   re, iof
       ldinlv   rc, iof
-      ldinlv   r-1, iof
       ldinlv   r0, rs
       ldinlv   ar0, rs
       ldinlv   dp, rs
@@ -163650,7 +163169,6 @@
       ldinlv   rs, rs
       ldinlv   re, rs
       ldinlv   rc, rs
-      ldinlv   r-1, rs
       ldinlv   r0, re
       ldinlv   ar0, re
       ldinlv   dp, re
@@ -163664,7 +163182,6 @@
       ldinlv   rs, re
       ldinlv   re, re
       ldinlv   rc, re
-      ldinlv   r-1, re
       ldinlv   r0, rc
       ldinlv   ar0, rc
       ldinlv   dp, rc
@@ -163678,7 +163195,6 @@
       ldinlv   rs, rc
       ldinlv   re, rc
       ldinlv   rc, rc
-      ldinlv   r-1, rc
       ldinlv   @0x000000, r0
       ldinlv   @0x000000, ar0
       ldinlv   @0x000000, dp
@@ -164069,7 +163585,6 @@
       ldilv    rs, r0
       ldilv    re, r0
       ldilv    rc, r0
-      ldilv    r-1, r0
       ldilv    r0, ar0
       ldilv    ar0, ar0
       ldilv    dp, ar0
@@ -164083,7 +163598,6 @@
       ldilv    rs, ar0
       ldilv    re, ar0
       ldilv    rc, ar0
-      ldilv    r-1, ar0
       ldilv    r0, dp
       ldilv    ar0, dp
       ldilv    dp, dp
@@ -164097,7 +163611,6 @@
       ldilv    rs, dp
       ldilv    re, dp
       ldilv    rc, dp
-      ldilv    r-1, dp
       ldilv    r0, ir0
       ldilv    ar0, ir0
       ldilv    dp, ir0
@@ -164111,7 +163624,6 @@
       ldilv    rs, ir0
       ldilv    re, ir0
       ldilv    rc, ir0
-      ldilv    r-1, ir0
       ldilv    r0, bk
       ldilv    ar0, bk
       ldilv    dp, bk
@@ -164125,7 +163637,6 @@
       ldilv    rs, bk
       ldilv    re, bk
       ldilv    rc, bk
-      ldilv    r-1, bk
       ldilv    r0, sp
       ldilv    ar0, sp
       ldilv    dp, sp
@@ -164139,7 +163650,6 @@
       ldilv    rs, sp
       ldilv    re, sp
       ldilv    rc, sp
-      ldilv    r-1, sp
       ldilv    r0, st
       ldilv    ar0, st
       ldilv    dp, st
@@ -164153,7 +163663,6 @@
       ldilv    rs, st
       ldilv    re, st
       ldilv    rc, st
-      ldilv    r-1, st
       ldilv    r0, ie
       ldilv    ar0, ie
       ldilv    dp, ie
@@ -164167,7 +163676,6 @@
       ldilv    rs, ie
       ldilv    re, ie
       ldilv    rc, ie
-      ldilv    r-1, ie
       ldilv    r0, if
       ldilv    ar0, if
       ldilv    dp, if
@@ -164181,7 +163689,6 @@
       ldilv    rs, if
       ldilv    re, if
       ldilv    rc, if
-      ldilv    r-1, if
       ldilv    r0, iof
       ldilv    ar0, iof
       ldilv    dp, iof
@@ -164195,7 +163702,6 @@
       ldilv    rs, iof
       ldilv    re, iof
       ldilv    rc, iof
-      ldilv    r-1, iof
       ldilv    r0, rs
       ldilv    ar0, rs
       ldilv    dp, rs
@@ -164209,7 +163715,6 @@
       ldilv    rs, rs
       ldilv    re, rs
       ldilv    rc, rs
-      ldilv    r-1, rs
       ldilv    r0, re
       ldilv    ar0, re
       ldilv    dp, re
@@ -164223,7 +163728,6 @@
       ldilv    rs, re
       ldilv    re, re
       ldilv    rc, re
-      ldilv    r-1, re
       ldilv    r0, rc
       ldilv    ar0, rc
       ldilv    dp, rc
@@ -164237,7 +163741,6 @@
       ldilv    rs, rc
       ldilv    re, rc
       ldilv    rc, rc
-      ldilv    r-1, rc
       ldilv    @0x000000, r0
       ldilv    @0x000000, ar0
       ldilv    @0x000000, dp
@@ -164628,7 +164131,6 @@
       ldinluf  rs, r0
       ldinluf  re, r0
       ldinluf  rc, r0
-      ldinluf  r-1, r0
       ldinluf  r0, ar0
       ldinluf  ar0, ar0
       ldinluf  dp, ar0
@@ -164642,7 +164144,6 @@
       ldinluf  rs, ar0
       ldinluf  re, ar0
       ldinluf  rc, ar0
-      ldinluf  r-1, ar0
       ldinluf  r0, dp
       ldinluf  ar0, dp
       ldinluf  dp, dp
@@ -164656,7 +164157,6 @@
       ldinluf  rs, dp
       ldinluf  re, dp
       ldinluf  rc, dp
-      ldinluf  r-1, dp
       ldinluf  r0, ir0
       ldinluf  ar0, ir0
       ldinluf  dp, ir0
@@ -164670,7 +164170,6 @@
       ldinluf  rs, ir0
       ldinluf  re, ir0
       ldinluf  rc, ir0
-      ldinluf  r-1, ir0
       ldinluf  r0, bk
       ldinluf  ar0, bk
       ldinluf  dp, bk
@@ -164684,7 +164183,6 @@
       ldinluf  rs, bk
       ldinluf  re, bk
       ldinluf  rc, bk
-      ldinluf  r-1, bk
       ldinluf  r0, sp
       ldinluf  ar0, sp
       ldinluf  dp, sp
@@ -164698,7 +164196,6 @@
       ldinluf  rs, sp
       ldinluf  re, sp
       ldinluf  rc, sp
-      ldinluf  r-1, sp
       ldinluf  r0, st
       ldinluf  ar0, st
       ldinluf  dp, st
@@ -164712,7 +164209,6 @@
       ldinluf  rs, st
       ldinluf  re, st
       ldinluf  rc, st
-      ldinluf  r-1, st
       ldinluf  r0, ie
       ldinluf  ar0, ie
       ldinluf  dp, ie
@@ -164726,7 +164222,6 @@
       ldinluf  rs, ie
       ldinluf  re, ie
       ldinluf  rc, ie
-      ldinluf  r-1, ie
       ldinluf  r0, if
       ldinluf  ar0, if
       ldinluf  dp, if
@@ -164740,7 +164235,6 @@
       ldinluf  rs, if
       ldinluf  re, if
       ldinluf  rc, if
-      ldinluf  r-1, if
       ldinluf  r0, iof
       ldinluf  ar0, iof
       ldinluf  dp, iof
@@ -164754,7 +164248,6 @@
       ldinluf  rs, iof
       ldinluf  re, iof
       ldinluf  rc, iof
-      ldinluf  r-1, iof
       ldinluf  r0, rs
       ldinluf  ar0, rs
       ldinluf  dp, rs
@@ -164768,7 +164261,6 @@
       ldinluf  rs, rs
       ldinluf  re, rs
       ldinluf  rc, rs
-      ldinluf  r-1, rs
       ldinluf  r0, re
       ldinluf  ar0, re
       ldinluf  dp, re
@@ -164782,7 +164274,6 @@
       ldinluf  rs, re
       ldinluf  re, re
       ldinluf  rc, re
-      ldinluf  r-1, re
       ldinluf  r0, rc
       ldinluf  ar0, rc
       ldinluf  dp, rc
@@ -164796,7 +164287,6 @@
       ldinluf  rs, rc
       ldinluf  re, rc
       ldinluf  rc, rc
-      ldinluf  r-1, rc
       ldinluf  @0x000000, r0
       ldinluf  @0x000000, ar0
       ldinluf  @0x000000, dp
@@ -165187,7 +164677,6 @@
       ldiluf   rs, r0
       ldiluf   re, r0
       ldiluf   rc, r0
-      ldiluf   r-1, r0
       ldiluf   r0, ar0
       ldiluf   ar0, ar0
       ldiluf   dp, ar0
@@ -165201,7 +164690,6 @@
       ldiluf   rs, ar0
       ldiluf   re, ar0
       ldiluf   rc, ar0
-      ldiluf   r-1, ar0
       ldiluf   r0, dp
       ldiluf   ar0, dp
       ldiluf   dp, dp
@@ -165215,7 +164703,6 @@
       ldiluf   rs, dp
       ldiluf   re, dp
       ldiluf   rc, dp
-      ldiluf   r-1, dp
       ldiluf   r0, ir0
       ldiluf   ar0, ir0
       ldiluf   dp, ir0
@@ -165229,7 +164716,6 @@
       ldiluf   rs, ir0
       ldiluf   re, ir0
       ldiluf   rc, ir0
-      ldiluf   r-1, ir0
       ldiluf   r0, bk
       ldiluf   ar0, bk
       ldiluf   dp, bk
@@ -165243,7 +164729,6 @@
       ldiluf   rs, bk
       ldiluf   re, bk
       ldiluf   rc, bk
-      ldiluf   r-1, bk
       ldiluf   r0, sp
       ldiluf   ar0, sp
       ldiluf   dp, sp
@@ -165257,7 +164742,6 @@
       ldiluf   rs, sp
       ldiluf   re, sp
       ldiluf   rc, sp
-      ldiluf   r-1, sp
       ldiluf   r0, st
       ldiluf   ar0, st
       ldiluf   dp, st
@@ -165271,7 +164755,6 @@
       ldiluf   rs, st
       ldiluf   re, st
       ldiluf   rc, st
-      ldiluf   r-1, st
       ldiluf   r0, ie
       ldiluf   ar0, ie
       ldiluf   dp, ie
@@ -165285,7 +164768,6 @@
       ldiluf   rs, ie
       ldiluf   re, ie
       ldiluf   rc, ie
-      ldiluf   r-1, ie
       ldiluf   r0, if
       ldiluf   ar0, if
       ldiluf   dp, if
@@ -165299,7 +164781,6 @@
       ldiluf   rs, if
       ldiluf   re, if
       ldiluf   rc, if
-      ldiluf   r-1, if
       ldiluf   r0, iof
       ldiluf   ar0, iof
       ldiluf   dp, iof
@@ -165313,7 +164794,6 @@
       ldiluf   rs, iof
       ldiluf   re, iof
       ldiluf   rc, iof
-      ldiluf   r-1, iof
       ldiluf   r0, rs
       ldiluf   ar0, rs
       ldiluf   dp, rs
@@ -165327,7 +164807,6 @@
       ldiluf   rs, rs
       ldiluf   re, rs
       ldiluf   rc, rs
-      ldiluf   r-1, rs
       ldiluf   r0, re
       ldiluf   ar0, re
       ldiluf   dp, re
@@ -165341,7 +164820,6 @@
       ldiluf   rs, re
       ldiluf   re, re
       ldiluf   rc, re
-      ldiluf   r-1, re
       ldiluf   r0, rc
       ldiluf   ar0, rc
       ldiluf   dp, rc
@@ -165355,7 +164833,6 @@
       ldiluf   rs, rc
       ldiluf   re, rc
       ldiluf   rc, rc
-      ldiluf   r-1, rc
       ldiluf   @0x000000, r0
       ldiluf   @0x000000, ar0
       ldiluf   @0x000000, dp
@@ -165746,7 +165223,6 @@
       ldizuf   rs, r0
       ldizuf   re, r0
       ldizuf   rc, r0
-      ldizuf   r-1, r0
       ldizuf   r0, ar0
       ldizuf   ar0, ar0
       ldizuf   dp, ar0
@@ -165760,7 +165236,6 @@
       ldizuf   rs, ar0
       ldizuf   re, ar0
       ldizuf   rc, ar0
-      ldizuf   r-1, ar0
       ldizuf   r0, dp
       ldizuf   ar0, dp
       ldizuf   dp, dp
@@ -165774,7 +165249,6 @@
       ldizuf   rs, dp
       ldizuf   re, dp
       ldizuf   rc, dp
-      ldizuf   r-1, dp
       ldizuf   r0, ir0
       ldizuf   ar0, ir0
       ldizuf   dp, ir0
@@ -165788,7 +165262,6 @@
       ldizuf   rs, ir0
       ldizuf   re, ir0
       ldizuf   rc, ir0
-      ldizuf   r-1, ir0
       ldizuf   r0, bk
       ldizuf   ar0, bk
       ldizuf   dp, bk
@@ -165802,7 +165275,6 @@
       ldizuf   rs, bk
       ldizuf   re, bk
       ldizuf   rc, bk
-      ldizuf   r-1, bk
       ldizuf   r0, sp
       ldizuf   ar0, sp
       ldizuf   dp, sp
@@ -165816,7 +165288,6 @@
       ldizuf   rs, sp
       ldizuf   re, sp
       ldizuf   rc, sp
-      ldizuf   r-1, sp
       ldizuf   r0, st
       ldizuf   ar0, st
       ldizuf   dp, st
@@ -165830,7 +165301,6 @@
       ldizuf   rs, st
       ldizuf   re, st
       ldizuf   rc, st
-      ldizuf   r-1, st
       ldizuf   r0, ie
       ldizuf   ar0, ie
       ldizuf   dp, ie
@@ -165844,7 +165314,6 @@
       ldizuf   rs, ie
       ldizuf   re, ie
       ldizuf   rc, ie
-      ldizuf   r-1, ie
       ldizuf   r0, if
       ldizuf   ar0, if
       ldizuf   dp, if
@@ -165858,7 +165327,6 @@
       ldizuf   rs, if
       ldizuf   re, if
       ldizuf   rc, if
-      ldizuf   r-1, if
       ldizuf   r0, iof
       ldizuf   ar0, iof
       ldizuf   dp, iof
@@ -165872,7 +165340,6 @@
       ldizuf   rs, iof
       ldizuf   re, iof
       ldizuf   rc, iof
-      ldizuf   r-1, iof
       ldizuf   r0, rs
       ldizuf   ar0, rs
       ldizuf   dp, rs
@@ -165886,7 +165353,6 @@
       ldizuf   rs, rs
       ldizuf   re, rs
       ldizuf   rc, rs
-      ldizuf   r-1, rs
       ldizuf   r0, re
       ldizuf   ar0, re
       ldizuf   dp, re
@@ -165900,7 +165366,6 @@
       ldizuf   rs, re
       ldizuf   re, re
       ldizuf   rc, re
-      ldizuf   r-1, re
       ldizuf   r0, rc
       ldizuf   ar0, rc
       ldizuf   dp, rc
@@ -165914,7 +165379,6 @@
       ldizuf   rs, rc
       ldizuf   re, rc
       ldizuf   rc, rc
-      ldizuf   r-1, rc
       ldizuf   @0x000000, r0
       ldizuf   @0x000000, ar0
       ldizuf   @0x000000, dp
