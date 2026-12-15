@@ -26,14 +26,15 @@ include ../../src/Makefile.arch
 
 SRCS_TEST_FORMATTER = $(wildcard test_formatter_*.cpp)
 TESTS = test_helpers test_bin_memory test_intel_hex test_moto_srec \
-	test_asm_formatter $(SRCS_TEST_FORMATTER:%.cpp=%)
+	test_asm_formatter test_asm_commander $(SRCS_TEST_FORMATTER:%.cpp=%)
 
 vpath %.cpp ../../driver
 vpath %.cpp ../../src
 vpath %.cpp ../../test
+vpath %.cpp ../../cli
 
 CXXFLAGS = -std=c++14 -Wall -O $(DEBUG_FLAGS) -DLIBASM_DEBUG_VALUE
-CPPFLAGS = -I../../driver -I../../src -I../../test -MD -MF $@.d
+CPPFLAGS = -I../../driver -I../../src -I../../test -I../../cli -MD -MF $@.d
 
 OBJS_common = \
     test_driver_helper.o test_asserter.o error_reporter.o \
@@ -53,10 +54,13 @@ OBJS_asm = \
 ARCHS_test_asm_formatter = i8080 ins8060 mc6809 mos6502 z80
 OBJS_test_asm_formatter = $(OBJS_formatter) $(OBJS_common) $(OBJS_asm) \
         $(foreach a,$(ARCHS_test_asm_formatter),asm_$(a).o $(OBJS_$(a)))
+OBJS_test_asm_commander = asm_commander.o file_printer.o file_reader.o \
+        $(OBJS_formatter) $(OBJS_common) $(OBJS_asm) asm_mc6809.o $(OBJS_mc6809)
 
 BINS = $(TESTS)
 OBJS = $(OBJS_common) $(OBJS_encdec) $(OBJS_formatter) $(OBJS_asm) \
-       $(SRCS_TEST_FORMATTER:%.cpp=%.o)
+       $(SRCS_TEST_FORMATTER:%.cpp=%.o) \
+       test_asm_commander.o asm_commander.o file_printer.o file_reader.o
 
 -include $(OBJS:%=%.d)
 
@@ -84,6 +88,8 @@ test_intel_hex: test_intel_hex.o $(OBJS_encdec) $(OBJS_common)
 test_moto_srec: test_moto_srec.o $(OBJS_encdec) $(OBJS_common)
 	$(CXX) -o $@ $^
 test_asm_formatter: test_asm_formatter.o $(OBJS_test_asm_formatter)
+	$(CXX) -o $@ $^
+test_asm_commander: test_asm_commander.o $(OBJS_test_asm_commander)
 	$(CXX) -o $@ $^
 
 compile_commands.json:
