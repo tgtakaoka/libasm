@@ -15,6 +15,7 @@
  */
 
 #include "asm_commander.h"
+#include <sys/stat.h>
 #include <cstring>
 #include "asm_directive.h"
 #include "file_printer.h"
@@ -47,6 +48,14 @@ char AsmCommander::encoderType(const char *output_name) const {
         }
     }
     return _encoder;
+}
+
+// An image left from an earlier run would pass for the one that failed. Leave
+// anything but a regular file, such as /dev/null, alone.
+static void removeOutput(const char *name) {
+    struct stat st;
+    if (name && lstat(name, &st) == 0 && S_ISREG(st.st_mode))
+        remove(name);
 }
 
 int AsmCommander::assemble() {
@@ -122,6 +131,7 @@ int AsmCommander::assemble() {
 
     if (!converged && errorout.size() == 0) {
         fprintf(stderr, "%s: assembly didn't converge after %d passes\n", _input_name, passes);
+        removeOutput(_output_name);
         return 1;
     }
 
@@ -145,7 +155,9 @@ int AsmCommander::assemble() {
         }
     }
 
-    if (_output_name) {
+    if (errors) {
+        removeOutput(_output_name);
+    } else if (_output_name) {
         FilePrinter output;
         if (!output.open(_output_name)) {
             fprintf(stderr, "Can't open output file %s\n", _output_name);
