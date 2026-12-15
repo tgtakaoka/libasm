@@ -156,11 +156,11 @@ Value Assembler::parseExpr(StrScanner &expr, ErrorAt &error, char delim) const {
     return _parser.eval(expr, error, context);
 }
 
-int32_t Assembler::branchDelta(
-        uint32_t base, uint32_t target, ErrorAt &error, const ErrorAt &at) const {
+int32_t Assembler::branchDelta(uint32_t base, uint32_t target, ErrorAt &error, const ErrorAt &at,
+        bool wrap) const {
     error.setErrorIf(at, config().checkAddr(target));
     const auto delta = config().signExtend(target - base, config().addressWidth());
-    if ((delta >= 0 && target < base) || (delta < 0 && target >= base))
+    if (!wrap && ((delta >= 0 && target < base) || (delta < 0 && target >= base)))
         error.setErrorIf(at, OVERFLOW_RANGE);
     return delta;
 }

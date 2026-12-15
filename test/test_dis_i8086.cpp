@@ -3626,9 +3626,9 @@ void test_control_transfer() {
         AERRT(0x00001000, "CALL", "0FFFF9003H", OVERFLOW_RANGE, "0FFFF9003H", 0xE8, 0x00, 0x80);
         // CALL rel32
         ATEST(0x00001000, "CALL", "80001005H",                                DATA32, 0xE8, 0xFF, 0xFF, 0xFF, 0x7F);
-        AERRT(0x80000000, "CALL", "00000005H", OVERFLOW_RANGE,   "00000005H", DATA32, 0xE8, 0XFF, 0xFF, 0xFF, 0x7F);
+        ATEST(0x80000000, "CALL", "00000005H",                                DATA32, 0xE8, 0XFF, 0xFF, 0xFF, 0x7F);
         ATEST(0x90000000, "CALL", "10000006H",                                DATA32, 0xE8, 0x00, 0x00, 0x00, 0x80);
-        AERRT(0x70000000, "CALL", "0F0000006H", OVERFLOW_RANGE, "0F0000006H", DATA32, 0xE8, 0x00, 0x00, 0x00, 0x80);
+        ATEST(0x70000000, "CALL", "0F0000006H",                               DATA32, 0xE8, 0x00, 0x00, 0x00, 0x80);
         // CALL/JMP rel16 in use32: the 0x66 byte narrows the operand to
         // 16-bit. It is named DATA16 (a "DATA32" would be redundant in
         // use32) and must be explicit since a 16-bit target is also reachable
@@ -3636,6 +3636,13 @@ void test_control_transfer() {
         use32();
         ATEST(0x00001000, "DATA16 CALL", "00002238H", DATA32, 0xE8, 0x34, 0x12);
         ATEST(0x00001000, "DATA16 JMP",  "00002239H", DATA32, 0xE9, 0x35, 0x12);
+        // A rel32 reaches any address, but a rel8 or rel16 must not wrap around.
+        ATEST(0x00001000, "JMP",  "0F0000000H", 0xE9, 0xFB, 0xEF, 0xFF, 0xEF);
+        ATEST(0x00001000, "JNE",  "0F0000000H", 0x0F, 0x85, 0xFA, 0xEF, 0xFF, 0xEF);
+        ATEST(0xFFFFFFF0, "CALL", "00000010H",  0xE8, 0x1B, 0x00, 0x00, 0x00);
+        AERRT(0x00000010, "JMP",  "0FFFFFFF0H", OVERFLOW_RANGE, "0FFFFFFF0H", 0xEB, 0xDE);
+        AERRT(0x00000010, "DATA16 JMP", "0FFFFFFF0H", OVERFLOW_RANGE, "0FFFFFFF0H",
+                DATA32, 0xE9, 0xDC, 0xFF);
         use16();
     } else if (is80286()) {
         // CALL rel16
@@ -3773,9 +3780,9 @@ void test_control_transfer() {
         AERRT(0x00001000, "JMP", "0FFFF9003H", OVERFLOW_RANGE, "0FFFF9003H", 0xE9, 0x00, 0x80);
         // JMP rel32
         ATEST(0x00001000, "JMP", "80001005H",                                DATA32, 0xE9, 0xFF, 0xFF, 0xFF, 0x7F);
-        AERRT(0x80000000, "JMP", "00000005H", OVERFLOW_RANGE,   "00000005H", DATA32, 0xE9, 0XFF, 0xFF, 0xFF, 0x7F);
+        ATEST(0x80000000, "JMP", "00000005H",                                DATA32, 0xE9, 0XFF, 0xFF, 0xFF, 0x7F);
         ATEST(0x90000000, "JMP", "10000006H",                                DATA32, 0xE9, 0x00, 0x00, 0x00, 0x80);
-        AERRT(0x70000000, "JMP", "0F0000006H", OVERFLOW_RANGE, "0F0000006H", DATA32, 0xE9, 0x00, 0x00, 0x00, 0x80);
+        ATEST(0x70000000, "JMP", "0F0000006H",                               DATA32, 0xE9, 0x00, 0x00, 0x00, 0x80);
     } else if (is80286()) {
         // JMP rel8
         ATEST(0x001000, "JMP", "001081H",                              0xEB, 0x7F);
@@ -4113,15 +4120,15 @@ void test_control_transfer() {
     if (is80386() || is80486()) {
         // CALL rel32
         ATEST(0x00001000, "data32 call", "0x80001005",                               DATA32, 0xE8, 0xFF, 0xFF, 0xFF, 0x7F);
-        AERRT(0x80000000, "data32 call", "0x00000005", OVERFLOW_RANGE, "0x00000005", DATA32, 0xE8, 0XFF, 0xFF, 0xFF, 0x7F);
+        ATEST(0x80000000, "data32 call", "0x00000005",                               DATA32, 0xE8, 0XFF, 0xFF, 0xFF, 0x7F);
         ATEST(0x90000000, "data32 call", "0x10000006",                               DATA32, 0xE8, 0x00, 0x00, 0x00, 0x80);
-        AERRT(0x70000000, "data32 call", "0xF0000006", OVERFLOW_RANGE, "0xF0000006", DATA32, 0xE8, 0x00, 0x00, 0x00, 0x80);
+        ATEST(0x70000000, "data32 call", "0xF0000006",                               DATA32, 0xE8, 0x00, 0x00, 0x00, 0x80);
 
         // JMP rel32
         ATEST(0x00001000, "data32 jmp", "0x80001005",                               DATA32, 0xE9, 0xFF, 0xFF, 0xFF, 0x7F);
-        AERRT(0x80000000, "data32 jmp", "0x00000005", OVERFLOW_RANGE, "0x00000005", DATA32, 0xE9, 0XFF, 0xFF, 0xFF, 0x7F);
+        ATEST(0x80000000, "data32 jmp", "0x00000005",                               DATA32, 0xE9, 0XFF, 0xFF, 0xFF, 0x7F);
         ATEST(0x90000000, "data32 jmp", "0x10000006",                               DATA32, 0xE9, 0x00, 0x00, 0x00, 0x80);
-        AERRT(0x70000000, "data32 jmp", "0xF0000006", OVERFLOW_RANGE, "0xF0000006", DATA32, 0xE9, 0x00, 0x00, 0x00, 0x80);
+        ATEST(0x70000000, "data32 jmp", "0xF0000006",                               DATA32, 0xE9, 0x00, 0x00, 0x00, 0x80);
 
         // CALL/JMP rel16 in use32: 0x66 narrows the operand to 16-bit, named
         // data16. GAS rejects a redundant "data32" prefix in .code32.
