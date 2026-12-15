@@ -117,7 +117,7 @@ Error Assembler::encode(const char *line, Insn &insn, const SymbolTable *symtab)
             return insn.setError(scan, GARBAGE_AT_END);
     }
 
-    if (error == OK)
+    if (insn.isOK())
         insn.setAt(scan);
     return insn.getError();
 }

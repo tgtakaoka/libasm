@@ -1726,7 +1726,8 @@ void test_data_constant() {
          0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0, 0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0x00, 0xDE);
 
     AERRT(0xFFFE, "RMB 2", OK,             "");
-    AERRT(0xFFFE, "RMB 3", OVERFLOW_RANGE, "");
+    AERRT(0xFFFE, "RMB 3", OVERFLOW_RANGE, "3");
+    AERRT(0xFFF0, "RMB $20  comment", OVERFLOW_RANGE, "$20  comment");
     AERRT(0xFFFF, "RMB 0", OK,             "");
 }
 
