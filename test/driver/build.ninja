@@ -3,7 +3,7 @@
 root = ../..
 cxx      = g++
 cxxflags = -std=c++14 -Wall -O ${debug_flags}
-cppflags = -I${root}/driver -I${root}/src -I${root}/test
+cppflags = -I${root}/driver -I${root}/src -I${root}/test -I${root}/cli
 
 rule cxx
   deps    = gcc
@@ -17,6 +17,7 @@ subninja ${root}/driver/ninja.rules
 subninja ${root}/test/driver/ninja.rules
 subninja ${root}/src/ninja.rules
 subninja ${root}/test/ninja.rules
+subninja ${root}/cli/ninja.rules
 
 build test_helpers:      test test_helpers.o bin_memory.o $
   test_driver_helper.o test_asserter.o error_reporter.o str_scanner.o
@@ -46,6 +47,18 @@ build test_asm_formatter: test test_asm_formatter.o $
   asm_mc6809.o  reg_mc6809.o  table_mc6809.o  text_mc6809.o $
   asm_mos6502.o reg_mos6502.o table_mos6502.o text_mos6502.o $
   asm_z80.o     reg_z80.o     table_z80.o     text_z80.o
+
+build test_asm_commander: test test_asm_commander.o $
+  asm_commander.o file_printer.o file_reader.o $
+  test_driver_helper.o test_asserter.o list_formatter.o asm_formatter.o $
+  asm_driver.o asm_directive.o function_store.o symbol_store.o bin_memory.o $
+  bin_encoder.o bin_decoder.o intel_hex.o moto_srec.o $
+  asm_base.o config_base.o formatters.o insn_base.o reg_base.o $
+  error_reporter.o value_formatter.o value.o value_parser.o parsers.o $
+  operators.o option_base.o str_buffer.o str_scanner.o text_common.o $
+  fixed64.o ieee_float.o float80_base.o float80_hard.o float80_soft.o $
+  dec_float.o ibm_float.o ti_float.o $
+  asm_mc6809.o reg_mc6809.o table_mc6809.o text_mc6809.o
 
 build test_formatter_i960: test test_formatter_i960.o $
   asm_i960.o dis_i960.o reg_i960.o table_i960.o text_i960.o $
@@ -477,7 +490,7 @@ build test_formatter_z8000: test test_formatter_z8000.o $
   dec_float.o ibm_float.o ti_float.o test_driver_helper.o test_asserter.o
 
 build test: phony test_helpers test_bin_memory test_intel_hex test_moto_srec $
-  test_asm_formatter $
+  test_asm_formatter test_asm_commander $
   test_formatter_am29000  $
   test_formatter_i960     $
   test_formatter_c166     $
