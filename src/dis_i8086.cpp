@@ -249,7 +249,7 @@ void DisI8086::decodeImmediate(DisInsn &insn, StrBuffer &out, AddrMode mode) con
         outHex(out, segment, 16).letter(':');
         if (offsetError)
             insn.setErrorIf(out, offsetError);
-        outAbsAddr(out, offset, insn.data32() ? 32 : 16);
+        outAbsAddr(out, offset, insn.data32() ? 32 : 16, SPACE_FAR);
     }
 }
 
@@ -328,13 +328,13 @@ StrBuffer &DisI8086::outMemReg(
         } else {
             if (sep)
                 out.letter(sep);
-            outAbsAddr(out, disp, 16);
+            outAbsAddr(out, disp, 16, SPACE_DATA);
         }
     } else if (mod == 0 && r_m == 6) {
         // Direct [disp16] is an absolute offset, not a displacement: unsigned.
         if (sep)
             out.letter(sep);
-        outAbsAddr(out, insn.readUint16(), 16);
+        outAbsAddr(out, insn.readUint16(), 16, SPACE_DATA);
     }
     return out.letter(']');
 }
@@ -358,7 +358,7 @@ StrBuffer &DisI8086::outDisplacement(DisInsn &insn, StrBuffer &out, uint_fast8_t
                 out.letter('+');
             outHex(out, disp, -32);
         } else {
-            outAbsAddr(out.letter('+'), disp, 32);
+            outAbsAddr(out.letter('+'), disp, 32, SPACE_DATA);
         }
     }
     return out;
@@ -387,7 +387,7 @@ StrBuffer &DisI8086::outScaledIndex(DisInsn &insn, StrBuffer &out, uint_fast8_t 
             out.letter(sep);
         if (_gnuAs && !model32())
             insn.addPrefix(TEXT_PRE_ADDR32, out);
-        outAbsAddr(out, insn.readUint32(), 32);
+        outAbsAddr(out, insn.readUint32(), 32, SPACE_DATA);
     } else {
         outDisplacement(insn, out, mod);
     }
@@ -406,7 +406,7 @@ StrBuffer &DisI8086::out32bitAddr(DisInsn &insn, StrBuffer &out, uint_fast8_t mo
     if (mod == 0 && r_m == 5) {
         if (_gnuAs && !model32())
             insn.addPrefix(TEXT_PRE_ADDR32, out);
-        outAbsAddr(out, insn.readUint32(), 32);
+        outAbsAddr(out, insn.readUint32(), 32, SPACE_DATA);
     } else {
         outRegister(out, base);
     }
@@ -516,7 +516,7 @@ void DisI8086::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode, OprPo
         break;
     case M_OFF:
         outHex(out, insn.readUint16(), 16).comma();
-        outAbsAddr(out, insn.farOffset, insn.data32() ? 32 : 16);
+        outAbsAddr(out, insn.farOffset, insn.data32() ? 32 : 16, SPACE_FAR);
         break;
     case M_BDIR:
     case M_WDIR:
@@ -527,7 +527,7 @@ void DisI8086::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode, OprPo
             out.letter('[');
             if (_gnuAs && !model32())
                 insn.addPrefix(TEXT_PRE_ADDR32, out);
-            outAbsAddr(out, insn.readUint32(), 32);
+            outAbsAddr(out, insn.readUint32(), 32, SPACE_DATA);
             out.letter(']');
         } else {
             outMemReg(insn, out, overrideSeg(_cpuSpec, insn.segment()), 0, 6);

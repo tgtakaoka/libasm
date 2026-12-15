@@ -121,6 +121,11 @@ StrBuffer &outIndirect(StrBuffer &out, uint8_t num, char pre, char post) {
     return out.letter(']');
 }
 
+// An offset in code |segment| is a program address only in segment 0.
+uint8_t offsetSpace(uint32_t segment) {
+    return segment ? uint8_t(SPACE_FAR) : uint8_t(SPACE_PROGRAM);
+}
+
 }  // namespace
 
 const ValueFormatter::Plugins &DisC166::defaultPlugins() {
@@ -197,7 +202,7 @@ void DisC166::decodeMem(StrBuffer &out, uint16_t addr) const {
     if (name_P) {
         out.text_P(name_P);
     } else {
-        outAbsAddr(out, addr, 16);
+        outAbsAddr(out, addr, 16, SPACE_DATA);
     }
 }
 
@@ -211,7 +216,7 @@ void DisC166::decodeSfr(DisInsn &insn, StrBuffer &out, uint16_t addr) const {
     // GNU as cannot address the ESFR space at all.
     if (_gnuAs)
         insn.setErrorIf(out, insn.esfr() ? ILLEGAL_OPERAND_MODE : UNKNOWN_REGISTER);
-    outAbsAddr(out, addr, 16);
+    outAbsAddr(out, addr, 16, SPACE_DATA);
 }
 
 void DisC166::decodeShortReg(DisInsn &insn, StrBuffer &out, AddrMode mode) const {
@@ -231,7 +236,7 @@ void DisC166::decodeBitOff(DisInsn &insn, StrBuffer &out, uint8_t bitoff) const 
         // GNU as has no way to name a bit in the bit-addressable RAM.
         if (_gnuAs)
             insn.setErrorIf(out, ILLEGAL_OPERAND_MODE);
-        outAbsAddr(out, 0xFD00 + 2 * bitoff, 16);
+        outAbsAddr(out, 0xFD00 + 2 * bitoff, 16, SPACE_DATA);
     } else {
         const uint16_t base = insn.esfr() ? 0xF100 : 0xFF00;
         decodeSfr(insn, out, base + 2 * (bitoff - 0x80));
@@ -249,7 +254,7 @@ void DisC166::decodeRelative(DisInsn &insn, StrBuffer &out, uint8_t rel) const {
 
 void DisC166::decodeCodeAddress(DisInsn &insn, StrBuffer &out) const {
     if (insn.dst() == M_SEG) {
-        outAbsAddr(out, insn.word2(), 16);
+        outAbsAddr(out, insn.word2(), 16, offsetSpace(insn.post()));
         return;
     }
     // A target in the code segment of the instruction.
@@ -270,7 +275,7 @@ void DisC166::decodeCodeAddress(DisInsn &insn, StrBuffer &out) const {
         if (_relativeTarget) {
             outRelAddr(out, target, insn.address(), 16);
         } else {
-            outAbsAddr(out, insn.word2(), 16);
+            outAbsAddr(out, insn.word2(), 16, offsetSpace(target >> 16));
         }
         return;
     }

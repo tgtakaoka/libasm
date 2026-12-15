@@ -34,7 +34,7 @@ DisMc6809::DisMc6809(const ValueFormatter::Plugins &plugins)
 
 void DisMc6809::decodeDirectPage(DisInsn &insn, StrBuffer &out) const {
     const uint8_t dir = insn.readByte();
-    const auto label = lookup(dir);
+    const auto label = lookup(dir, 0, SPACE_PROGRAM);
     if (label) {
         out.letter('<').rtext(label);
     } else {
@@ -44,7 +44,7 @@ void DisMc6809::decodeDirectPage(DisInsn &insn, StrBuffer &out) const {
 
 void DisMc6809::decodeExtended(DisInsn &insn, StrBuffer &out) const {
     const Config::uintptr_t addr = insn.readUint16();
-    const auto label = lookup(addr);
+    const auto label = lookup(addr, 0, SPACE_PROGRAM);
     if (label) {
         out.letter('>').rtext(label);
     } else {

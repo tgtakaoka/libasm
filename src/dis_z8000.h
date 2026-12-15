@@ -24,6 +24,12 @@
 namespace libasm {
 namespace z8000 {
 
+/** Address spaces besides SPACE_PROGRAM. */
+enum Space : uint8_t {
+    SPACE_IO = 1,          // normal I/O ports, IN/OUT
+    SPACE_SPECIAL_IO = 2,  // special I/O ports, SIN/SOUT
+};
+
 struct DisZ8000 final : Disassembler, Config {
     DisZ8000(const ValueFormatter::Plugins &plugins = defaultPlugins());
 

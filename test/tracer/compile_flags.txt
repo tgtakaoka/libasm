@@ -1,0 +1,8 @@
+-O
+-Wall
+-std=c++14
+-I../../tracer
+-I../../driver
+-I../../src
+-I../../test
+-I../driver

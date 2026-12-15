@@ -288,6 +288,11 @@ void DisH16::decodeEa(
             // the @-Rn auto-decrement mode.  An immediate keeps :N always
             // because ASL auto-sizes a bare immediate to word, not byte.
             if (isAbs) {
+                if (const auto *label = lookup(uint32_t(value), 32, SPACE_PROGRAM)) {
+                    out.rtext(label);
+                    outLen(out, bits);
+                    return;
+                }
                 if (value < 0)
                     outHex(out, uint32_t(value), 32);
                 else
@@ -361,8 +366,7 @@ void DisH16::decodeEa(
                         insn.address() + insn.length() + disp);
                 out.letter('@').letter('(');
                 if (sd != 0) {
-                    outHex(out, target, 32, false);
-                    outAutoLen(out, disp, fieldBits(sd));
+                    outPcTarget(out, target, disp, sd);
                     out.letter(',');
                 }
                 out.text_P(TEXT_REG_PC);
@@ -377,8 +381,7 @@ void DisH16::decodeEa(
                         insn.address() + insn.length() + disp);
                 out.letter('@').letter('(');
                 if (sd != 0) {
-                    outHex(out, target, 32, false);
-                    outAutoLen(out, disp, fieldBits(sd));
+                    outPcTarget(out, target, disp, sd);
                     out.letter(',');
                 }
                 outIndex(insn, out, ext2, longIdx);
@@ -415,6 +418,17 @@ void DisH16::decodeEa(
             return;
         }
     }
+}
+
+// The address a PC-relative EA computes; a label takes an explicit length.
+void DisH16::outPcTarget(StrBuffer &out, uint32_t target, int32_t disp, uint8_t sd) const {
+    if (const auto *label = lookup(target, 32, SPACE_PROGRAM)) {
+        out.rtext(label);
+        outLen(out, fieldBits(sd));
+        return;
+    }
+    outHex(out, target, 32, false);
+    outAutoLen(out, disp, fieldBits(sd));
 }
 
 void DisH16::outIndex(DisInsn &insn, StrBuffer &out, uint8_t ext, bool longIdx) const {

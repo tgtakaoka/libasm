@@ -23,6 +23,8 @@
 #include <initializer_list>
 #include <list>
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace libasm {
 namespace driver {
@@ -30,6 +32,28 @@ namespace driver {
 struct TextPrinter;
 struct BinMemory;
 struct DisFormatter;
+
+/**
+ * Decides what DisDriver prints at each address of memory, such as a
+ * tracer that knows which bytes are instructions.
+ */
+struct DisPlan {
+    virtual ~DisPlan() {}
+    /** The label of |addr| or nullptr, and in |end| the letter that ends its definition. */
+    virtual const char *labelAt(uint32_t addr, char &end) const = 0;
+    /** Whether |addr| starts an instruction; otherwise |setData| prints it. */
+    virtual bool isInsn(uint32_t addr) const = 0;
+    /** Set |formatter| to the data at |addr|; returns its address units. */
+    virtual uint32_t setData(DisFormatter &formatter, uint32_t addr, bool upperHex) = 0;
+    /**
+     * Start the instruction at |addr|: adds to |directives| the assembler
+     * directive and value of each mode it changes, and returns the symbol
+     * table to decode it with, until |endInsn|.
+     */
+    using Directives = std::vector<std::pair<const char *, const char *>>;
+    virtual SymbolTable *beginInsn(uint32_t addr, Directives &directives) = 0;
+    virtual void endInsn() = 0;
+};
 
 struct DisDriver final {
     DisDriver(std::initializer_list<Disassembler *> disassemblers);
@@ -43,8 +67,9 @@ struct DisDriver final {
     void setUppercase(bool uppercase);
     Error setOption(const char *name, const char *value);
 
+    /** Disassemble |memory|, as |plan| decides when given. */
     void disassemble(BinReader &memory, const char *inputName, TextPrinter &output,
-            TextPrinter &listout, TextPrinter &errorout);
+            TextPrinter &listout, TextPrinter &errorout, DisPlan *plan = nullptr);
 
     auto begin() const { return _disassemblers.cbegin(); }
     auto end() const { return _disassemblers.cend(); }
@@ -54,6 +79,10 @@ private:
     Disassembler *_current;
     bool _upperHex;
     bool _uppercase;
+
+    void print(DisFormatter &formatter, StrBuffer &out, TextPrinter &output, TextPrinter &listout);
+    void printInsn(DisFormatter &formatter, const Insn &insn, StrBuffer &out, TextPrinter &output,
+            TextPrinter &listout, TextPrinter &errorout);
 };
 
 }  // namespace driver

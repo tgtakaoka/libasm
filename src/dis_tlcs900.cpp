@@ -197,6 +197,13 @@ Error DisTlcs900::decodePrefixAddr(
     return op.getError();
 }
 
+StrBuffer &DisTlcs900::outAddress(StrBuffer &out, uint32_t addr, uint8_t bits) const {
+    const auto label = lookup(addr, bits, SPACE_PROGRAM);
+    if (label)
+        return out.rtext(label);
+    return outHex(out, addr, bits);
+}
+
 // Output memory address operand (parenthesised).
 void DisTlcs900::outMemAddr(StrBuffer &out, const Operand &op) const {
     switch (op.mode) {
@@ -242,13 +249,13 @@ void DisTlcs900::outMemAddr(StrBuffer &out, const Operand &op) const {
         outRegName(out, op.idx).letter(')');
         break;
     case M_ABS8:
-        outHex(out.letter('('), op.val.getUnsigned(), 8).letter(')');
+        outAddress(out.letter('('), op.val.getUnsigned(), 8).letter(')');
         break;
     case M_ABS16:
-        outHex(out.letter('('), op.val.getUnsigned(), 16).letter(')');
+        outAddress(out.letter('('), op.val.getUnsigned(), 16).letter(')');
         break;
     case M_ABS24:
-        outHex(out.letter('('), op.val.getUnsigned(), 24).letter(')');
+        outAddress(out.letter('('), op.val.getUnsigned(), 24).letter(')');
         break;
     default:
         break;
@@ -448,13 +455,13 @@ void DisTlcs900::decodeOperand(
         break;
     }
     case M_ABS8:
-        outHex(out.letter('('), insn.readByte(), 8).letter(')');
+        outAddress(out.letter('('), insn.readByte(), 8).letter(')');
         break;
     case M_ABS16:
-        outHex(out.letter('('), insn.readUint16(), 16).letter(')');
+        outAddress(out.letter('('), insn.readUint16(), 16).letter(')');
         break;
     case M_ABS24:
-        outHex(out.letter('('), insn.readUint24(), 24).letter(')');
+        outAddress(out.letter('('), insn.readUint24(), 24).letter(')');
         break;
     case M_LDF: {
         // RFP width: 3-bit (banks 0-7) in MIN mode, 2-bit (0-3) in MAX mode.

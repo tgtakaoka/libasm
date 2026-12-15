@@ -25,6 +25,11 @@
 namespace libasm {
 namespace mn1610 {
 
+/** Address spaces besides SPACE_PROGRAM. */
+enum Space : uint8_t {
+    SPACE_IO = 1,  // I/O devices of RD/WT
+};
+
 struct DisMn1610 final : Disassembler, Config {
     DisMn1610(const ValueFormatter::Plugins &plugins = defaultPlugins());
 

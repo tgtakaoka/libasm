@@ -16,6 +16,7 @@ help:
 	@echo '"make asm-test" assemble with "asm" command'
 	@echo '"make asl-test" assemble with "asl" command'
 	@echo '"make gas-test" assemble with "gas" command'
+	@echo '"make trace-test" trace every binary of asm-test and reassemble it'
 
 -include ../../src/Makefile.arch
 -include ../Makefile.asm
@@ -44,6 +45,16 @@ $(eval $(foreach t,$(ASM_TESTS),$(call asm-rule,$(t),$(call out-ext,$(t)),$(call
 asm-test: $(ASM)-refresh clean-asm $(ASM_OUTS:%=asm-%)
 clean-asm:
 	-rm -f $(ASM_OUTS)
+
+# Trace each asm-test binary from every instruction start and reassemble the
+# traced source; see trace-test.py.
+.PHONY:: trace-test clean-trace
+trace-test: asm-test
+	+$(MAKE) -C ../../cli dis
+	+$(MAKE) -C ../tracer flow_check
+	./trace-test.py
+clean-trace:
+	-rm -rf trace
 
 # test_i960: ASL's code960.c has six encoding bugs (wrong opcodes for xor, bno
 # and testno, src2 routed into the src/dst field for scanbyte and synmov*, and
@@ -137,7 +148,7 @@ test_z8002.ld_flags:
 clean-gas:
 	-rm -f $(GAS_OUTS) *.ld_flags
 
-clean: clean-nasm
+clean: clean-nasm clean-trace
 	-rm -f *.o *.p *.lst *.dis *.bin *.ld_flags
 
 # Local Variables:

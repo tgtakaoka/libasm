@@ -24,6 +24,12 @@
 namespace libasm {
 namespace z8 {
 
+/** Address spaces besides SPACE_PROGRAM. */
+enum Space : uint8_t {
+    SPACE_REGISTER = 1,  // register file
+    SPACE_DATA = 2,      // external data memory (LDE)
+};
+
 struct DisZ8 final : Disassembler, Config {
     DisZ8(const ValueFormatter::Plugins &plugins = defaultPlugins());
 

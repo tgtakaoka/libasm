@@ -25,6 +25,11 @@
 namespace libasm {
 namespace z380 {
 
+/** Address spaces besides SPACE_PROGRAM. */
+enum Space : uint8_t {
+    SPACE_IO = 1,  // I/O ports
+};
+
 struct DisZ380 final : Disassembler, Config {
     DisZ380(const ValueFormatter::Plugins &plugins = defaultPlugins());
 
@@ -47,6 +52,7 @@ private:
     void decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode, AddrMode other) const;
 
     StrBuffer &outAbsAddr(StrBuffer &out, uint32_t val, uint8_t addrWidth = 0) const override;
+    StrBuffer &outAbsAddr(StrBuffer &out, uint32_t val, uint8_t addrWidth, uint8_t space) const;
     Error decodeImpl(DisMemory &memory, Insn &insn, StrBuffer &out) const override;
     const ConfigBase &config() const override { return *this; }
     ConfigSetter &configSetter() override { return *this; }

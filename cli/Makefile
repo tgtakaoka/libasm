@@ -36,10 +36,11 @@ clean-objs:
 	-rm -f $(OBJS) *.d *~ compile_commands.json
 
 vpath %.cpp ../driver
+vpath %.cpp ../tracer
 vpath %.cpp ../src
 
 CXXFLAGS = -std=c++14 -Wall -O $(DEBUG_FLAGS)
-CPPFLAGS = -I../src -I../driver -MD -MF $@.d
+CPPFLAGS = -I../src -I../driver -I../tracer -MD -MF $@.d
 
 OBJS_com = \
     fixed64.o ieee_float.o float80_base.o float80_hard.o float80_soft.o \
@@ -55,6 +56,7 @@ OBJS_asm = \
     $(foreach a,$(ARCHS),$(if $(wildcard ../src/asm_$(a).cpp),asm_$(a).o))
 OBJS_dis = \
     dis.o dis_commander.o dis_driver.o dis_formatter.o dis_base.o \
+    dis_tracer.o dis_flow.o $(patsubst ../tracer/%.cpp,%.o,$(wildcard ../tracer/flow_*.cpp)) \
     config_base.o reg_base.o \
     $(foreach a,$(ARCHS),$(if $(wildcard ../src/dis_$(a).cpp),dis_$(a).o))
 OBJS_bin = $(BINS:=.o)
@@ -74,7 +76,8 @@ compile_commands.json:
 SRCS=\
 $(foreach s,$(sort $(OBJS:%.o=%.cpp)),\
     $(if $(wildcard $(s)),$(s),\
-    $(if $(wildcard ../driver/$(s)),../driver/$(s),)))
+    $(if $(wildcard ../driver/$(s)),../driver/$(s),\
+    $(if $(wildcard ../tracer/$(s)),../tracer/$(s),))))
 define tidy-rule # target
 .PHONY:: $(1).tidy
 $(1).tidy: compile_commands.json $(1).cpp

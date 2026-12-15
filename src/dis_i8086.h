@@ -25,6 +25,12 @@
 namespace libasm {
 namespace i8086 {
 
+/** Address spaces besides SPACE_PROGRAM. */
+enum Space : uint8_t {
+    SPACE_DATA = 1,  // memory operand offset within a data segment
+    SPACE_FAR = 2,   // offset of a far segment:offset target
+};
+
 struct DisI8086 final : Disassembler, Config {
     DisI8086(const ValueFormatter::Plugins &plugins = defaultPlugins());
 

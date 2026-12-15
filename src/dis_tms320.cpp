@@ -75,7 +75,7 @@ StrBuffer &DisTms320::outDirect(StrBuffer &out, DisInsn &insn) const {
     const auto dma = toDmAddr(insn.opCode());
     if (!validDmAddr(insn.opCode(), dma))
         insn.setErrorIf(out, OVERFLOW_RANGE);
-    outAbsAddr(out, dma, 8);
+    outAbsAddr(out, dma, 8, SPACE_DATA);
     return out;
 }
 
@@ -276,6 +276,8 @@ void DisTms320::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) cons
         outHex(out, insn.readUint16(), 16);
         break;
     case M_PA16:
+        outAbsAddr(out, insn.readUint16(), 0, SPACE_IO);
+        break;
     case M_PM16:
         outAbsAddr(out, insn.readUint16());
         break;

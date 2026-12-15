@@ -20,6 +20,7 @@
 #include <initializer_list>
 #include <map>
 #include <string>
+#include <vector>
 
 #include "bin_memory.h"
 #include "dis_driver.h"
@@ -43,6 +44,11 @@ private:
     const char *_output_name;
     const char *_list_name;
     const char *_cpu;
+    const char *_hints_name;
+    const char *_label_prefix;
+    bool _trace;
+    bool _trace_reset;
+    std::vector<uint32_t> _entries;
     bool _upper_hex;
     bool _uppercase;
     bool _verbose;

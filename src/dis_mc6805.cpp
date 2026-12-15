@@ -60,7 +60,7 @@ Error DisMc6805::setPcBits(int32_t value) {
 
 void DisMc6805::decodeDirectPage(DisInsn &insn, StrBuffer &out) const {
     const uint8_t dir = insn.readByte();
-    const auto label = lookup(dir);
+    const auto label = lookup(dir, 0, SPACE_PROGRAM);
     if (label) {
         out.letter('<').rtext(label);
     } else {
@@ -71,7 +71,7 @@ void DisMc6805::decodeDirectPage(DisInsn &insn, StrBuffer &out) const {
 void DisMc6805::decodeExtended(DisInsn &insn, StrBuffer &out) const {
     const Config::uintptr_t addr = insn.readUint16();
     const auto error = insn.setErrorIf(out, checkAddr(addr));
-    const auto label = lookup(addr);
+    const auto label = lookup(addr, 0, SPACE_PROGRAM);
     if (label) {
         out.letter('>').rtext(label);
     } else {
@@ -96,7 +96,9 @@ void DisMc6805::decodeIndexed(DisInsn &insn, StrBuffer &out, AddrMode mode) cons
         const uint16_t disp16 = insn.readUint16();
         if (disp16 < 0x100)
             out.letter('>');
-        outAbsAddr(out, disp16, ADDRESS_16BIT).letter(',');
+        // A 16-bit SP offset is a plain number, not an address.
+        const auto space = (mode == M_SP2) ? SPACE_NONE : SPACE_PROGRAM;
+        outAbsAddr(out, disp16, ADDRESS_16BIT, space).letter(',');
         outRegName(out, mode == M_SP2 ? REG_SP : REG_X);
     }
 }

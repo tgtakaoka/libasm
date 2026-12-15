@@ -92,7 +92,15 @@ Error DisI960::decodeMemory(DisInsn &insn, StrBuffer &out) const {
         // assemble back.
         if ((opc & MEMA_ABASE) == 0 && abase)
             return insn.setError(out, ILLEGAL_OPERAND_MODE);
-        outHex(out, opc & 0xFFF, 12);
+        // Without a base register the offset is the address itself.
+        const auto offset = opc & 0xFFF;
+        const auto *label =
+                (opc & MEMA_ABASE) ? nullptr : lookup(offset, addressWidth(), SPACE_PROGRAM);
+        if (label) {
+            out.rtext(label);
+        } else {
+            outHex(out, offset, 12);
+        }
         if (opc & MEMA_ABASE)
             outRegName(out.letter('('), abase).letter(')');
         return OK;
@@ -142,7 +150,14 @@ Error DisI960::decodeMemory(DisInsn &insn, StrBuffer &out) const {
         // reassembly, such as the test generator.
         if (_canonicalMem && !memHasIndex(mode) && insn.displacement <= 0xFFF)
             return insn.setError(out, ILLEGAL_OPERAND_MODE);
-        outHex(out, insn.displacement, 32);
+        const auto *label = (memHasAbase(mode) || memHasIndex(mode))
+                                    ? nullptr
+                                    : lookup(insn.displacement, addressWidth(), SPACE_PROGRAM);
+        if (label) {
+            out.rtext(label);
+        } else {
+            outHex(out, insn.displacement, 32);
+        }
     }
     if (memHasAbase(mode))
         outRegName(out.letter('('), abase).letter(')');

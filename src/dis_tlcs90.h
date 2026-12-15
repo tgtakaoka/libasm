@@ -31,6 +31,8 @@ struct DisTlcs90 final : Disassembler, Config {
 
 private:
     Error readOperand(DisInsn &insn, AddrMode mode, Operand &op) const;
+    /** Output |addr| as a program address, a label when known, else as outHex does. */
+    StrBuffer &outAddress(StrBuffer &out, uint32_t addr, uint8_t bits) const;
     void decodeRelative(DisInsn &insn, StrBuffer &out, AddrMode mode, const Operand &op) const;
     void decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode, const Operand &op) const;
 

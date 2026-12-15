@@ -27,6 +27,7 @@ generate: gen
 
 clean: clean-test
 	$(MAKE) -C driver clean
+	$(MAKE) -C tracer clean
 	$(MAKE) -C unit clean
 	$(MAKE) -C autogen clean
 	$(MAKE) -C reference clean
@@ -107,10 +108,13 @@ test_expr:: test_expr_$(1)
 endef
 $(eval $(foreach e,$(EXPRS),$(call exec-test,$(e))))
 
-test: $(foreach a,$(ARCHS),test_$(a)) test_expr driver-test unit-test
+test: $(foreach a,$(ARCHS),test_$(a)) test_expr driver-test tracer-test unit-test
 
 driver-test:
 	$(MAKE) -C driver test
+
+tracer-test:
+	$(MAKE) -C tracer test
 
 unit-test:
 	$(MAKE) -C unit test

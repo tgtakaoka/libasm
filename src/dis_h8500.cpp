@@ -68,7 +68,8 @@ void DisH8500::outImm8(StrBuffer &out, uint8_t val) const {
 
 void DisH8500::outAbs8(StrBuffer &out, uint8_t addr) const {
     out.letter('@');
-    outAbsAddr(out, addr, 8);
+    // An offset into the page BR selects at run time, not an address.
+    outAbsAddr(out, addr, 8, SPACE_NONE);
     out.text_P(":8");
 }
 
@@ -77,7 +78,14 @@ void DisH8500::outAbs16(DisInsn &insn, StrBuffer &out) const {
     // @aa:16 encodes only the 16-bit field; its high byte comes from a page
     // register at run time, so print it at its true 16-bit width rather than
     // zero-padded to the (24-bit) address width in maximum mode.
-    outAbsAddr(out, insn.readUint16Be(), 16);
+    const auto aa = insn.readUint16Be();
+    // JMP/JSR take the page from CP, the page of this instruction.
+    const auto target = (insn.address() & ~UINT32_C(0xFFFF)) | aa;
+    if (const auto *label = lookup(target, addressWidth(), SPACE_PROGRAM)) {
+        out.rtext(label);
+    } else {
+        outAbsAddr(out, aa, 16, SPACE_NONE);
+    }
     out.text_P(":16");
 }
 
@@ -332,7 +340,11 @@ void DisH8500::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) const
         if (target > max)
             insn.setError(out, OVERFLOW_RANGE);
         out.letter('@');
-        outHex(out, target, 24);
+        if (const auto *label = lookup(target, addressWidth(), SPACE_PROGRAM)) {
+            out.rtext(label);
+        } else {
+            outHex(out, target, 24);
+        }
         // PJMP/PJSR have only the @aa:24 form; a page-0 (<=0xFFFF) address would
         // otherwise re-parse as @aa:16 (which they reject), so make it explicit.
         out.text_P(":24");

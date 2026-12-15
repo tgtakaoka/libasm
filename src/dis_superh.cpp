@@ -192,7 +192,7 @@ void DisSuperH::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) cons
         // Emit the bare target (manual table 3-1 "symbol" form), never the
         // "@(disp,PC)" notation: a label if one is defined at the target,
         // otherwise the absolute address ("$+N" under --relative).
-        if (const auto *label = lookup(target, config().addressWidth())) {
+        if (const auto *label = lookup(target, config().addressWidth(), SPACE_PROGRAM)) {
             out.rtext(label);
         } else {
             outRelAddr(out, target, insn.address(), word ? 9 : 10);
@@ -225,7 +225,7 @@ void DisSuperH::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) cons
         const auto d = static_cast<int8_t>(opc & 0xFF);
         const auto target =
                 static_cast<Config::uintptr_t>(insn.address() + 4 + static_cast<int32_t>(d) * 2);
-        if (const auto *label = lookup(target, config().addressWidth())) {
+        if (const auto *label = lookup(target, config().addressWidth(), SPACE_PROGRAM)) {
             out.rtext(label);
         } else {
             outRelAddr(out, target, insn.address(), 9);

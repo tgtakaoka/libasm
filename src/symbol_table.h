@@ -25,8 +25,20 @@ struct Functor;
 struct StrScanner;
 struct Value;
 
+/**
+ * Address space of an address operand. Program space, where instructions
+ * are, is common; each architecture numbers its other spaces from 1.
+ */
+enum AddressSpace : uint8_t {
+    SPACE_PROGRAM = 0,
+};
+
 struct SymbolTable {
     virtual const char *lookupValue(const Value &) const { return nullptr; }
+    /** Disassembler lookup of an address operand in |space|. */
+    virtual const char *lookupAddress(const Value &val, uint8_t /* space */) const {
+        return lookupValue(val);
+    }
     virtual bool hasSymbol(const StrScanner &symbol) const = 0;
     virtual const Value *lookupSymbol(const StrScanner &symbol) const = 0;
     virtual const Functor *lookupFunction(const StrScanner &symbol) const = 0;

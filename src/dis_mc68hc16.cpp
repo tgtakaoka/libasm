@@ -95,7 +95,7 @@ void DisMc68HC16::decodeExtended(DisInsn &insn, StrBuffer &out, AddrMode mode) c
         addr <<= 16;
         addr |= insn.readUint16();
     }
-    const auto label = lookup(addr);
+    const auto label = lookup(addr, 0, SPACE_PROGRAM);
     if (label) {
         out.rtext(label);
     } else {

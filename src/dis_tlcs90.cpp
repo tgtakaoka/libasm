@@ -78,6 +78,13 @@ Error DisTlcs90::readOperand(DisInsn &insn, AddrMode mode, Operand &op) const {
     return op.getError();
 }
 
+StrBuffer &DisTlcs90::outAddress(StrBuffer &out, uint32_t addr, uint8_t bits) const {
+    const auto label = lookup(addr, bits, SPACE_PROGRAM);
+    if (label)
+        return out.rtext(label);
+    return outHex(out, addr, bits);
+}
+
 void DisTlcs90::decodeRelative(
         DisInsn &insn, StrBuffer &out, AddrMode mode, const Operand &op) const {
     const auto delta = signExtend(op.val.getUnsigned(), mode == M_REL8 ? 8 : 16);
@@ -111,13 +118,13 @@ void DisTlcs90::decodeOperand(
         outHex(out, val16, 8);
         break;
     case M_IMM16:
-        outHex(out, val16, 16);
+        outAddress(out, val16, 16);
         break;
     case M_DIR:
         val16 |= 0xFF00;
         /* Fall-through */
     case M_EXT:
-        outHex(out.letter('('), val16, 16).letter(')');
+        outAddress(out.letter('('), val16, 16).letter(')');
         break;
     case M_REL8:
     case M_REL16:

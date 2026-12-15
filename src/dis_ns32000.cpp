@@ -432,8 +432,8 @@ void DisNs32000::decodeGeneric(DisInsn &insn, StrBuffer &out, AddrMode mode, Opr
         if (reg == REG_PC) {
             const auto target = insn.address() + disp.val32;
             insn.setErrorIf(out, checkAddr(target));
-            if (_gnuAs) {
-                outAbsAddr(out, target);
+            if (_gnuAs || lookup(target, 0, SPACE_PROGRAM)) {
+                outAbsAddr(out, target);  // target(PC)
             } else {
                 out.letter(_curSym);
                 if (disp.val32 > 0)
