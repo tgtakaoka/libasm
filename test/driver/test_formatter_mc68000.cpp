@@ -152,9 +152,44 @@ empty:  dc.w    ''
 )");
 }
 
+void test_duplicate_label_align() {
+    PREP_ASM(mc68000::AsmMc68000, MotorolaDirective);
+
+    driver.setUpperHex(true);
+    driver.setLineNumber(true);
+
+    ASM("mc68000",
+            R"(        org     $1001
+word:   dc.w    $1234
+        dc.b    1
+word:   dc.w    word
+        dc.b    1
+word:   ds.w    1
+        dc.b    1
+word:   dc.l    ahead
+        dc.l    word
+ahead:  nop
+)",
+            R"(       1/    1001 :                            org     $1001
+       2/    1002 : 1234               word:   dc.w    $1234
+       3/    1004 : 01                         dc.b    1
+mc68000:4:1: error: Duplicate label: "word:   dc.w    word"
+       4/    1006 : 1002               word:   dc.w    word
+       5/    1008 : 01                         dc.b    1
+mc68000:6:1: error: Duplicate label: "word:   ds.w    1"
+       6/    100A :                    word:   ds.w    1
+       7/    100C : 01                         dc.b    1
+mc68000:8:1: error: Duplicate label: "word:   dc.l    ahead"
+       8/    100E : 0000 0000          word:   dc.l    ahead
+       9/    1012 : 0000 1002                  dc.l    word
+      10/    1016 : 4E71               ahead:  nop
+)");
+}
+
 void run_tests() {
     RUN_TEST(test_asm_mc68000);
     RUN_TEST(test_label_align);
+    RUN_TEST(test_duplicate_label_align);
     RUN_TEST(test_dis_mc68000);
 }
 
