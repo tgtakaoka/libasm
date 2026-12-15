@@ -164,6 +164,12 @@ uint8_t fieldBits(uint8_t s) {
     return s == 1 ? 8 : s == 2 ? 16 : 32;
 }
 
+// Whether |base| + |disp| wraps around the address space, which the assembler
+// accepts only for a 32-bit displacement.
+bool wrapsAround(uint32_t base, int32_t disp, uint8_t bits) {
+    return bits != 32 && (disp < 0) != (base + disp < base);
+}
+
 // Smallest signed field width (8/16/32 bits) that holds |value|, mirroring the
 // assembler auto-size (asm_h16.cpp pickDispSize).
 uint8_t naturalLen(int32_t value) {
@@ -357,12 +363,9 @@ void DisH16::decodeEa(
                 // ext1: [1|0|Sd|0000]
                 requireZero(insn, ext1, 0x4F);
                 const auto disp = sd != 0 ? readSignedDisp(insn, sd) : 0;
-                const auto target = static_cast<uint32_t>(
-                        insn.address() + insn.length() + disp);
                 out.letter('@').letter('(');
                 if (sd != 0) {
-                    outHex(out, target, 32, false);
-                    outAutoLen(out, disp, fieldBits(sd));
+                    outPcTarget(insn, out, disp, sd);
                     out.letter(',');
                 }
                 out.text_P(TEXT_REG_PC);
@@ -373,12 +376,9 @@ void DisH16::decodeEa(
                 const auto ext2 = insn.readByte();
                 const auto longIdx = (ext1 & 0x40) != 0;
                 const auto disp = sd != 0 ? readSignedDisp(insn, sd) : 0;
-                const auto target = static_cast<uint32_t>(
-                        insn.address() + insn.length() + disp);
                 out.letter('@').letter('(');
                 if (sd != 0) {
-                    outHex(out, target, 32, false);
-                    outAutoLen(out, disp, fieldBits(sd));
+                    outPcTarget(insn, out, disp, sd);
                     out.letter(',');
                 }
                 outIndex(insn, out, ext2, longIdx);
@@ -417,6 +417,16 @@ void DisH16::decodeEa(
     }
 }
 
+// The address a PC-relative EA computes.
+void DisH16::outPcTarget(DisInsn &insn, StrBuffer &out, int32_t disp, uint8_t sd) const {
+    const auto base = insn.address() + insn.length();
+    const auto target = static_cast<uint32_t>(base + disp);
+    if (wrapsAround(base, disp, fieldBits(sd)))
+        insn.setErrorIf(out, OVERFLOW_RANGE);
+    outHex(out, target, 32, false);
+    outAutoLen(out, disp, fieldBits(sd));
+}
+
 void DisH16::outIndex(DisInsn &insn, StrBuffer &out, uint8_t ext, bool longIdx) const {
     requireZero(insn, ext, 0xC0);  // ext: [00|Sf|Xm]
     const auto sf = (ext >> 4) & 0x03;
@@ -450,7 +460,8 @@ void DisH16::decodeBranch(DisInsn &insn, StrBuffer &out, OprSize sz) const {
     }
     const auto base = insn.address() + insn.length();
     const auto target = static_cast<Config::uintptr_t>(base + delta);
-    insn.setErrorIf(out, checkAddr(target));
+    if (wrapsAround(base, delta, width))
+        insn.setErrorIf(out, OVERFLOW_RANGE);
     outRelAddr(out, target, insn.address(), width);
 }
 
