@@ -172,7 +172,7 @@ int AsmCommander::assemble() {
         }
     }
 
-    return errors;
+    return errors ? 1 : 0;
 }
 
 bool AsmCommander::defaultDirective() {
