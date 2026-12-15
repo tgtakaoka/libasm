@@ -828,11 +828,28 @@ void test_advanced_mode() {
 }
 
 void test_data_constant() {
-    // .DATA defaults to word, big-endian; strings not allowed.
+    // .DATA defaults to word, big-endian; strings not allowed, but a character
+    // constant is an integer.
     TEST(".data H'1234, H'5678", 0x1234, 0x5678);
     TEST(".data.w H'8000", 0x8000);
     TEST(".data.b H'AB, H'CD", 0xABCD);
     TEST(".data.l H'12345678", 0x1234, 0x5678);
+    TEST(".data.b -128, 255",                0x80FF);
+    BERRT(".data.b 256",     OVERFLOW_RANGE, "256",      0x00);
+    BERRT(".data.b -129",    OVERFLOW_RANGE, "-129",     0x7F);
+    TEST(".data.w -32768, 65535",            0x8000, 0xFFFF);
+    ERRT(".data.w 65536",    OVERFLOW_RANGE, "65536",    0x0000);
+    ERRT(".data.w -32769",   OVERFLOW_RANGE, "-32769",   0x7FFF);
+    ERRT(".data 65536",      OVERFLOW_RANGE, "65536",    0x0000);
+    TEST(".data.l -1",                       0xFFFF, 0xFFFF);
+    TEST(R"(.data.b "A", "B")",              0x4142);
+    BERRT(R"(.data.b "AB")", OVERFLOW_RANGE, R"("AB")",  0x42);
+    TEST(R"(.data.w "AB", "A")",             0x4142, 0x0041);
+    TEST(R"(.data "A")",                     0x0041);
+    ERRT(R"(.data.w "ABC")", OVERFLOW_RANGE, R"("ABC")", 0x4243);
+    TEST(R"(.data.l "A")",                   0x0000, 0x0041);
+    TEST(R"(.data.l "ABC", "ABCD")",         0x0041, 0x4243, 0x4142, 0x4344);
+    ERRT(R"(.data.l "ABCDE")", ILLEGAL_CONSTANT, R"("ABCDE")");
     // Word and longword data align to an even address.
     ATEST(0x1001, ".data.b H'12, H'34",          0x1234);
     CTEST(0x1001, 0x1002, ".data H'1234",        0x1234);
