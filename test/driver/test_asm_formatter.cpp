@@ -135,11 +135,60 @@ z80:5:1: error: Duplicate label: "var1    equ   1234H"
        5/       0 :                    var1    equ   1234H
        6/       0 : =3456              var1    var   3456H
        7/    1234 :                            org   1234H
+z80:8:1: error: Duplicate label: "label1  set   0, b  ; Z80 has SET instruction"
        8/    1234 : CB C0              label1  set   0, b  ; Z80 has SET instruction
 z80:9:1: error: Duplicate label: "var1"
        9/    1236 :                    var1
       10/    1236 : 18 FE              label2  jr    label2
       11/    1238 : 38 12              label3  defw  label3
+)");
+}
+
+void test_duplicate_label() {
+    PREP_ASM(mc6809::AsmMc6809, MotorolaDirective);
+
+    driver.setUpperHex(true);
+    driver.setLineNumber(true);
+
+    ASM("mc6809",
+            R"(const   equ   5
+var     set   6
+        org   $1000
+label:  nop
+label:  nop
+label   fcb   1
+label:  rmb   2
+label:  jmp   ahead
+label:  lda   <$1234,
+const:  nop
+var:    nop
+        jmp   label
+        lda   #const
+        lda   #var
+ahead:  rts
+)",
+            R"(       1/       0 : =5                 const   equ   5
+       2/       0 : =6                 var     set   6
+       3/    1000 :                            org   $1000
+       4/    1000 : 12                 label:  nop
+mc6809:5:1: error: Duplicate label: "label:  nop"
+       5/    1001 : 12                 label:  nop
+mc6809:6:1: error: Duplicate label: "label   fcb   1"
+       6/    1002 : 01                 label   fcb   1
+mc6809:7:1: error: Duplicate label: "label:  rmb   2"
+       7/    1003 :                    label:  rmb   2
+mc6809:8:1: error: Duplicate label: "label:  jmp   ahead"
+       8/    1005 : 0E 00              label:  jmp   ahead
+mc6809:9:1: error: Duplicate label: "label:  lda   <$1234,"
+       9/    1007 :                    label:  lda   <$1234,
+mc6809:10:1: error: Duplicate label: "const:  nop"
+      10/    1007 : 12                 const:  nop
+mc6809:11:1: error: Duplicate label: "var:    nop"
+      11/    1008 : 12                 var:    nop
+      12/    1009 : 7E 10 00                   jmp   label
+      13/    100C : 86 05                      lda   #const
+      14/    100E : 86 06                      lda   #var
+      15/    1010 : 39                 ahead:  rts
 )");
 }
 
@@ -470,6 +519,7 @@ void run_tests() {
     RUN_TEST(test_symbols_mc6809);
     RUN_TEST(test_symbols_ins8060);
     RUN_TEST(test_symbols_z80);
+    RUN_TEST(test_duplicate_label);
     RUN_TEST(test_undefined);
     RUN_TEST(test_switch_cpu);
     RUN_TEST(test_set_option);
