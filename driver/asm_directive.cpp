@@ -79,6 +79,7 @@ uint32_t AsmDirective::currentLocation() const {
 
 Error AsmDirective::encode(StrScanner &scan, Insn &insn, Context &context) {
     setOK();
+    resetAt();  // it may point into an include file already closed
     _assembler.setCurrentLocation(insn.address());
 
     const auto &parser = _assembler.parser();
@@ -181,7 +182,7 @@ Error AsmDirective::defineVariable(StrScanner &scan, Context &context) {
 
 Error AsmDirective::setVariable(StrScanner &scan, Context &context) {
     if (context.label.size())
-        return setError(ILLEGAL_LABEL);
+        return setError(context.label, ILLEGAL_LABEL);
     auto p = scan;
     StrScanner symbol;
     if (_assembler.parser().readSymbol(p, symbol) != OK)
@@ -242,7 +243,7 @@ Error AsmDirective::includeFile(StrScanner &scan, Context &context) {
 Error AsmDirective::defineFunction(StrScanner &scan, Context &context) {
     auto &name = context.label;
     if (name.size() == 0)
-        return setError(MISSING_LABEL);
+        return setError(scan, MISSING_LABEL);
 
     const auto &parser = _assembler.parser();
     FunctionStore::Parameters params;
@@ -273,7 +274,7 @@ Error AsmDirective::switchCpu(StrScanner &scan, Context &context) {
     scan = name.takeWhile([](char s) { return !isspace(s); });
     std::string cpu(name.str(), name.size());
     if (!_switcher->setCpu(cpu.c_str()))
-        return setError(UNSUPPORTED_CPU);
+        return setError(name, UNSUPPORTED_CPU);
     return setOK();
 }
 
