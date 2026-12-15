@@ -558,6 +558,9 @@ void test_2op() {
     TEST("AND", "R0, R1",     0x02810000);
     TEST("AND", "R1, R1",     0x02810001);
     TEST("AND", "AR0, R1",    0x02810008);
+    TEST("AND", "RC, R1",     0x0281001B);
+    ERRT("AND", ", R1", ILLEGAL_REGISTER, ", R1", 0x0281001C);
+    ERRT("AND", ", R1", ILLEGAL_REGISTER, ", R1", 0x0281001F);
     TEST("AND", "0, R5",      0x02E50000);
     TEST("AND", "8000H, R6",  0x02E68000);
     TEST("AND", "0FFFFH, R7", 0x02E7FFFF);
@@ -1682,6 +1685,7 @@ void test_program() {
 
     TEST("NOP", "R0",           0x0C800000);
     TEST("NOP", "AR0",          0x0C800008);
+    ERRT("NOP", "", ILLEGAL_REGISTER, "", 0x0C80001C);
     ERRT("NOP", "@000001H", ILLEGAL_OPERAND_MODE, "@000001H", 0x0CA00001);
     TEST("NOP", "*+AR1(2)",     0x0CC00102);
     TEST("NOP", "*-AR2(3)",     0x0CC00A03);
