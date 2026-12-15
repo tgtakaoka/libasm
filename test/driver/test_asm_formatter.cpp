@@ -461,6 +461,39 @@ mc6809:5:18: error: Include file not found: "data/not-exist.inc""
 )");
 }
 
+void test_error_position() {
+    PREP_ASM(ins8060::AsmIns8060, NationalDirective);
+
+    TestReader inc("error.inc");
+    sources.add(inc);
+    inc.add("        foo");
+
+    driver.setLineNumber(true);
+
+    // An error must not show the position of an earlier one.
+    ASM("ins8060",
+            R"(        include "error.inc"
+        cpu   bogus
+        nop
+        cpu   bogus ; comment
+label:  .set  var, 1
+        function x, x
+)",
+            R"(       1/       0 :                            include "error.inc"
+error.inc:1:9: error: Unknown instruction: "foo"
+(1)    1/       0 :                            foo
+ins8060:2:15: error: Unsupported CPU: "bogus"
+       2/       0 :                            cpu   bogus
+       3/       0 : 08                         nop
+ins8060:4:15: error: Unsupported CPU: "bogus ; comment"
+       4/       1 :                            cpu   bogus ; comment
+ins8060:5:1: error: Illegal label: "label:  .set  var, 1"
+       5/       1 :                    label:  .set  var, 1
+ins8060:6:18: error: Missing label: "x, x"
+       6/       1 :                            function x, x
+)");
+}
+
 void test_end() {
     PREP_ASM(mc6809::AsmMc6809, MotorolaDirective);
 
@@ -527,6 +560,7 @@ void run_tests() {
     RUN_TEST(test_function);
     RUN_TEST(test_forward_labels);
     RUN_TEST(test_include);
+    RUN_TEST(test_error_position);
     RUN_TEST(test_end);
     RUN_TEST(test_end_intel);
 }
