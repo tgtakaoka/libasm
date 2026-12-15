@@ -1,6 +1,7 @@
 # Ninja build script for libasm/driver/test
 # Variable root should be set before subninja
 
+build test_asm_commander.o: cxx test_asm_commander.cpp
 build test_asm_formatter.o: cxx test_asm_formatter.cpp
 build test_bin_memory.o:    cxx test_bin_memory.cpp
 build test_dis_formatter.o: cxx test_dis_formatter.cpp
