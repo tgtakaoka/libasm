@@ -178,7 +178,7 @@ void DisMc68HC12::decodeIndexed(DisInsn &insn, StrBuffer &out, Config::opcode_t 
 
 void DisMc68HC12::decodeDirectPage(DisInsn &insn, StrBuffer &out) const {
     const uint8_t dir = insn.readByte();
-    const auto label = lookup(dir);
+    const auto label = lookup(dir, 0, SPACE_PROGRAM);
     if (_gnuAs)
         out.letter('*');
     if (label) {
@@ -192,7 +192,7 @@ void DisMc68HC12::decodeDirectPage(DisInsn &insn, StrBuffer &out) const {
 
 void DisMc68HC12::decodeExtended(DisInsn &insn, StrBuffer &out) const {
     const Config::uintptr_t addr = insn.readUint16();
-    const auto label = lookup(addr);
+    const auto label = lookup(addr, 0, SPACE_PROGRAM);
     if (label) {
         if (!_gnuAs)
             out.letter('>');

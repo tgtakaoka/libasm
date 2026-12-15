@@ -3,7 +3,7 @@
 root = ..
 cxx      = g++
 cxxflags = -std=c++14 -Wall -O ${debug_flags}
-cppflags = -I${root}/src -I${root}/driver
+cppflags = -I${root}/src -I${root}/driver -I${root}/tracer
 
 rule cxx
   deps    = gcc
@@ -15,6 +15,7 @@ rule link
 
 subninja ${root}/cli/ninja.rules
 subninja ${root}/driver/ninja.rules
+subninja ${root}/tracer/ninja.rules
 subninja ${root}/src/ninja.rules
 
 build asm: link asm.o $
@@ -72,6 +73,15 @@ build asm: link asm.o $
 build dis: link dis.o $
   bin_decoder.o bin_encoder.o bin_memory.o config_base.o dis_base.o $
   dis_commander.o dis_driver.o dis_formatter.o error_reporter.o $
+  dis_tracer.o dis_flow.o flow_am29000.o flow_c166.o flow_cdp1802.o $
+  flow_cp1600.o flow_f3850.o flow_h16.o flow_h8300.o flow_h8500.o $
+  flow_i8048.o flow_i8051.o flow_i8080.o flow_i8086.o flow_i8096.o $
+  flow_i960.o flow_ins8060.o flow_ins8070.o flow_mc6800.o flow_mc68000.o $
+  flow_mc6805.o flow_mc6809.o flow_mc68hc12.o flow_mc68hc16.o flow_mn1610.o $
+  flow_mos6502.o flow_ns32000.o flow_pdp11.o flow_pdp8.o flow_scn2650.o $
+  flow_superh.o flow_tlcs90.o flow_tlcs900.o flow_tms320.o flow_tms320f.o $
+  flow_tms370.o flow_tms7000.o flow_tms9900.o flow_v850.o flow_z280.o $
+  flow_z380.o flow_z8.o flow_z80.o flow_z8000.o $
   file_printer.o file_reader.o formatters.o insn_base.o intel_hex.o $
   list_formatter.o moto_srec.o option_base.o reg_base.o str_buffer.o $
   str_scanner.o text_common.o value.o value_formatter.o $

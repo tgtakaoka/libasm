@@ -149,6 +149,10 @@ It can read Intel HEX or Motorola S-Record input.
       -l <list>        : list file
       <input>          : file can be Motorola S-Record or Intel HEX format
       -A start[,end]   : disassemble start address and optional end address
+      -T               : trace code from reset address
+      --entry=<addr>   : trace code from entry address, can be repeated
+      --hints=<file>   : trace code with hints file
+      --prefix=<label> : label prefix for traced addresses, default L
       -r               : use program counter relative notation
       -h               : use lower case letter for hexadecimal
       -u               : use upper case letter for output
@@ -206,6 +210,52 @@ It can read Intel HEX or Motorola S-Record input.
       --use32          : 32-bit program model (bool: 8086)
       --work-register  : prefer work register name than alias address (bool: Z8)
       --zilog-syntax   : Use Zilog syntax (bool: 8080)
+
+### Tracing disassembly
+
+With `-T`, the disassembler follows control flow from the reset address
+instead of decoding every byte in order. Only reached bytes are printed as
+instructions, the rest as data, and branch targets and pointers into the
+image become labels, so the output reassembles at another origin.
+
+    dis -C 6502 -T -o rom.asm rom.hex
+    dis -C z80 --entry=0x8000 --entry=0x8100 -o prog.asm prog.hex
+
+The reset address is where the CPU starts, such as 0000H on the Z80, or
+what the reset vector in the image holds, such as the one at `$FFFC` on the
+6502. Options that change the CPU mode change it too: an i80386 boot ROM
+needs `--use16`, and a 68HC05 with 64kB of memory `--pc-bits=16`. An image
+without the reset address is traced from its first address.
+
+`--entry=<addr>` starts from that address instead, and can be repeated. Add
+`-T` to start from the reset address as well.
+
+Code reached only through a computed jump or a table needs an entry of its
+own. `--hints=<file>` reads entries and other hints from a file, one per line,
+with numbers in C notation and `;` or `#` starting a comment. Without an
+entry or a code pointer in it, tracing starts as `-T` does.
+
+    entry   ADDR [NAME]   ; trace from ADDR, labelled NAME
+    label   ADDR NAME     ; name ADDR without tracing it
+    data    ADDR LEN      ; never trace LEN units at ADDR
+    codeptr SITE [COUNT [OFFSET]]
+                          ; COUNT pointers at SITE to code, e.g. a vector table;
+                          ; each target is OFFSET past the pointer, like 1 for
+                          ; a 6502 table for RTS
+    ptr     SITE [COUNT]  ; COUNT pointers at SITE, printed as labels
+    noreturn ADDR         ; a call to ADDR, or the call at ADDR, doesn't return
+    inline  ADDR LEN [ptr|codeptr]
+                          ; a call to ADDR returns past LEN units of data
+                          ; that follow it, the first a pointer if given
+
+Labels the tracer makes are `L` followed by the address in hexadecimal;
+`--prefix=<label>` changes the `L`. A path that runs into data or into the
+middle of an instruction is reported on the standard error, unless the
+instruction only skips the ones it covers, as `FCB $8C` (`CMPX #`) does
+on the 6809; that opcode is printed as data.
+Instructions that change an operand size mode, such as `REP`/`SEP` on the
+65816, change it along their path, and the output gets the directive that
+tells the assembler, such as `longa on`.
 
 ## Supported host environment
 

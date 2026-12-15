@@ -40,7 +40,7 @@ DisTms370::DisTms370(const ValueFormatter::Plugins &plugins)
 
 StrBuffer &DisTms370::outPortAddr(StrBuffer &out, uint_fast8_t port) const {
     const auto addr = UINT16_C(0x1000) + port;
-    auto label = lookup(addr, addressWidth());
+    auto label = lookup(addr, addressWidth(), SPACE_PERIPHERAL);
     if (label) {
         return out.rtext(label);
     } else {
@@ -52,7 +52,7 @@ void DisTms370::decodeRegister(DisInsn &insn, StrBuffer &out) const {
     // A register that is encoded in an operand byte is shown as Rn (including
     // R0/R1); only the opcode-implicit A/B operands (M_A/M_B) are shown as A/B.
     const auto regno = insn.readByte();
-    const auto label = lookup(regno, addressWidth());
+    const auto label = lookup(regno, addressWidth(), SPACE_REGISTER);
     if (label) {
         out.rtext(label);
     } else {

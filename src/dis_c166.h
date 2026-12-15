@@ -24,6 +24,12 @@
 namespace libasm {
 namespace c166 {
 
+/** Address spaces besides SPACE_PROGRAM. */
+enum Space : uint8_t {
+    SPACE_DATA = 1,  // 16-bit data address: mem through a DPP, SFR, ESFR, bitoff word
+    SPACE_FAR = 2,   // code offset in a segment other than 0
+};
+
 struct DisC166 final : Disassembler, Config {
     DisC166(const ValueFormatter::Plugins &plugins = defaultPlugins());
 

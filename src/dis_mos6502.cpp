@@ -109,7 +109,7 @@ void DisMos6502::decodeAbsoluteLong(DisInsn &insn, StrBuffer &out) const {
     if (insn.opCode() == TableMos6502::JSL) {
         outAbsAddr(out, target);
     } else {
-        const auto label = lookup(target);
+        const auto label = lookup(target, 0, SPACE_PROGRAM);
         if (label) {
             out.letter('>').letter('>').rtext(label);
         } else {
@@ -122,7 +122,7 @@ void DisMos6502::decodeAbsoluteLong(DisInsn &insn, StrBuffer &out) const {
 
 void DisMos6502::decodeAbsolute(DisInsn &insn, StrBuffer &out) const {
     const auto addr = insn.readUint16();
-    const auto label = lookup(addr);
+    const auto label = lookup(addr, 0, SPACE_PROGRAM);
     if (label) {
         out.letter('>').rtext(label);
     } else {
@@ -134,7 +134,7 @@ void DisMos6502::decodeAbsolute(DisInsn &insn, StrBuffer &out) const {
 
 void DisMos6502::decodeDirectPage(DisInsn &insn, StrBuffer &out) const {
     const auto zp = insn.readByte();
-    const auto label = lookup(zp);
+    const auto label = lookup(zp, 0, SPACE_PROGRAM);
     if (label) {
         out.letter('<').rtext(label);
     } else {

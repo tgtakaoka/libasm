@@ -130,7 +130,7 @@ void DisMn1610::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode) cons
         outDec(out, opc & 0xFF, 8);
         break;
     case M_IOA:
-        outAbsAddr(out, opc & 0xFF, 8);
+        outAbsAddr(out, opc & 0xFF, 8, SPACE_IO);
         break;
     case M_ILVL:
         outDec(out, opc & 3, 2);

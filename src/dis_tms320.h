@@ -24,6 +24,12 @@
 namespace libasm {
 namespace tms320 {
 
+/** Address spaces besides SPACE_PROGRAM. */
+enum Space : uint8_t {
+    SPACE_DATA = 1,  // data memory
+    SPACE_IO = 2,    // I/O ports
+};
+
 struct DisTms320 final : Disassembler, Config {
     DisTms320(const ValueFormatter::Plugins &plugins = defaultPlugins());
 

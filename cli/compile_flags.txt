@@ -3,3 +3,4 @@
 -std=c++14
 -I../src
 -I../driver
+-I../tracer

@@ -83,7 +83,7 @@ void DisH8300::decodeAbsolute(DisInsn &insn, StrBuffer &out, AddrMode mode, OprP
     if (mode == M_MIND8)
         out.letter('@');
     const auto outBits = (advancedMode() && (addr & 0xFF0000) != 0) ? 24 : 16;
-    const auto *label = lookup(addr, addressWidth());
+    const auto *label = lookup(addr, addressWidth(), SPACE_PROGRAM);
     if (label) {
         out.rtext(label).letter(':').int16(bits);
     } else {
@@ -266,7 +266,7 @@ void DisH8300::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode, OprPo
             addr = (static_cast<uint32_t>(hi & 0xFF) << 16) | insn.readUint16();
         }
         out.letter('@');
-        const auto *label = lookup(addr, bits == 32 ? ADDRESS_32BIT : ADDRESS_24BIT);
+        const auto *label = lookup(addr, bits == 32 ? ADDRESS_32BIT : ADDRESS_24BIT, SPACE_PROGRAM);
         if (label)
             out.rtext(label);
         else

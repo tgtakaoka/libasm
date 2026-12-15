@@ -167,6 +167,14 @@ StrBuffer &outPairReg(StrBuffer &out, uint8_t num, bool indir = false) {
     return outRegName(out, reg);
 }
 
+/** LDE accesses external data memory; JP, CALL and LDC program memory. */
+uint8_t memorySpace(const DisInsn &insn) {
+    const auto format = insn.postFormat();
+    if (format == PF1_1 || format == PF4_1)
+        return SPACE_DATA;
+    return SPACE_PROGRAM;
+}
+
 }  // namespace
 
 StrBuffer &DisZ8::outRegAddr(StrBuffer &out, uint8_t addr, bool indir) const {
@@ -174,12 +182,12 @@ StrBuffer &DisZ8::outRegAddr(StrBuffer &out, uint8_t addr, bool indir) const {
         return outWorkReg(out, addr & 0xF, indir);
     if (indir)
         out.letter('@');
-    const auto label = lookup(addr);
+    const auto label = lookup(addr, 0, SPACE_REGISTER);
     if (label)
         return out.letter('>').text(label);
     if (addr < 16 && !indir)
         out.letter('>');
-    return outAbsAddr(out, addr, 8);
+    return outAbsAddr(out, addr, 8, SPACE_REGISTER);
 }
 
 StrBuffer &DisZ8::outPairAddr(StrBuffer &out, uint8_t addr, bool indir) const {
@@ -187,12 +195,12 @@ StrBuffer &DisZ8::outPairAddr(StrBuffer &out, uint8_t addr, bool indir) const {
         return outPairReg(out, addr & 0xF, indir);
     if (indir)
         out.letter('@');
-    const auto label = lookup(addr);
+    const auto label = lookup(addr, 0, SPACE_REGISTER);
     if (label)
         return out.letter('>').text(label);
     if (addr < 16 && !indir)
         out.letter('>');
-    return outAbsAddr(out, addr, 8);
+    return outAbsAddr(out, addr, 8, SPACE_REGISTER);
 }
 
 void DisZ8::decodeWorkReg(DisInsn &insn, StrBuffer &out, Operand &op) const {
@@ -222,14 +230,14 @@ void DisZ8::decodeRegAddr(DisInsn &insn, StrBuffer &out, Operand &op) const {
         out.letter('@');
     if (op.getError())
         insn.setError(out, op);
-    const auto label = lookup(op.val16);
+    const auto label = lookup(op.val16, 0, SPACE_REGISTER);
     if (label) {
         out.rtext(label);
         return;
     }
     if (op.val16 < 16 && (op.mode == M_R || op.mode == M_RR))
         out.letter('>');
-    outAbsAddr(out, op.val16, 8);
+    outAbsAddr(out, op.val16, 8, SPACE_REGISTER);
 }
 
 void DisZ8::decodeImmediate(DisInsn &insn, StrBuffer &out, Operand &op) const {
@@ -269,7 +277,7 @@ void DisZ8::decodeIndexed(DisInsn &insn, StrBuffer &out, Operand &op) const {
     if (op.getError())
         insn.setError(out, op);
     if (op.mode == M_XL) {
-        outAbsAddr(out, op.val16);
+        outAbsAddr(out, op.val16, 0, memorySpace(insn));
     } else if (op.mode == M_XS) {
         const auto disp = static_cast<int8_t>(op.val16);
         if (disp > 0)
@@ -310,7 +318,7 @@ void DisZ8::decodeOperand(DisInsn &insn, StrBuffer &out, Operand &op) const {
     case M_DA:
         if (op.getError())
             insn.setErrorIf(out, op);
-        outAbsAddr(out, op.val16);
+        outAbsAddr(out, op.val16, 0, memorySpace(insn));
         break;
     case M_X:
     case M_XS:

@@ -38,6 +38,8 @@ struct DisFormatter : ListFormatter::Provider {
     void setCpu(const char *cpu);
     void setOption(const char *name, const char *value);
     Error setOrigin(uint32_t origin);
+    void setLabel(uint32_t addr, const char *label, char end = ':');
+    void setDirective(uint32_t addr, const char *name);
 
     Insn &insn() { return _insn; }
     StrBuffer &operands() { return _operands; }
@@ -54,6 +56,8 @@ protected:
     StrBuffer _operands;
     ErrorAt _error;
     const char *_continueMark_P;
+    const char *_label;
+    char _labelEnd;
 
     bool _uppercase;
     bool _errorMessage;

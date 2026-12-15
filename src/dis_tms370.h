@@ -24,6 +24,12 @@
 namespace libasm {
 namespace tms370 {
 
+/** Address spaces besides SPACE_PROGRAM. */
+enum Space : uint8_t {
+    SPACE_REGISTER = 1,    // register file R0-R255 at 0000-00FF
+    SPACE_PERIPHERAL = 2,  // peripheral file P0-P255 at 1000-10FF
+};
+
 struct DisTms370 final : Disassembler, Config {
     DisTms370(const ValueFormatter::Plugins &plugins = defaultPlugins());
 

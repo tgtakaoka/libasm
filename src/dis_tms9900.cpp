@@ -74,7 +74,11 @@ void DisTms9900::decodeModeReg(DisInsn &insn, StrBuffer &out, uint8_t modeReg) c
     const auto addr = insn.readUint16();
     if (reg == 0)
         insn.setErrorIf(out, checkAddr(addr, !insn.byteOp()));
-    outHex(out, addr, 16);
+    if (reg == 0 && lookup(addr, 16, SPACE_PROGRAM)) {
+        outAbsAddr(out, addr, 16);  // symbolic memory address
+    } else {
+        outHex(out, addr, 16);
+    }
     if (reg != 0)
         outRegName(out.letter('('), reg).letter(')');
 }

@@ -21,6 +21,7 @@
 #include <string>
 
 #include "bin_decoder.h"
+#include "dis_tracer.h"
 #include "file_printer.h"
 #include "file_reader.h"
 
@@ -28,6 +29,7 @@ namespace libasm {
 namespace cli {
 
 using namespace libasm::driver;
+using namespace libasm::tracer;
 
 DisCommander::DisCommander(std::initializer_list<Disassembler *> disassemblers)
     : _driver(disassemblers) {}
@@ -98,9 +100,42 @@ int DisCommander::disassemble() {
     _driver.setUpperHex(_upper_hex);
     _driver.setUppercase(_uppercase);
 
-    _driver.disassemble(memory, _input_name, output, listout, FilePrinter::STDERR);
-
-    return 0;
+    if (!_trace) {
+        _driver.disassemble(memory, _input_name, output, listout, FilePrinter::STDERR);
+        return 0;
+    }
+    auto &dis = *_driver.current();
+    const auto flow = searchFlowTable(dis.config().cpu_P());
+    if (flow == nullptr) {
+        fprintf(stderr, "Can't trace %s\n", dis.config().cpu_P());
+        return 1;
+    }
+    DisTracer tracer(dis, *flow, memory);
+    for (auto &opt : _options)
+        tracer.setOption(opt.first.c_str(), opt.second.c_str());
+    if (_label_prefix)
+        tracer.setLabelPrefix(_label_prefix);
+    if (_hints_name) {
+        FileReader hints(_hints_name);
+        if (!hints.open()) {
+            fprintf(stderr, "Can't open hints file %s\n", _hints_name);
+            return 1;
+        }
+        if (!tracer.readHints(hints, FilePrinter::STDERR))
+            return 1;
+    }
+    for (const auto entry : _entries) {
+        if (!tracer.inside(entry)) {
+            fprintf(stderr, "--entry address is outside of input: 0x%04X\n", entry);
+            return 1;
+        }
+        tracer.addEntry(entry);
+    }
+    if (_trace_reset && !tracer.addReset())
+        fprintf(stderr, "%s: No reset address found\n", _input_name);
+    const auto errors = tracer.trace(FilePrinter::STDERR);
+    _driver.disassemble(memory, _input_name, output, listout, FilePrinter::STDERR, &tracer);
+    return errors ? 1 : 0;
 }
 
 int DisCommander::readBinary(BinMemory &memory, TextReader &input) {
@@ -164,6 +199,10 @@ usage: %s%s [-o <output>] [-l <list>] <input>
   -l <list>        : list file
   <input>          : file can be Motorola S-Record or Intel HEX format
   -A start[,end]   : disassemble start address and optional end address
+  -T               : trace code from reset address
+  --entry=<addr>   : trace code from entry address, can be repeated
+  --hints=<file>   : trace code with hints file
+  --prefix=<label> : label prefix for traced addresses, default L
   -r               : use program counter relative notation
   -h               : use lower case letter for hexadecimal
   -u               : use upper case letter for output
@@ -222,6 +261,20 @@ static bool hasOption(const Disassembler *dis, const char *name) {
     return dis->commonOptions().search(name) || dis->options().search(name);
 }
 
+// Match |opt| with --<name>=<value> or --<name> <value>; a missing |value| is "".
+static bool longOption(const char *name, const char *opt, int &i, int argc, const char **argv,
+        const char *&value) {
+    const auto len = strlen(name);
+    if (strncmp(opt, name, len) != 0 || (opt[len] && opt[len] != '='))
+        return false;
+    if (opt[len]) {
+        value = opt + len + 1;
+    } else {
+        value = ++i < argc ? argv[i] : "";
+    }
+    return true;
+}
+
 void DisCommander::parseOptionValue(const char *option) {
     const auto equ = strchr(option, '=');
     if (equ) {
@@ -242,6 +295,10 @@ int DisCommander::parseArgs(int argc, const char **argv) {
     _output_name = nullptr;
     _list_name = nullptr;
     _cpu = nullptr;
+    _hints_name = nullptr;
+    _trace = _trace_reset = false;
+    _entries.clear();
+    _label_prefix = nullptr;
     _upper_hex = true;
     _uppercase = false;
     _verbose = false;
@@ -274,6 +331,9 @@ int DisCommander::parseArgs(int argc, const char **argv) {
                 _cpu = argv[i];
                 break;
             }
+            case 'T':
+                _trace = _trace_reset = true;
+                break;
             case 'r':
                 _options.emplace("relative", "on");
                 break;
@@ -319,9 +379,35 @@ int DisCommander::parseArgs(int argc, const char **argv) {
                     _range_end = true;
                 }
                 break;
-            case '-':
-                parseOptionValue(++opt);
+            case '-': {
+                const char *value;
+                ++opt;
+                if (longOption("entry", opt, i, argc, argv, value)) {
+                    char *end;
+                    _entries.push_back(strtoul(value, &end, 0));
+                    if (end == value || *end) {
+                        fprintf(stderr, "invalid address format for --entry: %s\n", value);
+                        return 1;
+                    }
+                    _trace = true;
+                } else if (longOption("hints", opt, i, argc, argv, value)) {
+                    if (*value == 0) {
+                        fprintf(stderr, "--hints requires hints file name\n");
+                        return 1;
+                    }
+                    _hints_name = value;
+                    _trace = true;
+                } else if (longOption("prefix", opt, i, argc, argv, value)) {
+                    if (*value == 0) {
+                        fprintf(stderr, "--prefix requires label prefix\n");
+                        return 1;
+                    }
+                    _label_prefix = value;
+                } else {
+                    parseOptionValue(opt);
+                }
                 break;
+            }
             default:
                 fprintf(stderr, "unknown option: %s\n", opt);
                 return 1;

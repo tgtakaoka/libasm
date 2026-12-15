@@ -55,6 +55,7 @@ void DisFormatter::reset() {
     _errorMessage = _errorContent = _errorLine = false;
     _nextContent = _nextLine = -1;
     _continueMark_P = nullptr;
+    _label = nullptr;
 }
 
 void DisFormatter::set(const ErrorAt &error, const char *mark_P) {
@@ -96,6 +97,23 @@ Error DisFormatter::setOrigin(uint32_t origin) {
     return OK;
 }
 
+// A line of its own for |label| at |addr|.
+void DisFormatter::setLabel(uint32_t addr, const char *label, char end) {
+    reset();
+    _insn.reset(addr);
+    _label = label;
+    _labelEnd = end;
+}
+
+// A data directive |name| at |addr|; its bytes go to insn() and its
+// values to operands().
+void DisFormatter::setDirective(uint32_t addr, const char *name) {
+    reset();
+    _insn.reset(addr);
+    StrCaseBuffer out{_insn.nameBuffer(), _uppercase};
+    out.text(name);
+}
+
 bool DisFormatter::hasNextContent() const {
     return _nextContent < bytesSize();
 }
@@ -127,7 +145,10 @@ void DisFormatter::formatLine(StrBuffer &out, int &next) {
     StrBuffer null{buf, sizeof(buf)};
     auto &bytesOut = (_continueMark_P && _insn.continueOffset() == 0) ? null : out;
     const auto formatted = _formatter.formatBytes(bytesOut, next);
-    if (next == 0 && *_insn.name()) {
+    if (_label) {
+        _formatter.formatTab(out, pos + _formatter.bytesColumnWidth() + 1);
+        out.text(_label).letter(_labelEnd);
+    } else if (next == 0 && *_insn.name()) {
         _formatter.formatTab(out, pos + _formatter.bytesColumnWidth() + 1);
         const auto namePos = out.len() + 8;  // label width
         if (_continueMark_P)
@@ -158,7 +179,9 @@ StrBuffer &DisFormatter::getContent(StrBuffer &out) {
     } else {
         if (_nextContent < 0)
             _nextContent = 0;
-        if (*_insn.name()) {
+        if (_label) {
+            out.text(_label).letter(_labelEnd);
+        } else if (*_insn.name()) {
             const auto namePos = out.len() + 6;  // label width
             if (_continueMark_P)
                 out.rtext_P(_continueMark_P);

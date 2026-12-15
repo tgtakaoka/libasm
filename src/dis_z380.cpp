@@ -110,6 +110,9 @@ void DisZ380::decodeImmediate16(DisInsn &insn, StrBuffer &out, AddrMode mode) co
 
 void DisZ380::decodeAbsolute(DisInsn &insn, StrBuffer &out, AddrMode mode) const {
     const auto *prefix = (mode == M_JABS) ? "" : "(";
+    uint8_t space = SPACE_PROGRAM;
+    if (mode == M_IO16)
+        space = SPACE_IO;
     if (insn.ddir) {
         if ((mode == M_XABS || mode == M_JABS) && !_extmode) {
             insn.setErrorIf(out, PREFIX_HAS_NO_EFFECT);
@@ -122,13 +125,13 @@ void DisZ380::decodeAbsolute(DisInsn &insn, StrBuffer &out, AddrMode mode) const
     }
     if (mode == M_ABS || !insn.ddir || insn.ddir.noImmediate()) {
         const auto abs = insn.readUint16();
-        outAbsAddr(out.text(prefix), abs, 16);
+        outAbsAddr(out.text(prefix), abs, 16, space);
     } else if (insn.ddir.byteImmediate()) {
         const auto abs = insn.readUint24();
-        outAbsAddr(out.text(prefix), abs, 24);
+        outAbsAddr(out.text(prefix), abs, 24, space);
     } else if (insn.ddir.wordImmediate()) {
         const auto abs = insn.readUint32();
-        outAbsAddr(out.text(prefix), abs, 32);
+        outAbsAddr(out.text(prefix), abs, 32, space);
     }
     if (*prefix)
         out.letter(')');
@@ -334,9 +337,14 @@ void DisZ380::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode, AddrMo
 }
 
 StrBuffer &DisZ380::outAbsAddr(StrBuffer &out, uint32_t val, uint8_t addrWidth) const {
+    return outAbsAddr(out, val, addrWidth, SPACE_PROGRAM);
+}
+
+StrBuffer &DisZ380::outAbsAddr(
+        StrBuffer &out, uint32_t val, uint8_t addrWidth, uint8_t space) const {
     if (val <= UINT16_MAX && (!z380() || !_extmode))
         addrWidth = ADDRESS_16BIT;
-    return Disassembler::outAbsAddr(out, val, addrWidth);
+    return Disassembler::outAbsAddr(out, val, addrWidth, space);
 }
 
 void Ddir::operator=(const DisInsn &insn) {

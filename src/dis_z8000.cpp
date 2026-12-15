@@ -251,7 +251,8 @@ void DisZ8000::decodeDirectAddress(DisInsn &insn, StrBuffer &out, AddrMode mode)
             out.letter('|');
         if (_segmentedAddr && !_gnuAs) {
             outHex(out.rtext_P("<<"), seg, 7).rtext_P(">>");
-            outAbsAddr(out, disp, ADDRESS_16BIT);
+            // The offset alone is not a linear program address.
+            outAbsAddr(out, disp, ADDRESS_16BIT, SPACE_NONE);
         } else {
             outAbsAddr(out, addr);
         }
@@ -331,7 +332,7 @@ void DisZ8000::decodeOperand(DisInsn &insn, StrBuffer &out, AddrMode mode, OprPo
     case M_IO:
         if (_gnuAs)
             out.letter('#');
-        outAbsAddr(out, insn.readUint16(), 16);
+        outAbsAddr(out, insn.readUint16(), 16, (insn.opCode() & 1) ? SPACE_SPECIAL_IO : SPACE_IO);
         break;
     case M_WR:
     case M_WR07:

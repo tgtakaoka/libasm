@@ -24,6 +24,11 @@
 namespace libasm {
 namespace i8051 {
 
+/** Address spaces besides SPACE_PROGRAM. */
+enum Space : uint8_t {
+    SPACE_DATA = 1,  // internal data RAM and SFR
+};
+
 struct DisI8051 final : Disassembler, Config {
     DisI8051(const ValueFormatter::Plugins &plugins = defaultPlugins());
 

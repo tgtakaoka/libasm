@@ -172,15 +172,17 @@ Error Disassembler::decode(
     return insn.getError();
 }
 
-const char *Disassembler::lookup(uint32_t addr, uint8_t addrWidth) const {
+const char *Disassembler::lookup(uint32_t addr, uint8_t addrWidth, uint8_t space) const {
     const char *symbol = nullptr;
     if (_symtab) {
         Value val;
         val.setUnsigned(addr);
-        symbol = _symtab->lookupValue(val);
+        symbol = space == SPACE_NONE ? _symtab->lookupValue(val)
+                                     : _symtab->lookupAddress(val, space);
         if (!symbol) {
             val.setSigned(config().signExtend(addr, addrWidth));
-            symbol = _symtab->lookupValue(val);
+            symbol = space == SPACE_NONE ? _symtab->lookupValue(val)
+                                     : _symtab->lookupAddress(val, space);
         }
     }
     return symbol;
@@ -225,7 +227,12 @@ StrBuffer &Disassembler::outHex(StrBuffer &out, uint32_t val, int8_t bits, bool 
  * symbol label when |val| is in symbol table.
  */
 StrBuffer &Disassembler::outAbsAddr(StrBuffer &out, uint32_t val, uint8_t addrWidth) const {
-    const char *label = lookup(val, addrWidth);
+    return outAbsAddr(out, val, addrWidth, SPACE_PROGRAM);
+}
+
+StrBuffer &Disassembler::outAbsAddr(
+        StrBuffer &out, uint32_t val, uint8_t addrWidth, uint8_t space) const {
+    const char *label = lookup(val, addrWidth, space);
     if (label)
         return out.rtext(label);
     if (addrWidth == 0)
@@ -243,7 +250,7 @@ StrBuffer &Disassembler::outRelAddr(
         StrBuffer &out, uint32_t target, uint32_t origin, uint8_t deltaBits) const {
     if (!_relativeTarget)
         return outAbsAddr(out, target);
-    const char *label = lookup(target, config().addressWidth());
+    const char *label = lookup(target, config().addressWidth(), SPACE_PROGRAM);
     if (label)
         return out.rtext(label);
     out.letter(_curSym);

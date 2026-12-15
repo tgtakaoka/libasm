@@ -1,0 +1,55 @@
+# Ninja build script for libasm/test/tracer
+
+root = ../..
+cxx      = g++
+cxxflags = -std=c++14 -Wall -O ${debug_flags}
+cppflags = -I${root}/tracer -I${root}/driver -I${root}/src -I${root}/test -I${root}/test/driver
+
+rule cxx
+  deps    = gcc
+  depfile = ${out}.d
+  command = ${cxx} ${cxxflags} ${cppflags} -MMD -MP -MF ${out}.d -c ${in} -o ${out}
+
+rule test
+  command = ${cxx} ${cxxflags} ${in} -o ${out} && ./${out}
+
+subninja ${root}/tracer/ninja.rules
+subninja ${root}/driver/ninja.rules
+subninja ${root}/src/ninja.rules
+subninja ${root}/test/ninja.rules
+
+build test_driver_helper.o: cxx ${root}/test/driver/test_driver_helper.cpp
+build test_dis_tracer.o:    cxx test_dis_tracer.cpp
+
+build test_dis_tracer: test test_dis_tracer.o $
+  dis_driver.o dis_formatter.o list_formatter.o bin_memory.o $
+  dis_base.o config_base.o error_reporter.o formatters.o insn_base.o $
+  operators.o option_base.o parsers.o reg_base.o str_buffer.o str_scanner.o $
+  text_common.o value.o value_formatter.o value_parser.o $
+  fixed64.o ieee_float.o float80_base.o float80_hard.o float80_soft.o $
+  dec_float.o ibm_float.o ti_float.o test_driver_helper.o test_asserter.o $
+  dis_tracer.o dis_flow.o flow_am29000.o flow_c166.o flow_cdp1802.o $
+  flow_cp1600.o flow_f3850.o flow_h16.o flow_h8300.o flow_h8500.o $
+  flow_i8048.o flow_i8051.o flow_i8080.o flow_i8086.o flow_i8096.o $
+  flow_i960.o flow_ins8060.o flow_ins8070.o flow_mc6800.o flow_mc68000.o $
+  flow_mc6805.o flow_mc6809.o flow_mc68hc12.o flow_mc68hc16.o flow_mn1610.o $
+  flow_mos6502.o flow_ns32000.o flow_pdp11.o flow_pdp8.o flow_scn2650.o $
+  flow_superh.o flow_tlcs90.o flow_tlcs900.o flow_tms320.o flow_tms320f.o $
+  flow_tms370.o flow_tms7000.o flow_tms9900.o flow_v850.o flow_z280.o $
+  flow_z380.o flow_z8.o flow_z80.o flow_z8000.o $
+  dis_cdp1802.o reg_cdp1802.o table_cdp1802.o text_cdp1802.o $
+  dis_i8080.o reg_i8080.o table_i8080.o text_i8080.o $
+  dis_i8086.o reg_i8086.o table_i8086.o text_i8086.o $
+  dis_ins8070.o reg_ins8070.o table_ins8070.o text_ins8070.o $
+  dis_mc68000.o reg_mc68000.o table_mc68000.o text_mc68000.o $
+  dis_mc6805.o reg_mc6805.o table_mc6805.o text_mc6805.o $
+  dis_mc6809.o reg_mc6809.o table_mc6809.o text_mc6809.o $
+  dis_mos6502.o reg_mos6502.o table_mos6502.o text_mos6502.o $
+  dis_pdp8.o reg_pdp8.o table_pdp8.o text_pdp8.o $
+  dis_superh.o reg_superh.o table_superh.o text_superh.o $
+  dis_tlcs90.o reg_tlcs90.o table_tlcs90.o text_tlcs90.o $
+  dis_tlcs900.o reg_tlcs900.o table_tlcs900.o text_tlcs900.o $
+  dis_tms320f.o reg_tms320f.o table_tms320f.o text_tms320f.o $
+  dis_tms9900.o reg_tms9900.o table_tms9900.o text_tms9900.o $
+  dis_z8.o reg_z8.o table_z8.o text_z8.o $
+  dis_z8000.o reg_z8000.o table_z8000.o text_z8000.o

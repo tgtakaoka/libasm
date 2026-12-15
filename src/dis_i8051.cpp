@@ -45,7 +45,7 @@ void DisI8051::decodeBitAddr(DisInsn &insn, StrBuffer &out, AddrMode mode) const
     auto val8 = insn.readByte();
     const uint8_t addr8 = (val8 & 0x80) ? (val8 & ~7) : ((val8 >> 3) + 0x20);
     val8 &= 7;
-    outAbsAddr(out, addr8, 8).letter('.');
+    outAbsAddr(out, addr8, 8, SPACE_DATA).letter('.');
     outHex(out, val8, 3);
 }
 
@@ -61,7 +61,7 @@ void DisI8051::decodeAddress(DisInsn &insn, StrBuffer &out, AddrMode mode) const
         const auto addr = insn.readByte();
         if (invalidDirect(insn.opCode(), addr))
             insn.setErrorIf(out, OPERAND_NOT_ALLOWED);
-        outAbsAddr(out, addr, 8);
+        outAbsAddr(out, addr, 8, SPACE_DATA);
     } else if (mode == M_ADR11) {
         const auto val8 = insn.readByte();
         auto addr = (insn.address() + insn.length()) & 0xF800;
@@ -145,10 +145,10 @@ Error DisI8051::decodeImpl(DisMemory &memory, Insn &_insn, StrBuffer &out) const
         const auto src8 = insn.readByte();
         const auto errorSrc = insn.getError();
         const auto dst8 = insn.readByte();
-        outAbsAddr(out, dst8, 8).comma();
+        outAbsAddr(out, dst8, 8, SPACE_DATA).comma();
         if (errorSrc)
             insn.setAt(out);
-        outAbsAddr(out, src8, 8);
+        outAbsAddr(out, src8, 8, SPACE_DATA);
     } else if (dst != M_NONE) {
         decodeOperand(insn, out, dst);
         if (src != M_NONE) {

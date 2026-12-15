@@ -34,6 +34,8 @@ private:
     Error readPrefix(DisInsn &insn, Operand &prefixOp) const;
     Error decodePrefixAddr(
             DisInsn &insn, PrefixMode pm, Operand &op, Config::opcode_t prefix) const;
+    /** Output |addr| as a program address, a label when known, else as outHex does. */
+    StrBuffer &outAddress(StrBuffer &out, uint32_t addr, uint8_t bits) const;
     void outMemAddr(StrBuffer &out, const Operand &op) const;
     // Register width of a memory base register: index registers (XIX/XIY/XIZ/XSP,
     // code >= 0xF0) are always 32-bit; the general pairs are 16-bit in minimum mode.

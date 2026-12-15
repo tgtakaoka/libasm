@@ -74,6 +74,9 @@ struct Disassembler {
      */
     virtual StrBuffer &outAbsAddr(StrBuffer &out, uint32_t val, uint8_t addrWidth = 0) const;
 
+    /** Convert |val| as an absolute address in address |space|. */
+    StrBuffer &outAbsAddr(StrBuffer &out, uint32_t val, uint8_t addrWidth, uint8_t space) const;
+
     // Per-architecture configuration emission for the disassembler driver.
     // Override to return a (name, value) pair for any non-default per-arch
     // setting (e.g. SH-2A's optional FPU) that the assembler needs in the
@@ -112,8 +115,11 @@ protected:
 
     Disassembler(const ValueFormatter::Plugins &plugins, const OptionBase *option = nullptr);
 
-    /** Lookup |addr| value and returns symbol. */
-    const char *lookup(uint32_t addr, uint8_t addrWidth = 0) const;
+    /** Not an address but a number. */
+    static constexpr uint8_t SPACE_NONE = UINT8_MAX;
+
+    /** Lookup |addr| value, an address in |space| or a number, and returns symbol. */
+    const char *lookup(uint32_t addr, uint8_t addrWidth = 0, uint8_t space = SPACE_NONE) const;
 
     /**
      * Convert |val| as |bits| decimal integer. Treat |val| as signed integer when |bits| is
