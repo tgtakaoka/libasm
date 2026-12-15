@@ -23,12 +23,13 @@
 set -u
 REF=../reference
 CONV=$REF/ginc-to-nasm.py
-TMP=$(mktemp -d)
+TMP=$(mktemp -d -t libasm-nasm-roundtrip.XXXXXX)
 trap 'rm -rf "$TMP"' EXIT
 
 # variant  mode  gas-mtune  sed-chain (space separated, applied left-to-right)
 declare -A MODE=( [i8086]=16 [i80186]=16 [i80286]=16 [i80386]=32 [i80486]=32 )
-declare -A TUNE=( [i8086]=i8086 [i80186]=i186 [i80286]=i286 [i80386]=i386 [i80486]=i486 )
+# -mtune=i486 picks the longer C1 /0 01 for a shift by 1; see test/Makefile.gas.
+declare -A TUNE=( [i8086]=i8086 [i80186]=i186 [i80286]=i286 [i80386]=i386 [i80486]=i386 )
 declare -A SEDS=(
   [i8086]="ginc-to-nasm-i8086.sed"
   [i80186]="ginc-to-nasm-i8086.sed"
