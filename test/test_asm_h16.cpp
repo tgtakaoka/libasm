@@ -303,6 +303,7 @@ void test_data_constant() {
     // .sdata: raw string bytes; comma-separated operands concatenate.
     TEST(".sdata 'Hi'",            0x48, 0x69);
     TEST(".sdata 'A', 'BC'",       0x41, 0x42, 0x43);
+    TEST(".sdata 'Hi'<$0D><10>, 'A'", 0x48, 0x69, 0x0D, 0x0A, 0x41);
     // .res family: reserve space (no output) in byte/word/long units.
     TEST(".res.b 4");
     TEST(".res.w 1");

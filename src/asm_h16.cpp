@@ -52,7 +52,7 @@ constexpr Pseudo PSEUDOS[] = {
     { TEXT_dRES_B,  &Assembler::allocateSpaces,     Assembler::DATA_BYTE           },
     { TEXT_dRES_L,  &Assembler::allocateSpaces,     Assembler::DATA_LONG           },
     { TEXT_dRES_W,  &Assembler::allocateSpaces,     Assembler::DATA_WORD           },
-    { TEXT_dSDATA,  &Assembler::defineString,       0                              },
+    { TEXT_dSDATA,  &Assembler::defineString,       Assembler::STRING_CONTROL      },
 };
 constexpr Pseudos PSEUDO_TABLE{ARRAY_RANGE(PSEUDOS)};
 // clang-format on

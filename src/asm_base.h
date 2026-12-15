@@ -72,10 +72,12 @@ struct Assembler {
     };
     Error alignOrigin(StrScanner &scan, Insn &insn, uint16_t alignStep = ALIGN_VAR);
     enum StringType : uint16_t {
-        STRING_PLAIN,
-        STRING_ZERO,  // each string is followed by a zero byte
+        STRING_PLAIN = 0,
+        STRING_ZERO = 1,     // each string is followed by a zero byte
+        STRING_CONTROL = 2,  // control codes <code> may follow a string
     };
     Error defineString(StrScanner &scan, Insn &insn, uint16_t stringType = STRING_PLAIN);
+    void generateControls(StrScanner &scan, Insn &insn, ErrorAt &error) const;
     Error isString(StrScanner &scan, ErrorAt &error) const;
     enum DataType : uint16_t {
         DATA_BYTE,
