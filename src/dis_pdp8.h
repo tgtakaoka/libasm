@@ -31,6 +31,7 @@ struct DisPdp8 final : Disassembler, Config {
 
 private:
     Error decodeImpl(DisMemory &memory, Insn &insn, StrBuffer &out) const override;
+    void outData(StrBuffer &out, uint16_t data) const;
     const ConfigBase &config() const override { return *this; }
     ConfigSetter &configSetter() override { return *this; }
     static const ValueFormatter::Plugins &defaultPlugins();
