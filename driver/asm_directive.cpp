@@ -125,7 +125,8 @@ Error AsmDirective::encode(StrScanner &scan, Insn &insn, Context &context) {
         _assembler.setCurrentLocation(aligned);
         _assembler.encode(scan.str(), insn, &context.symbols);
     }
-    setError(insn);
+    if (isOK())  // keep DUPLICATE_LABEL
+        setError(insn);
 
     error = getError();
     const auto allowUndef = !context.reportUndefined && error == UNDEFINED_SYMBOL;
