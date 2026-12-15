@@ -63,6 +63,9 @@ private:
     // (Manual 4.5.2), regardless of any <CRn>/<PRn> prefix on the base.
     void outIndex(DisInsn &insn, StrBuffer &out, uint8_t ext, bool longIdx) const;
 
+    // Output the address a PC-relative EA computes from an |sd|-coded |disp|.
+    void outPcTarget(DisInsn &insn, StrBuffer &out, int32_t disp, uint8_t sd) const;
+
     // Decode a branch displacement at the given size.
     void decodeBranch(DisInsn &insn, StrBuffer &out, OprSize sz) const;
 
