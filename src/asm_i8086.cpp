@@ -466,18 +466,21 @@ void AsmI8086::emitRelative(AsmInsn &insn, const Operand &op, AddrMode mode) con
     // signed/unsigned wrap, and setErrorIf only honours the first error.
     if (!insn.model32())
         insn.setErrorIf(op, checkAddr(target, insn.address(), 16));
-    const auto delta = branchDelta(base, target, insn, op);
+    const auto data32 = insn.model32() ^ insn.hasData32Prefix();
+    const auto bits = data32 ? 32 : 16;
+    ErrorAt wrapped;
+    const auto delta = branchDelta(base, target, wrapped, op);
+    // A rel8 must not wrap around the address space, but a rel32 may.
+    const auto tooFar = overflowDelta(delta, 8) || (data32 && wrapped.hasError());
     const auto smartBranch = maySmartBranch(insn.opCode());
     if (mode == M_REL8 && !smartBranch) {
-        if (overflowDelta(delta, 8)) {
+        if (tooFar) {
             if (_cpuSpec.has32bit() && isShortJcc(insn.opCode())) {
                 longJcc(insn);
-                const auto data32 = insn.model32() ^ insn.hasData32Prefix();
-                const auto bits = data32 ? 32 : 16;
                 // [prefixes][0x0F][0x8n][dispN]: base is PC after instruction
                 const auto lbase = insn.address() + insn.operandPos() + bits / 8;
                 const auto ltarget = op.getError() ? lbase : op.val.getUnsigned();
-                const auto ldelta = branchDelta(lbase, ltarget, insn, op);
+                const auto ldelta = branchDelta(lbase, ltarget, insn, op, data32);
                 if (overflowDelta(ldelta, bits))
                     insn.setErrorIf(op, OPERAND_TOO_FAR);
                 if (bits == 32)
@@ -486,9 +489,11 @@ void AsmI8086::emitRelative(AsmInsn &insn, const Operand &op, AddrMode mode) con
                     insn.emitOperand16(ldelta);
                 return;
             }
+            insn.setErrorIf(wrapped);
             insn.setErrorIf(op, OPERAND_TOO_FAR);
         }
     short_branch:
+        insn.setErrorIf(wrapped);
         insn.emitOperand8(delta);
         return;
     }
@@ -498,11 +503,9 @@ void AsmI8086::emitRelative(AsmInsn &insn, const Operand &op, AddrMode mode) con
         // (toggled to 16-bit by an explicit DATA32 prefix). In use16 the
         // reverse holds. operandPos() covers the prefixes and the opcode, so
         // the end of the instruction is that plus the displacement itself.
-        const auto data32 = insn.model32() ^ insn.hasData32Prefix();
-        const auto bits = data32 ? 32 : 16;
         const auto base = insn.address() + insn.operandPos() + bits / 8;
         const auto target = op.getError() ? base : op.val.getUnsigned();
-        const auto delta = branchDelta(base, target, insn, op);
+        const auto delta = branchDelta(base, target, insn, op, data32);
         if (overflowDelta(delta, bits))
             insn.setErrorIf(op, OPERAND_TOO_FAR);
         if (bits == 32)
@@ -511,7 +514,7 @@ void AsmI8086::emitRelative(AsmInsn &insn, const Operand &op, AddrMode mode) con
             insn.emitOperand16(delta);
         return;
     }
-    if (op.getError() || overflowDelta(delta, 8)) {
+    if (op.getError() || tooFar) {
         longBranch(insn, op);  // resets insn error to op's; re-check segment.
         if (!insn.model32())
             insn.setErrorIf(op, checkAddr(target, insn.address(), 16));

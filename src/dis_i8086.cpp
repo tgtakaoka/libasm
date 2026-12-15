@@ -186,9 +186,10 @@ void DisI8086::decodeRelative(DisInsn &insn, StrBuffer &out, AddrMode mode) cons
     const auto base = insn.address() + insn.length();
     const auto target = base + delta;
     if (addressWidth() == ADDRESS_32BIT) {
-        if ((delta >= 0 && target < base) || (delta < 0 && target >= base))
-            insn.setErrorIf(out, OVERFLOW_RANGE);
         const auto bits = (mode == M_REL8) ? 8 : (insn.data32() ? 32 : 16);
+        // A rel32 reaches any address, so it may wrap around.
+        if (bits != 32 && ((delta >= 0 && target < base) || (delta < 0 && target >= base)))
+            insn.setErrorIf(out, OVERFLOW_RANGE);
         outRelAddr(out, target, insn.address(), bits);
         // The 0x66 byte is an operand-size toggle on a relative branch: in
         // use16 it widens the displacement to 32-bit (data32), in use32 it

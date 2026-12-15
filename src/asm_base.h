@@ -121,7 +121,9 @@ protected:
         return OK;
     }
 
-    int32_t branchDelta(uint32_t base, uint32_t target, ErrorAt &error, const ErrorAt &at) const;
+    /** A delta that wraps around the address space is an error unless |wrap|. */
+    int32_t branchDelta(uint32_t base, uint32_t target, ErrorAt &error, const ErrorAt &at,
+            bool wrap = false) const;
 
     void generateString(StrScanner &scan, const StrScanner &end, Insn &insn, DataType type,
             ErrorAt &error) const;
