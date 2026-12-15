@@ -603,6 +603,8 @@ void test_data_directives() {
     CTEST(0x1001, 0x1002, ".DATA.W $1234",     0x12, 0x34);
     CTEST(0x1001, 0x1002, ".DATA.L $12345678", 0x12, 0x34, 0x56, 0x78);
     ATEST(0x1001, ".RES.B 1");
+    // Control codes in angle brackets may follow a string.
+    TEST(R"(.SDATA "Hi"<$0D><10>, "A")", 0x48, 0x69, 0x0D, 0x0A, 0x41);
     CTEST(0x1001, 0x1002, ".RES   1");
     CTEST(0x1001, 0x1002, ".RES.W 1");
     CTEST(0x1001, 0x1002, ".RES.L 1");
