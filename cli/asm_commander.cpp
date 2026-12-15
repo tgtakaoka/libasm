@@ -236,7 +236,7 @@ usage: %s [-o <output>] [-l <list>] <input>
     for (const auto *dir : _driver)
         longOptions |= (dir->commonOptions().head() || dir->options().head());
     if (longOptions) {
-        fprintf(stderr, "  --<name>=<vale>   : extra options (<type> [, <CPU>])\n");
+        fprintf(stderr, "  --<name>=<value>  : extra options (<type> [, <CPU>])\n");
         fprintf(stderr, "  --<name>          : --<name>=true\n");
         fprintf(stderr, "  --no-<name>       : --<name>=false\n");
         const auto dir = *_driver.begin();

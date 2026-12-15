@@ -175,7 +175,7 @@ usage: %s%s [-o <output>] [-l <list>] <input>
         longOptions |= (dis->commonOptions().head() || dis->options().head());
     if (longOptions) {
         fprintf(stderr,
-                "  --<name>=<vale>  : extra options (<type> [, <CPU>])\n");
+                "  --<name>=<value> : extra options (<type> [, <CPU>])\n");
         const auto dis = *_driver.begin();
         for (const auto *opt = dis->commonOptions().head(); opt; opt = opt->next()) {
             if (opt->isPrivate())
