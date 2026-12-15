@@ -251,6 +251,28 @@ void test_branch() {
     TEST("BHI:G.W", "$00000004", 0xA5, 0x02, 0x00, 0x00);
 }
 
+// Only a 32-bit displacement may wrap around the address space.
+void test_wrap_around() {
+    ATEST(0x10, "BRA.B", "$00000000", 0x98, 0xEE);
+    ATEST(0x10, "BRA.W", "$00000000", 0x99, 0xFF, 0xED);
+    ATEST(0x10, "BRA.L", "$FFFFFFF0", 0x9A, 0xFF, 0xFF, 0xFF, 0xDB);
+    AERRT(0x10, "BRA.B", "$FFFFFFFF", OVERFLOW_RANGE, "$FFFFFFFF", 0x98, 0xED);
+    AERRT(0x10, "BRA.W", "$FFFFFFFF", OVERFLOW_RANGE, "$FFFFFFFF", 0x99, 0xFF, 0xEC);
+    ATEST(0xFFFFFFF0, "BRA.B", "$FFFFFFFF", 0x98, 0x0D);
+    ATEST(0xFFFFFFF0, "BRA.W", "$FFFFFFFF", 0x99, 0x00, 0x0C);
+    ATEST(0xFFFFFFF0, "BRA.L", "$00000010", 0x9A, 0x00, 0x00, 0x00, 0x1B);
+    AERRT(0xFFFFFFF0, "BRA.B", "$00000000", OVERFLOW_RANGE, "$00000000", 0x98, 0x0E);
+    AERRT(0xFFFFFFF0, "BRA.W", "$00000000", OVERFLOW_RANGE, "$00000000", 0x99, 0x00, 0x0D);
+
+    ATEST(0x10, "JMP", "@($00000000,PC)", 0x9B, 0x7D, 0x90, 0xEC);
+    ATEST(0x10, "JMP", "@($00000000:16,PC)", 0x9B, 0x7D, 0xA0, 0xFF, 0xEB);
+    ATEST(0x10, "JMP", "@($FFFFFFFF:32,PC)", 0x9B, 0x7D, 0xB0, 0xFF, 0xFF, 0xFF, 0xE8);
+    AERRT(0x10, "JMP", "@($FFFFFFFF,PC)", OVERFLOW_RANGE, "$FFFFFFFF,PC)", 0x9B, 0x7D, 0x90, 0xEB);
+    AERRT(0x10, "JMP", "@($FFFFFFFF:16,PC)", OVERFLOW_RANGE, "$FFFFFFFF:16,PC)", 0x9B, 0x7D, 0xA0, 0xFF, 0xEA);
+    AERRT(0x10, "JMP", "@($FFFFFFFF,R1.W,PC)", OVERFLOW_RANGE, "$FFFFFFFF,R1.W,PC)",
+            0x9B, 0x7D, 0x10, 0x01, 0xEA);
+}
+
 // Computed jumps (any EA).
 void test_jump() {
     TEST("JMP", "@R0",          0x9B, 0x00);
@@ -424,6 +446,7 @@ void run_tests(const char *cpu) {
     RUN_TEST(test_mul_div);
     RUN_TEST(test_extend);
     RUN_TEST(test_branch);
+    RUN_TEST(test_wrap_around);
     RUN_TEST(test_jump);
     RUN_TEST(test_ea_size);
     RUN_TEST(test_frame);

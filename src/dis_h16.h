@@ -64,7 +64,7 @@ private:
     void outIndex(DisInsn &insn, StrBuffer &out, uint8_t ext, bool longIdx) const;
 
     // Output the address a PC-relative EA computes from an |sd|-coded |disp|.
-    void outPcTarget(StrBuffer &out, uint32_t target, int32_t disp, uint8_t sd) const;
+    void outPcTarget(DisInsn &insn, StrBuffer &out, int32_t disp, uint8_t sd) const;
 
     // Decode a branch displacement at the given size.
     void decodeBranch(DisInsn &insn, StrBuffer &out, OprSize sz) const;
