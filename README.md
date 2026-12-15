@@ -93,7 +93,7 @@ It can generate Intel HEX or Motorola S-Record output.
       -h                : use lower case letter for hexadecimal
       -n                : output line number to list file
       -v                : print progress verbosely
-      --<name>=<vale>   : extra options (<type> [, <CPU>])
+      --<name>=<value>  : extra options (<type> [, <CPU>])
       --<name>          : --<name>=true
       --no-<name>       : --<name>=false
       --list-radix      : set listing radix (8, 16) (int)
@@ -157,7 +157,7 @@ It can read Intel HEX or Motorola S-Record input.
       -h               : use lower case letter for hexadecimal
       -u               : use upper case letter for output
       -v               : print progress verbosely
-      --<name>=<vale>  : extra options (<type> [, <CPU>])
+      --<name>=<value> : extra options (<type> [, <CPU>])
       --upper-hex      : use upper case letter for hexadecimal (bool)
       --upper-case     : use upper case letter for output (bool)
       --list-radix     : set listing radix (8, 16) (int)
