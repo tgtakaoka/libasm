@@ -126,7 +126,11 @@ void DisTms320f::decodeGeneric(
             insn.setErrorIf(out, ILLEGAL_REGISTER);
         }
         reg = decodeRegName(opr & 0x1F);
-        outRegName(out, reg);
+        if (reg == REG_UNDEF) {
+            insn.setErrorIf(out, ILLEGAL_REGISTER);
+        } else {
+            outRegName(out, reg);
+        }
         if (pos == 1)
             insn.srcReg = reg;
         break;
