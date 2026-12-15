@@ -581,6 +581,22 @@ void test_data_directives() {
     TEST(".DATA.W $1234",     0x12, 0x34);
     TEST(".DATA   $1234",     0x12, 0x34);
     TEST(".DATA.L $12345678", 0x12, 0x34, 0x56, 0x78);
+    // A character constant is an integer.
+    TEST(".DATA.B -128, 255",              0x80, 0xFF);
+    ERRT(".DATA.B 256",    OVERFLOW_RANGE, "256",    0x00);
+    ERRT(".DATA.B -129",   OVERFLOW_RANGE, "-129",   0x7F);
+    TEST(".DATA.W -32768, 65535",          0x80, 0x00, 0xFF, 0xFF);
+    ERRT(".DATA.W 65536",  OVERFLOW_RANGE, "65536",  0x00, 0x00);
+    ERRT(".DATA.W -32769", OVERFLOW_RANGE, "-32769", 0x7F, 0xFF);
+    TEST(".DATA.L -1",                     0xFF, 0xFF, 0xFF, 0xFF);
+    TEST(R"(.DATA.B "A", "B")",              0x41, 0x42);
+    ERRT(R"(.DATA.B "AB")",  OVERFLOW_RANGE, R"("AB")",  0x42);
+    TEST(R"(.DATA.W "AB", "A")",             0x41, 0x42, 0x00, 0x41);
+    TEST(R"(.DATA "A")",                     0x00, 0x41);
+    ERRT(R"(.DATA.W "ABC")", OVERFLOW_RANGE, R"("ABC")", 0x42, 0x43);
+    TEST(R"(.DATA.L "A")",                   0x00, 0x00, 0x00, 0x41);
+    TEST(R"(.DATA.L "ABC", "ABCD")",         0x00, 0x41, 0x42, 0x43, 0x41, 0x42, 0x43, 0x44);
+    ERRT(R"(.DATA.L "ABCDE")", ILLEGAL_CONSTANT, R"("ABCDE")");
     // Word and longword data and areas align to an even address.
     ATEST(0x1001, ".DATA.B $12, $34",          0x12, 0x34);
     CTEST(0x1001, 0x1002, ".DATA   $1234",     0x12, 0x34);
