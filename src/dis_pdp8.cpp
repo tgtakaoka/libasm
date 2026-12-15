@@ -39,6 +39,16 @@ void DisPdp8::reset() {
     setListRadix(RADIX_8);
 }
 
+// Output |data| as a plain number; a symbol of the same value is not for it.
+void DisPdp8::outData(StrBuffer &out, uint16_t data) const {
+    StrCaseBuffer caseOut(out, _upperHex);
+    if (_listRadix == RADIX_8) {
+        formatter().formatOct(caseOut, data, 12).over(out);
+    } else {
+        formatter().formatHex(caseOut, data, 12).over(out);
+    }
+}
+
 Error DisPdp8::decodeImpl(DisMemory &memory, Insn &_insn, StrBuffer &out) const {
     DisInsn insn(_insn, memory, out);
     const auto opc = insn.readUint12();
@@ -51,7 +61,14 @@ Error DisPdp8::decodeImpl(DisMemory &memory, Insn &_insn, StrBuffer &out) const 
             out.letter('i').letter(' ');
         const auto page = (opc & 0200) == 0 ? 0 : pageOf(insn.address());
         const auto addr = memoryAddress(offsetOf(opc), page);
-        outAbsAddr(out, addr);
+        // The assembler clears the page bit of a page 0 address, so show an
+        // instruction that has it set as data.
+        if ((opc & 0200) && page == 0) {
+            out.reset();
+            outData(insn.nameBuffer().reset(), opc);
+        } else {
+            outAbsAddr(out, addr);
+        }
     } else if (mode == M_IOT) {
         outHex(out, (opc >> 3) & 077, 6);
         outHex(out.letter(' '), opc & 7, 3);
