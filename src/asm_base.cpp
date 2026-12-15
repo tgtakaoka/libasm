@@ -46,6 +46,10 @@ bool overflowData(const Value &val, int32_t min, int32_t max) {
     return val.overflowUint32() || s < min || s > max;
 }
 
+bool insideBrackets(char c) {
+    return c != '>';
+}
+
 uint8_t alignStep(uint16_t dataType) {
     const auto n = (dataType & Assembler::DATA_ALIGN_MASK) / Assembler::DATA_ALIGN2;
     return 1 << n;
@@ -288,7 +292,31 @@ Error Assembler::allocateSpaces(StrScanner &scan, Insn &insn, uint16_t dataType)
     return OK;
 }
 
+// Emit the bytes of control codes, such as <H'0D><H'0A>.
+void Assembler::generateControls(StrScanner &scan, Insn &insn, ErrorAt &error) const {
+    while (*scan == '<') {
+        const auto at = scan;
+        auto expr = ++scan;
+        // '>' is an operator too, so cut the code out before evaluating it.
+        scan = expr.takeWhile(insideBrackets);
+        if (!scan.expect('>')) {
+            error.setErrorIf(at, MISSING_CLOSING_BRACKET);
+            return;
+        }
+        ErrorAt codeErr;
+        auto p = expr.skipSpaces();
+        const auto code = parseExpr(p, codeErr);
+        if (p.skipSpaces().size())
+            codeErr.setErrorIf(p, GARBAGE_AT_END);
+        if (code.overflow(UINT8_MAX))
+            codeErr.setErrorIf(expr, OVERFLOW_RANGE);
+        error.setErrorIf(codeErr);
+        error.setErrorIf(at, insn.emitByte(code.getUnsigned()));
+    }
+}
+
 Error Assembler::defineString(StrScanner &scan, Insn &insn, uint16_t stringType) {
+    const auto control = (stringType & STRING_CONTROL) != 0;
     ErrorAt error;
     do {
         const auto delim = *scan.skipSpaces()++;
@@ -296,12 +324,13 @@ Error Assembler::defineString(StrScanner &scan, Insn &insn, uint16_t stringType)
         auto closed = false;
         while (*p) {
             if (*p == delim) {
-                // End of string when the next char is end-of-line or comma;
+                // End of string when the next char is end-of-line, comma or
+                // the '<' of a control code;
                 // otherwise a doubled delimiter is an escape handled by
                 // readLetter (mc6809 'A''B', H8/300 .sdata "ab""cd", ...).
                 auto next = p;
                 ++next;
-                if (endOfLine(next) || *next == ',') {
+                if (endOfLine(next) || *next == ',' || (control && *next == '<')) {
                     p = next;
                     closed = true;
                     break;
@@ -315,7 +344,9 @@ Error Assembler::defineString(StrScanner &scan, Insn &insn, uint16_t stringType)
         }
         if (!closed)
             return insn.setErrorIf(p, MISSING_CLOSING_DELIMITER);
-        if (stringType == STRING_ZERO)
+        if (control)
+            generateControls(p, insn, error);
+        if (stringType & STRING_ZERO)
             error.setErrorIf(p, insn.emitByte(0));
         scan = p;
     } while (scan.skipSpaces().expect(','));

@@ -860,6 +860,21 @@ void test_data_constant() {
     TEST(R"(.sdata "Hi")",       0x4869);
     TEST(R"(.sdata "")");
     BTEST(R"(.sdata "Hi", "!")", 0x48, 0x69, 0x21);
+    // Control codes in angle brackets may follow a string.
+    BTEST(R"(.sdata "GHI"<H'0D><H'0A>)",    0x47, 0x48, 0x49, 0x0D, 0x0A);
+    BTEST(R"(.sdata "A""B"<7>, "C""<"<8>)", 0x41, 0x22, 0x42, 0x07, 0x43, 0x22, 0x3C, 0x08);
+    BTEST(R"(.sdata ""<255>)",              0xFF);
+    TEST(R"(.sdata "a<b>")",                0x613C, 0x623E);
+    symtab.intern(0x0D, "cr");
+    BTEST(R"(.sdata "AB"< cr >)",           0x41, 0x42, 0x0D);
+    TEST(R"(.sdata "A"<cr-3>)",             0x410A);
+    ERUS(R"(.sdata "A"<undef>)", "undef>",  0x4100);
+    ERRT(R"(.sdata "A"<256>)",   OVERFLOW_RANGE,          "256>", 0x4100);
+    ERRT(R"(.sdata "A"<-1>)",    OVERFLOW_RANGE,          "-1>",  0x41FF);
+    ERRT(R"(.sdata "A"<7 8>)",   GARBAGE_AT_END,          "8>",   0x4107);
+    ERRT(R"(.sdata "A"<7>B)",    GARBAGE_AT_END,          "B",    0x4107);
+    ERRT(R"(.sdata "A"<>)",      NOT_AN_EXPECTED,         ">",    0x4100);
+    BERRT(R"(.sdata "A"<7)",     MISSING_CLOSING_BRACKET, "<7",   0x41);
 
     // Hitachi letter syntax: "X" delimits a single character; "" inside the
     // delimiters is an escaped double-quote (0x22).
