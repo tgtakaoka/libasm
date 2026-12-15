@@ -460,8 +460,30 @@ void test_smart_branch() {
     ATEST(0x1000, "SCB/EQ R1, $1003",  0xB4, 0x17, 0x00);              // -> .B
     ATEST(0x1000, "SCB/EQ R1, $2000",  0xB5, 0x17, 0x0F, 0xFC);        // -> .W
     ATEST(0x1000, "SCB/EQ R1, $40000", 0xB6, 0x17, 0x00, 0x03, 0xEF, 0xFA);  // -> .L
+    // Only .L may wrap around the address space, so a close target takes it too.
+    ATEST(0x00001000, "BRA $F0000000", 0x9A, 0xEF, 0xFF, 0xEF, 0xFB);
+    ATEST(0x00000010, "BRA $FFFFFFF0", 0x9A, 0xFF, 0xFF, 0xFF, 0xDB);
+    ATEST(0xFFFFFFF0, "BRA $00000010", 0x9A, 0x00, 0x00, 0x00, 0x1B);
     TEST("option smart-branch, off");
     ATEST(0x1000, "SCB/EQ R1, $1003",  0xB5, 0x17, 0xFF, 0xFF);  // .W default
+}
+
+// A 32-bit displacement reaches any address.
+void test_wrap_around() {
+    ATEST(0x00001000, "BRA.L $F0000000", 0x9A, 0xEF, 0xFF, 0xEF, 0xFB);
+    ATEST(0x00001000, "BSR.L $F0000000", 0xAA, 0xEF, 0xFF, 0xEF, 0xFB);
+    ATEST(0xF0000000, "BRA.L $00001000", 0x9A, 0x10, 0x00, 0x0F, 0xFB);
+    ATEST(0x00001000, "SCB/EQ.L R1, $F0000000", 0xB6, 0x17, 0xEF, 0xFF, 0xEF, 0xFA);
+    ATEST(0x00001000, "MOV.B @($F0000000:32, PC), R1",
+            0x0C, 0x7D, 0xB0, 0xEF, 0xFF, 0xEF, 0xF9, 0x41);
+    ATEST(0x00001000, "MOV.B @($F0000000, PC), R1",
+            0x0C, 0x7D, 0xB0, 0xEF, 0xFF, 0xEF, 0xF9, 0x41);
+    ATEST(0x00000010, "MOV.B @($FFFFFFF0, PC), R1",
+            0x0C, 0x7D, 0xB0, 0xFF, 0xFF, 0xFF, 0xD9, 0x41);
+    AERRT(0x00000010, "BRA.B $FFFFFFF0", OVERFLOW_RANGE, "$FFFFFFF0", 0x98, 0xDE);
+    AERRT(0x00000010, "BRA.W $FFFFFFF0", OVERFLOW_RANGE, "$FFFFFFF0", 0x99, 0xFF, 0xDD);
+    AERRT(0x00000010, "MOV.B @($FFFFFFF0:8, PC), R1", OVERFLOW_RANGE, "@($FFFFFFF0:8, PC), R1",
+            0x0C, 0x7D, 0x90, 0xDC, 0x41);
 }
 
 // Error cases: bad sizes, out-of-range PC-relative displacements,
@@ -687,6 +709,7 @@ void run_tests(const char *cpu) {
     RUN_TEST(test_optimal_class);
     RUN_TEST(test_immediate_size);
     RUN_TEST(test_smart_branch);
+    RUN_TEST(test_wrap_around);
     RUN_TEST(test_data_constant);
     RUN_TEST(test_errors);
     RUN_TEST(test_undef);

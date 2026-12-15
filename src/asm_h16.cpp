@@ -193,6 +193,13 @@ uint8_t pickDispSize(int32_t val, uint8_t hint) {
     return 32;
 }
 
+// Whether a |bits| displacement from |base| reaches |target| without wrapping
+// around the address space, which only a 32-bit one may do.
+bool reaches(Config::uintptr_t base, Config::uintptr_t target, uint8_t bits) {
+    const auto delta = Config::ptrdiff_t(target - base);
+    return !Config::overflowDelta(delta, bits) && (delta < 0) == (target < base);
+}
+
 // Smallest branch disp size (.B/.W/.L) reaching |op|'s target; |opcodeBytes| is
 // the opcode length before the disp (1 plain branch, 2 for Bcc:G/SCB [Rn|cc]).
 // An undefined target falls back to .W.
@@ -201,9 +208,9 @@ OprSize pickBranchSize(const AsmInsn &insn, const Operand &op, uint8_t opcodeByt
         return SZ_WORD;
     const Config::uintptr_t target = op.val.getUnsigned();
     const Config::uintptr_t base = insn.address() + opcodeBytes;
-    if (!Config::overflowDelta(Config::ptrdiff_t(target - (base + 1)), 8))
+    if (reaches(base + 1, target, 8))
         return SZ_BYTE;
-    if (!Config::overflowDelta(Config::ptrdiff_t(target - (base + 2)), 16))
+    if (reaches(base + 2, target, 16))
         return SZ_WORD;
     return SZ_LONG;
 }
@@ -235,9 +242,9 @@ uint8_t pcRelSdFor(const Operand &op, Config::uintptr_t base) {
     if (isForwardRef(op) || !op.val.getSigned())
         return 0;
     const Config::uintptr_t target = op.val.getUnsigned();
-    if (!Config::overflowDelta(Config::ptrdiff_t(target - (base + 1)), 8))
+    if (reaches(base + 1, target, 8))
         return 1;
-    if (!Config::overflowDelta(Config::ptrdiff_t(target - (base + 2)), 16))
+    if (reaches(base + 2, target, 16))
         return 2;
     return 3;
 }
@@ -887,7 +894,7 @@ void AsmH16::emitPcRelDisp(AsmInsn &insn, const Operand &op, uint8_t sd) const {
     const auto dispBytes = (sd == 1) ? 1 : (sd == 2) ? 2 : 4;
     const Config::uintptr_t base = insn.address() + insn.length() + dispBytes;
     const Config::uintptr_t target = isForwardRef(op) ? base : op.val.getUnsigned();
-    const Config::ptrdiff_t delta = branchDelta(base, target, insn, op);
+    const Config::ptrdiff_t delta = branchDelta(base, target, insn, op, sd == 3);
     if ((sd == 1 && overflowDelta(delta, 8)) || (sd == 2 && overflowDelta(delta, 16)))
         insn.setErrorIf(op, OVERFLOW_RANGE);
     emitSdValue(insn, op, sd, Value().setSigned(delta));
@@ -981,7 +988,7 @@ void AsmH16::encodeOperand(AsmInsn &insn, const Operand &op, AddrMode mode) cons
         // base as the target so the field is zero until the label resolves.
         const Config::uintptr_t base = insn.address() + insn.operandPos() + dispBytes;
         const Config::uintptr_t target = isForwardRef(op) ? base : op.val.getUnsigned();
-        const Config::ptrdiff_t delta = branchDelta(base, target, insn, op);
+        const Config::ptrdiff_t delta = branchDelta(base, target, insn, op, sd == 2);
         // An explicit .B/.W branch must reach the target, else the disp would
         // silently truncate (smart-branch picks a fitting size, so never trips).
         if ((sd == 0 && overflowDelta(delta, 8)) || (sd == 1 && overflowDelta(delta, 16)))
