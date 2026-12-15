@@ -432,6 +432,36 @@ L00100C:
             "");
 }
 
+// An instruction shown as data to keep its page bit is still followed.
+void test_pdp8_page_bit() {
+    pdp8::DisPdp8 dispdp8;
+    TestMemory memory;
+    auto writer = memory.writer16(020 * 2, ENDIAN_BIG);
+    const uint16_t program[] = {
+            04223,  // JMS 0023
+            05225,  // JMP 0025
+            01234,
+            00000,  // subroutine
+            05623,  // JMP I 0023
+            07402,  // HLT
+    };
+    for (const auto word : program)
+        writer.add(word);
+    SOURCE("page bit", dispdp8, "6100", memory, "entry 020\n", R"(      cpu   6100
+      org   0020
+L0020,
+      4223
+      5225
+      001234
+L0023,
+      000000
+L0024,
+      5623
+L0025,
+      hlt
+)");
+}
+
 void test_cdp1802() {
     cdp1802::DisCdp1802 dis1802;
     DisDriver driver{&dis1802};
@@ -880,6 +910,7 @@ void run_tests() {
     RUN_TEST(test_skip);
     RUN_TEST(test_code_offset);
     RUN_TEST(test_mc68000);
+    RUN_TEST(test_pdp8_page_bit);
     RUN_TEST(test_cdp1802);
     RUN_TEST(test_tms320f);
     RUN_TEST(test_pdp8);

@@ -110,6 +110,24 @@ void test_memory_reference() {
         ATEST(04000, "JMP", "I 4115", 05000|0115|MP|IA);
     }
 
+    // In page 0 of field 0, the page bit is redundant and the assembler clears
+    // it. The instruction is shown as data to keep it.
+    ATEST(00020, "TAD",  hd6120() ? "00020" : "0020",     01000|0020);
+    ATEST(00020, "TAD",  hd6120() ? "I 00020" : "I 0020", 01000|0020|IA);
+    ATEST(00020, "1220", "", 01000|0020|MP);
+    ATEST(00177, "1620", "", 01000|0020|MP|IA);
+    ATEST(00000, "0377", "", 00000|0177|MP);
+    ATEST(00020, "5220", "", 05000|0020|MP);
+    ATEST(00200, "TAD",  hd6120() ? "00220" : "0220",     01000|0020|MP);
+    if (hd6120())
+        ATEST(010020, "TAD", "10020", 01000|0020|MP);
+    disassembler.setOption("list-radix", "16");
+    ATEST(0x010, "290", "", 01000|0020|MP);
+    disassembler.setOption("list-radix", "8");
+
+    symtab.intern(01220, "label1220");
+    ATEST(00020, "1220", "", 01000|0020|MP);
+
     symtab.intern(00017, "auto017");
     symtab.intern(00020, "zero020");
     symtab.intern(04017, "label4017");
